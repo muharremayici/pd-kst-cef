@@ -13,7 +13,7 @@ Purpose-Driven Knowledge System Theory (PD-KST) connects a system’s commitment
 <!-- LAYERS:BEGIN -->
 ## Follow the architecture
 
-[All layers and 15 roles](LAYERS.md) · [Interactive guide](https://muharremayici.github.io/pd-kst-cef/layers/) · [PD-KSRM v1.3-ed.2](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/PD-KSRM_v1_3_ed2_EN.pdf) · [ERM v1.3-ed.1 · Published](docs/erm/README.md) · [SEDM v1.2-ed.1 · Published](docs/sedm/README.md) · [Product architecture v1.2-ed.1 · Published](docs/product-architecture/README.md)
+[All layers and 15 roles](LAYERS.md) · [Interactive guide](https://muharremayici.github.io/pd-kst-cef/layers/) · [PD-KSRM v1.3-ed.2](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/PD-KSRM_v1_3_ed2_EN.pdf) · [ERM v1.3-ed.1 · Published](docs/erm/README.md) · [SEDM v1.2-ed.1 · Published](docs/sedm/README.md) · [Product architecture v1.2-ed.1 · Published](docs/product-architecture/README.md) · [System specification v1.0-ed.1 · Published](docs/system-specification/README.md)
 
 PD-KST and its CEF core supply the theory. PD-KSRM organizes the architectural responsibilities. One engineering branch continues through ERM and SEDM. A system specification may inherit SEDM directly or use a product architecture. Each document keeps its own scope and version. The original [theory release](https://github.com/muharremayici/pd-kst-cef/releases/tag/v1.10.29) stays fixed.
 

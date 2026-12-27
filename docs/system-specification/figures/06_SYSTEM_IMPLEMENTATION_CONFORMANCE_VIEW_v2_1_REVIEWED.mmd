@@ -1,0 +1,37 @@
+%% System / Implementation Conformance View v2.1
+%% Status: REVIEWED SOURCE CANDIDATE v2.1 — NOT HUMAN-SEALED
+flowchart TB
+    accTitle: System / implementation conformance — reviewed candidate v2.1, not sealed
+    accDescr: Profile-specific obligations and provider-specific evidence levels. Partial profiles are not full-core conformance.
+    PARENT["Immediate Parent Specialization"] --> SYS["Concrete System Specification"]
+
+    subgraph SPEC["System Specification obligations"]
+      direction LR
+      B["Boundary / Reality"]
+      RM["Profile-specific role map<br/>Full or composed full-core: all 15<br/>Partial: explicit bounded subset"]
+      DM["Dependency map<br/>Full-core claim: all 15 spine relations<br/>Partial: stated scope and omissions"]
+      AE["Architecture elements / interfaces"]
+      AAA["Authority / accountability bindings"]
+      AC["Acceptance / evidence criteria"]
+      DEV["Declared deviations"]
+    end
+
+    SYS --> SPEC
+    SYS --> IMPL["Concrete Implementation / Runtime"]
+
+    IMPL --> MAP["Implementation Conformance Profile<br/>separate provider / composed-system claim scopes"]
+
+    MAP --> L1["declared_mapping<br/>supported scoped declaration"]
+    L1 -->|"only if applicable obligations are evidenced"| L2["build_verified<br/>build / test / config for the claimed scope"]
+    L2 -->|"only if applicable obligations are evidenced"| L3["runtime_evidenced<br/>scoped operational evidence required"]
+
+    E1["source / mapping evidence"] -.-> L1
+    E2["build + test + config evidence"] -.-> L2
+    E3["deployment + runtime trace / operational record"] -.-> L3
+
+    L1 --> PB["Proof Bundle"]
+    L2 --> PB
+    L3 --> PB
+
+    guard["Reviewed candidate v2.1 — not sealed<br/>No automatic upgrade or transfer across scopes<br/>Unmet evidence cannot justify a stronger claim<br/>Implementation conformance is not theory validation"]
+    guard -. "claim boundary / reading guide" .-> MAP

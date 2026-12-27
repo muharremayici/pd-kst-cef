@@ -1,0 +1,8 @@
+ID,kind,provider or direction,role or element links,review surface,failure response
+AE-1,station record,A,R01 R03 R04 R05 R06 R10 R11 R12 R15,"Opening, decision reference, reply, use and classification",Hold for unresolved identity
+AE-2,service,R,R03 R04 R06 R15,"Original issues, origin and time",Request an independent binding
+AE-3,lead register,L,R02 R07 R08 R09 R12 R15,SP-1 grant history and review receipts,Keep disputed job open
+IF-1,check v1,A to R and R to A,AE-1 AE-2,"Request, issuer, opening and reply",Hold for unknown issuer or ambiguous binding
+IF-2,write v1,A to AE-1,AE-1,"Time, actual use, originator and classification",Escalate to L
+IF-3,grant v1,L to A,AE-3 AE-1,"Route, revision, actor, job and validity",Hold until authorized
+IF-4,feedback v1,A to L and L to A,AE-1 AE-3,"Incident, time, order and receipt",Keep open for handover

@@ -1,0 +1,16 @@
+G section,title,reading,trace,v1.1 narrative comparison
+1,System identity,"§1, §4","SYS-1, system 13, specification BA-1.0, L",No section change
+2,Parent/version pins,"§1, App C","PC v1.0 and named lineage, sources.csv",No section change
+3,System boundary,§4,"One shift at Bench A, R external, physical work in context",No section change
+4,Canonical profile claim,§3,"partial, R13 excluded, R14 unresolved",Separate distributed provision from omissions.
+5,Role realization map,"§3, §5","roles.csv, provider and evidence requests",Allocation and strength are different questions.
+6,Canonical dependency map,App A,"dependencies.csv, E12–E13 excluded, E14 open",Keep each predicate and conditional contribution.
+7,Architecture elements,§6,AE-1 to AE-3 with role traces,No section change
+8,Interfaces and boundaries,§6,"IF-1 to IF-4, direction, failure and trust",No section change
+9,"State, representation and knowledge surfaces",§7,"Opening, decision, use, effect and feedback",No section change
+10,Agency / Authority / Accountability,§8,"Grant, owner, escalation, no implicit delegation",Record violations without granting permission.
+11,Acceptance and evidence obligations,§9,"AC-1 to AC-4, EV-1 to EV-4, additional downstream evidence",No section change
+12,Deviations,§10,"D-1, blocking, no waiver",No section change
+13,Downstream implementation handoff,§14,"Stable handoff references, no formal projection",No section change
+14,Evolution,§16,Initial issue and change example,No section change
+15,Conformance boundary,"§13, §15","Design, software and operation kept separate",No section change

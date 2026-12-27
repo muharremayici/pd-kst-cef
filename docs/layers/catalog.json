@@ -76,12 +76,12 @@
       "id": "system",
       "name": "System specification",
       "scope": "Bounded system",
-      "version": "Per system",
-      "access": "Design scope",
-      "description": "Who can act, under which constraints, across which interfaces? A specification names the actual parent, providers and evidence required for acceptance. Without a family layer, the domain can be the immediate parent.",
+      "version": "Generic candidate v1.0 · reading v1.0-ed.1",
+      "access": "Published",
+      "description": "Who acts, with which authority, for which job? Name the actual parent and the evidence required. Bench A illustrates a partial design under the product family.",
       "kind": "system",
       "parent": "family",
-      "url": null
+      "url": "../system-specification/index.html"
     },
     {
       "id": "implementation",
@@ -688,6 +688,16 @@
       "layer": "family",
       "version": "editorial v1.2-ed.1",
       "sha256": "6b87df3198f1f09a0002986ee45c7f1a3694aae0438be87f769eac9fd9a08562"
+    },
+    {
+      "layer": "system",
+      "version": "editorial v1.0-ed.1",
+      "sha256": "8c2102440fcbbef0abba7ec0eefe723b42ce305bbb10185cc07173532b275ad7"
+    },
+    {
+      "layer": "system",
+      "version": "candidate v1.0",
+      "sha256": "4717495b164fef1629ae771d7d575d33f1272e0d4729b9a05b6bf43a06a1447c"
     }
   ],
   "engineering": {
@@ -704,6 +714,11 @@
   "product": {
     "edition": "v1.2-ed.1",
     "stem": "SPA_v1_2_ed1_EN",
+    "status": "Published"
+  },
+  "specification": {
+    "edition": "v1.0-ed.1",
+    "stem": "SS_v1_0_ed1_EN",
     "status": "Published"
   }
 }

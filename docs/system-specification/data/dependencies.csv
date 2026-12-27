@@ -1,0 +1,16 @@
+id,source,target,product left,product right,relation,question,standing,from,to
+E01,Reality,Purpose,Operation,Product Purpose,The same label can recur during a shift.,Why does the job need a reference beyond J?,design only,R01,R02
+E02,Purpose,Observation,Product Purpose,Observation,The objective selects origin and timing.,Who selected the records needed to test both?,design only,R02,R03
+E03,Observation,Representation,Observation,Product Evidence,Capture preserves the opening reference.,Did the reply copy the actual reference or assume the latest one?,design only,R03,R04
+E04,Representation,Meaning,Product Evidence,Product Knowledge Synthesis,A label is read within a station and opening.,Can the reader tell whether the station field denotes origin or destination?,design only,R04,R05
+E05,Meaning,Knowledge,Product Knowledge Synthesis,Product Knowledge Corpus,The interpretation is assessed against original records.,Would a second plausible opening change the conclusion?,design only,R05,R06
+E06,Knowledge,Intent,Product Knowledge Corpus,Product Architecture / Design Model,The finding informs a local aim.,Which ambiguity does the proposed change address?,design only,R06,R07
+E07,Intent,Reason,Product Architecture / Design Model,Product Inquiry / Research,The aim frames the alternatives.,Did the lead consider holding the job when the reference is absent?,design only,R07,R08
+E08,Reason,Decision,Product Inquiry / Research,Product Context Model,Reasons support a specific choice.,Which comparison informed the selected route for this order?,design only,R08,R09
+E09,Decision,Action,Product Context Model,Deployment / Activation,A decision directs use or a hold.,What was actually done and did a separate grant permit it?,design only,R09,R10
+E10,Action,Result,Deployment / Activation,Specification Model,The operation can change the eventual classification.,What happened to the work after the reply was applied?,design only,R10,R11
+E11,Result,Feedback,Specification Model,Feedback,Information about the outcome returns to the lead.,Does the message refer to the disputed order?,design only,R11,R12
+E12,Feedback,Learning,Feedback,Learning,A return might inform a revision.,Excluded. Where would a revised instruction be retained?,excluded,R12,R13
+E13,Learning,Capability,Learning,Capability Evolution,Revision might affect repeatable performance.,Excluded. Would a retained change help on later comparable jobs?,excluded,R13,R14
+E14,Capability,System,Capability Evolution,Operation,Capacity supports continuing coordination.,Open. Can the route be sustained when responsibility changes?,open,R14,R15
+E15,System,Reality,Operation,Operation,Organization affects real work at the station.,Did coordination change which physical work was held?,design only,R15,R01

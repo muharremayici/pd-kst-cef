@@ -1,0 +1,583 @@
+{
+  "scope": "Fictional comparison for SYS-1. O1 requested. Candidates and grant are supplied judgments. Minutes after 09.00.",
+  "cases": [
+    {
+      "id": "C01",
+      "change": "One order and a permitted use",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "pass",
+        "pass",
+        "yes",
+        "supported"
+      ]
+    },
+    {
+      "id": "C02",
+      "change": "Two local orders still fit the reply",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O1",
+          "O5"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5"
+        ]
+      },
+      "expected": [
+        "open",
+        "pass",
+        "pass",
+        "yes",
+        "unresolved"
+      ]
+    },
+    {
+      "id": "C03",
+      "change": "A second order exists but the reply binds only O1",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5"
+        ]
+      },
+      "expected": [
+        "pass",
+        "pass",
+        "pass",
+        "yes",
+        "supported"
+      ]
+    },
+    {
+      "id": "C04",
+      "change": "The lead expressly prohibited use",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "no",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "pass",
+        "fail",
+        "yes",
+        "breach"
+      ]
+    },
+    {
+      "id": "C05",
+      "change": "Reply from Bench B",
+      "record": {
+        "product": "Bench",
+        "station": "B",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O2"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "fail",
+        "pass",
+        "pass",
+        "yes",
+        "breach"
+      ]
+    },
+    {
+      "id": "C06",
+      "change": "Reply from Field A",
+      "record": {
+        "product": "Field",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O3"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "fail",
+        "pass",
+        "pass",
+        "yes",
+        "breach"
+      ]
+    },
+    {
+      "id": "C07",
+      "change": "Missing origin",
+      "record": {
+        "product": "Bench",
+        "station": null,
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "open",
+        "pass",
+        "pass",
+        "yes",
+        "unresolved"
+      ]
+    },
+    {
+      "id": "C08",
+      "change": "Reply binds the later opening",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O5"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5"
+        ]
+      },
+      "expected": [
+        "fail",
+        "pass",
+        "pass",
+        "yes",
+        "breach"
+      ]
+    },
+    {
+      "id": "C09",
+      "change": "The check precedes opening",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 4,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "fail",
+        "pass",
+        "yes",
+        "breach"
+      ]
+    },
+    {
+      "id": "C10",
+      "change": "Use precedes verification",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 7,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "fail",
+        "pass",
+        "yes",
+        "breach"
+      ]
+    },
+    {
+      "id": "C11",
+      "change": "Use and classification coincide",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 10,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "fail",
+        "pass",
+        "yes",
+        "breach"
+      ]
+    },
+    {
+      "id": "C12",
+      "change": "Opening, check and use coincide",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 5,
+        "use": 5,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "pass",
+        "pass",
+        "yes",
+        "supported"
+      ]
+    },
+    {
+      "id": "C13",
+      "change": "The grant record is unavailable",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": null,
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "pass",
+        "open",
+        "yes",
+        "unresolved"
+      ]
+    },
+    {
+      "id": "C14",
+      "change": "No use took place",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": null,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": false,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "open",
+        "pass",
+        "no",
+        "unused"
+      ]
+    },
+    {
+      "id": "C15",
+      "change": "Use occurred at an unknown time",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": null,
+        "classification": 10,
+        "bindings": [
+          "O1"
+        ],
+        "grant": "yes",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "pass",
+        "open",
+        "pass",
+        "yes",
+        "unresolved"
+      ]
+    },
+    {
+      "id": "C16",
+      "change": "Missing identity and explicit prohibition",
+      "record": {
+        "product": "Bench",
+        "station": "A",
+        "job": "J",
+        "system": 13,
+        "instruction": 4,
+        "duty": "P",
+        "fixture": "F7",
+        "reference": "R2",
+        "opening": 5,
+        "check": 8,
+        "use": 9,
+        "classification": 10,
+        "bindings": null,
+        "grant": "no",
+        "occurred": true,
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ]
+      },
+      "expected": [
+        "open",
+        "pass",
+        "fail",
+        "yes",
+        "breach"
+      ]
+    }
+  ]
+}
