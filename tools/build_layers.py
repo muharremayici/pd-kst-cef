@@ -231,7 +231,7 @@ example_md=f'''### One program example at the implementation layer
 
 ''' if ex else ''
 article=f'''<section class="intro" id="layers"><small>PD-KST · Architecture guide</small><h1>From theory to <em>practice</em></h1>
-<p>{guide}</p><div class="buttons">{link('Trace a role','#trace','primary')}{link('Follow one order · O1','#order-o1')}{link('Read PD-KSRM','../pd-ksrm/index.html')}{link('Read ERM',ec['url'])}{link('Read SEDM',sc['url'])}{link('Product architecture',pc['url'])}{link('System specification',cs['url'])}{link('Implementation and runtime',ic['url'])}{link('Theory '+d['theory'],L[0]['url'])}</div></section>
+<p>{guide}</p><div class="buttons">{link('Trace a role','#trace','primary')}{link('Check the evidence','evidence/index.html')}{link('Follow one order · O1','#order-o1')}{link('Read PD-KSRM','../pd-ksrm/index.html')}{link('Read ERM',ec['url'])}{link('Read SEDM',sc['url'])}{link('Product architecture',pc['url'])}{link('System specification',cs['url'])}{link('Implementation and runtime',ic['url'])}{link('Theory '+d['theory'],L[0]['url'])}</div></section>
 <section class="band"><small>01 / Structure</small><h2>One engineering branch</h2>
 <p>{h(d['scope'])} Access labels describe what this collection includes. Separate model versions preserve the history of each layer.</p>
 <div class="paths"><b>Two paths to a system specification</b><p>Direct · SEDM → System specification</p><p>Family · SEDM → Software Product Architecture → System specification</p>{link('Compare both routes',pc['url']+'#p3')}
@@ -241,6 +241,8 @@ article=f'''<section class="intro" id="layers"><small>PD-KST · Architecture gui
 <div class="paths" id="order-o1"><b>Worked example · O1 · v{worked['edition']}</b>
 <p>{link(case_label,'o1/index.html')} Compare four fictional histories of one order across these seven layers. Separate the use of a reply from the duty to hold it and the later incident response.</p></div>
 {example_html}
+<div class="paths" id="evidence-guide"><b>Evidence across layers</b>
+<p>{link("Compare four judgments","evidence/index.html#s3")} in a fictional order and a first-party application. {link("Follow the fifteen dependencies","evidence/index.html#s4")} or {link("continue beyond the investigation choice","evidence/index.html#s5")} in a separate fictional exercise.</p></div>
 <aside><b>What runs across these layers?</b> Research and evidence inform the theory. Boundary analysis tests which system is in view. Conformance asks what a specialization preserves. Governance and evidence checks apply wherever the claim requires them. These activities do not add steps to the chain.</aside></section>
 <section class="band" id="trace"><small>02 / A role across layers</small><h2>Choose a function</h2><p>Select a role to follow it into a design and inspect its outgoing dependency. Multiple elements may support the same role. A candidate association is an editorial proposal. Evidence strength requires a separate check. Read the last two entries as design and inspection examples for a fictional reporting service.</p>
 <div class="jump">{jumps}</div>
@@ -256,6 +258,8 @@ write(base/'LAYERS.md',f"""# From theory to practice
 {guide}
 
 **Worked example** · {case_md}
+
+**Evidence across layers** · [Methods and four judgments](docs/layers/evidence/README.md) · [First-party application](docs/layers/evidence/application.md) · [After C · fictional continuation](docs/layers/evidence/after-c/README.md)
 
 ## One engineering branch
 
@@ -290,9 +294,10 @@ def marked(p,body):
 example_readme=f"\n\n**Program example** · [{ex['title']}]({ex['repository']}) · [Reviewed software snapshot]({ex['url']}) · [What the evidence covers]({web}/pd-ksrm/#p15)" if ex else ""
 marked(base/'README.md',f"""## Follow the architecture
 
-[All layers and 15 roles](LAYERS.md) · [Interactive guide]({web}/layers/) · [O1 worked example]({case_url}) · [PD-KSRM {d['edition']}](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/{pdf}) · [ERM {ed} · {eng['status']}](docs/erm/README.md) · [SEDM {sv} · {sd['status']}](docs/sedm/README.md) · [Product architecture {pv} · {pa['status']}](docs/product-architecture/README.md) · [System specification {vs} · {ss['status']}](docs/system-specification/README.md) · [Implementation and runtime {vi} · {ir['status']}](docs/implementation-runtime/README.md)
+[All layers and 15 roles](LAYERS.md) · [Interactive guide]({web}/layers/) · [Evidence across seven layers](docs/layers/evidence/README.md) · [O1 worked example]({case_url}) · [PD-KSRM {d['edition']}](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/{pdf}) · [ERM {ed} · {eng['status']}](docs/erm/README.md) · [SEDM {sv} · {sd['status']}](docs/sedm/README.md) · [Product architecture {pv} · {pa['status']}](docs/product-architecture/README.md) · [System specification {vs} · {ss['status']}](docs/system-specification/README.md) · [Implementation and runtime {vi} · {ir['status']}](docs/implementation-runtime/README.md)
 
 PD-KST and its CEF core supply the theory. PD-KSRM organizes the architectural responsibilities. One engineering branch continues through ERM and SEDM. A system specification may inherit SEDM directly or use a product architecture. Each document keeps its own scope and version. The final layer asks which providers supplied evidence of actual work. The original [theory release]({L[0]['url']}) stays fixed.{example_readme}""")
 marked(base/'docs/index.html',f''' <p><b>From theory to practice.</b> Explore the {link('layer map','layers/index.html','link')} or read the {link("PD-KSRM companion "+d["edition"],'pd-ksrm/index.html','link')}, {link('ERM '+ed,'erm/index.html','link')}, {link('SEDM '+sv,'sedm/index.html','link')}, the optional {link('product architecture','product-architecture/index.html','link')}, the {link('system specification','system-specification/index.html','link')} and {link('implementation evidence','implementation-runtime/index.html','link')} to see how a duty is assigned and checked. {link('Follow one order across the seven layers','layers/o1/index.html','link')}.</p>''')
 marked(base/'docs/paper.html',f'''<p class="paperfoot">Related architecture · {link('PD-KSRM '+d['edition'],'pd-ksrm/index.html','link')} · {link('ERM '+ed,'erm/index.html','link')} · {link('SEDM '+sv,'sedm/index.html','link')} · {link('Product architecture','product-architecture/index.html','link')} · {link('System specification','system-specification/index.html','link')} · {link('Implementation and runtime','implementation-runtime/index.html','link')} · {link('All layers','layers/index.html','link')}</p>''')
+runpy.run_path(str(base/'tools/build_evidence.py'))['build'](write)
 print('Layer catalogue verified · 15 roles · 15 dependencies · 17 elements · 40 associations · ERM '+ed+' · SEDM '+sv+' · Product architecture '+pv+' · System specification '+vs+' · Implementation and runtime '+vi)

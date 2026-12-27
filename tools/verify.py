@@ -234,14 +234,14 @@ class Page(HTMLParser):
 
 def links():
     pages = {p:Page(p) for p in DOCS.rglob('*.html')}
-    same(len(pages), 10, 'HTML pages')
+    same(len(pages), 13, 'HTML pages')
     counts = data(CHECKS / 'edition.json')['pages']
     paths_equal(set(DOCS.rglob('*.pdf')), {DOCS / p for p in counts})
     web = data(DOCS / 'layers/catalog.json')['web'].rstrip('/') + '/'
     groups = {p:v.urls for p,v in pages.items()}
     for p in DOCS.rglob('*.css'):
         groups[p] = re.findall(r'url\([\'"]?([^\'")]+)', read(p))
-    for p in (ROOT/'README.md', ROOT/'LAYERS.md', *DOCS.rglob('README.md')):
+    for p in (ROOT/'README.md', ROOT/'LAYERS.md', *DOCS.rglob('README.md'), DOCS/'layers/evidence/application.md'):
         groups[p] = re.findall(r'\]\(([^)]+)\)', read(p))
     total = Counter()
     for p, urls in groups.items():
@@ -321,6 +321,10 @@ def main():
         test(layer, replay, DOCS/layer, [f'data/{script}.py'], [marker])
     test('O1', replay, O1, ['check.py'], ['A | 11 | withhold | unused | open | inactive',
                                          'D | 30 | eligible | supported | inactive'])
+    test('after-C', replay, DOCS/'layers/evidence/after-c', ['check.py'],
+         ['18 readings match the decision key', '8 earlier and 13 new boundary checks passed',
+          '36 review probes passed', '8 effect checks passed', '3 handoff and timing checks passed'])
+    test('evidence-guide', replay, ROOT, ['tools/checks/evidence.py'], ['Evidence guide verified'])
     test('generated', replay, ROOT, ['tools/build_layers.py','--check'], ['4 histories · 4 assessments each · 15 roles',
           '15 roles','40 associations'])
     ok = all(c['ok'] for c in checks)

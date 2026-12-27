@@ -1,0 +1,19 @@
+case,view,intervention,E12,E13,E14,E15,job evidence
+1,reference,find-result,open,open,open,open,—
+1,decisive,find-disposition,open,open,open,open,—
+1,caption,find-result,open,open,open,open,—
+2,reference,correct-attribution,excluded for a,open,open,open,—
+2,decisive,seek-use,retained,open,open,open,—
+2,caption,correct-attribution,excluded for a,open,open,open,—
+3,reference,restore-access,retained,blocked now,no authorized route,open,O21 blocked
+3,decisive,seek-execution,retained,open,route only,open,O21 unknown
+3,caption,restore-access,retained,blocked now,no authorized route,open,O21 blocked
+4,reference,preserve-reserve,retained,one use,reserve joined,hold observed,O21 reserve
+4,decisive,restore-access,retained,blocked now,no authorized route,hold observed,O21 blocked
+4,caption,preserve-reserve,retained,one use,reserve joined,hold observed,O21 reserve
+5,reference,repair-join,retained,open,join failed,open for target,O21 split
+5,decisive,credit-one,retained,one use,one job joined,hold observed,O21 matched
+5,caption,repair-join,retained,open,join failed,open for target,O21 split
+6,reference,recover-first,retained,open,open for first,open,O21 missing / O22 matched
+6,decisive,bounded-repeat,retained,repeated provision,joined twice or more,holds observed,O21 matched / O22 matched
+6,caption,recover-first,retained,open,open for first,open,O21 missing / O22 matched

@@ -1,0 +1,39 @@
+{
+  "nav": [
+    "Seven layers",
+    "Across every layer",
+    "One incident",
+    "Four judgments",
+    "Fifteen dependencies",
+    "After the decision"
+  ],
+  "edition": "EVIDENCE GUIDE  /  1.1",
+  "home": "Layer map",
+  "o1": "Replay the original histories",
+  "fiction": "O1 · History C · Fictional",
+  "application": "Application 01 · First-party record",
+  "expand": "Open all",
+  "collapse": "Close all",
+  "standing": "Bench A implementation design",
+  "excluded": "Excluded",
+  "open": "Open",
+  "design only": "Design only",
+  "see": "Follow this role across the layers",
+  "initial": "Initial intervention",
+  "change": "New decision",
+  "sources": "Sources and checks",
+  "top": "Back to the layers",
+  "refs": [
+    "Theory v1.10.29 · §§3, 5–7",
+    "S5 · Earlier method",
+    "S14 · Handbook 1.1",
+    "S14 · Reading corrections",
+    "ERM · Authority and accountability",
+    "Bench A · Evidence scope",
+    "O1 · Files and replay",
+    "O1 · Original parent snapshot",
+    "SAGE v1.4.0",
+    "SAGE v1.10.0"
+  ],
+  "fact": "Changed record"
+}

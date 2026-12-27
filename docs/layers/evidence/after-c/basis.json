@@ -1,0 +1,20 @@
+{
+  "theory": "v1.10.29",
+  "source": "https://github.com/muharremayici/pd-kst-cef/blob/0d9927d3881c93237f4be365d743bebc0aaf367d/docs/layers/o1/histories.json",
+  "source_sha256": "6f1db8d0653d85c65971412a98368cabccd8de0ba498596a03f2057b9964586f",
+  "protocol_sha256": "a4d5f281d9499db7420e6419438dc9631e073d668e9618a07d1bc2d9347a6a50",
+  "receipt": {
+    "history": "C",
+    "order": "O1",
+    "issue": "U1",
+    "id": "K1",
+    "minute": 14,
+    "step": 1,
+    "available": 14,
+    "actor": "L",
+    "ref": "F1",
+    "state": "received",
+    "choice": "investigate",
+    "subject": "I4"
+  }
+}

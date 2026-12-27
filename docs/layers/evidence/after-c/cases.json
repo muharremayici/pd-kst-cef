@@ -1,0 +1,453 @@
+[
+  {
+    "reference": {
+      "label": "Review",
+      "incident": "C/O1/U1/I4",
+      "receipt": "K1",
+      "result": null,
+      "decision": null,
+      "retained": null,
+      "jobs": [],
+      "ledger_complete": true
+    },
+    "change": {
+      "path": [
+        "result"
+      ],
+      "value": {
+        "day": 1,
+        "finding": "a",
+        "source": "F1"
+      }
+    },
+    "irrelevant": {
+      "path": [
+        "label"
+      ],
+      "value": "Copy for review"
+    },
+    "expected": [
+      "find-result",
+      "find-disposition",
+      "find-result"
+    ]
+  },
+  {
+    "reference": {
+      "label": "Review",
+      "incident": "C/O1/U1/I4",
+      "receipt": "K1",
+      "result": {
+        "day": 1,
+        "finding": "a",
+        "source": "F1"
+      },
+      "decision": {
+        "day": 2,
+        "version": "V2",
+        "duty": "D",
+        "grounds": [
+          "b"
+        ],
+        "complete": true,
+        "authorized": true
+      },
+      "retained": {
+        "day": 9,
+        "version": "V2",
+        "duty": "D",
+        "verified": true,
+        "transfer_day": 3,
+        "received_by": [
+          "A"
+        ],
+        "recalled_by": [
+          "A"
+        ]
+      },
+      "jobs": [],
+      "ledger_complete": true
+    },
+    "change": {
+      "path": [
+        "decision",
+        "grounds",
+        0
+      ],
+      "value": "a"
+    },
+    "irrelevant": {
+      "path": [
+        "label"
+      ],
+      "value": "Copy for review"
+    },
+    "expected": [
+      "correct-attribution",
+      "seek-use",
+      "correct-attribution"
+    ]
+  },
+  {
+    "reference": {
+      "label": "Review",
+      "incident": "C/O1/U1/I4",
+      "receipt": "K1",
+      "result": {
+        "day": 1,
+        "finding": "a",
+        "source": "F1"
+      },
+      "decision": {
+        "day": 2,
+        "version": "V2",
+        "duty": "D",
+        "grounds": [
+          "a"
+        ],
+        "complete": true,
+        "authorized": true
+      },
+      "retained": {
+        "day": 9,
+        "version": "V2",
+        "duty": "D",
+        "verified": true,
+        "transfer_day": 3,
+        "received_by": [
+          "A"
+        ],
+        "recalled_by": [
+          "A"
+        ]
+      },
+      "jobs": [
+        {
+          "id": "O21",
+          "day": 10,
+          "comparable": true,
+          "owner": "L",
+          "deadline": 15,
+          "operators": [
+            {
+              "actor": "A",
+              "timely_access": false,
+              "authorized": true,
+              "checked_order": null,
+              "duty": "D",
+              "revision": "V2"
+            }
+          ],
+          "disposition": null,
+          "nonperformance": false
+        }
+      ],
+      "ledger_complete": true
+    },
+    "change": {
+      "path": [
+        "jobs",
+        0,
+        "operators",
+        0,
+        "timely_access"
+      ],
+      "value": true
+    },
+    "irrelevant": {
+      "path": [
+        "label"
+      ],
+      "value": "Copy for review"
+    },
+    "expected": [
+      "restore-access",
+      "seek-execution",
+      "restore-access"
+    ]
+  },
+  {
+    "reference": {
+      "label": "Review",
+      "incident": "C/O1/U1/I4",
+      "receipt": "K1",
+      "result": {
+        "day": 1,
+        "finding": "a",
+        "source": "F1"
+      },
+      "decision": {
+        "day": 2,
+        "version": "V2",
+        "duty": "D",
+        "grounds": [
+          "a"
+        ],
+        "complete": true,
+        "authorized": true
+      },
+      "retained": {
+        "day": 9,
+        "version": "V2",
+        "duty": "D",
+        "verified": true,
+        "transfer_day": 3,
+        "received_by": [
+          "A",
+          "B"
+        ],
+        "recalled_by": [
+          "A",
+          "B"
+        ]
+      },
+      "jobs": [
+        {
+          "id": "O21",
+          "day": 10,
+          "comparable": true,
+          "owner": "L",
+          "deadline": 15,
+          "operators": [
+            {
+              "actor": "A",
+              "timely_access": false,
+              "authorized": true,
+              "checked_order": null,
+              "duty": "D",
+              "revision": "V2"
+            },
+            {
+              "actor": "B",
+              "timely_access": true,
+              "authorized": true,
+              "checked_order": "O21",
+              "duty": "D",
+              "revision": "V2"
+            }
+          ],
+          "disposition": {
+            "actor": "B",
+            "order": "O21",
+            "minute": 12,
+            "change": "hold enforced",
+            "reference": "D/V2"
+          },
+          "nonperformance": false
+        }
+      ],
+      "ledger_complete": true
+    },
+    "change": {
+      "path": [
+        "jobs",
+        0,
+        "operators",
+        1,
+        "authorized"
+      ],
+      "value": false
+    },
+    "irrelevant": {
+      "path": [
+        "label"
+      ],
+      "value": "Copy for review"
+    },
+    "expected": [
+      "preserve-reserve",
+      "restore-access",
+      "preserve-reserve"
+    ]
+  },
+  {
+    "reference": {
+      "label": "Review",
+      "incident": "C/O1/U1/I4",
+      "receipt": "K1",
+      "result": {
+        "day": 1,
+        "finding": "a",
+        "source": "F1"
+      },
+      "decision": {
+        "day": 2,
+        "version": "V2",
+        "duty": "D",
+        "grounds": [
+          "a"
+        ],
+        "complete": true,
+        "authorized": true
+      },
+      "retained": {
+        "day": 9,
+        "version": "V2",
+        "duty": "D",
+        "verified": true,
+        "transfer_day": 3,
+        "received_by": [
+          "A"
+        ],
+        "recalled_by": [
+          "A"
+        ]
+      },
+      "jobs": [
+        {
+          "id": "O21",
+          "day": 10,
+          "comparable": true,
+          "owner": "L",
+          "deadline": 15,
+          "operators": [
+            {
+              "actor": "A",
+              "timely_access": true,
+              "authorized": true,
+              "checked_order": "O21",
+              "duty": "D",
+              "revision": "V2"
+            }
+          ],
+          "disposition": {
+            "actor": "A",
+            "order": "O22",
+            "minute": 12,
+            "change": "hold enforced",
+            "reference": "D/V2"
+          },
+          "nonperformance": false
+        }
+      ],
+      "ledger_complete": true
+    },
+    "change": {
+      "path": [
+        "jobs",
+        0,
+        "disposition",
+        "order"
+      ],
+      "value": "O21"
+    },
+    "irrelevant": {
+      "path": [
+        "label"
+      ],
+      "value": "Copy for review"
+    },
+    "expected": [
+      "repair-join",
+      "credit-one",
+      "repair-join"
+    ]
+  },
+  {
+    "reference": {
+      "label": "Review",
+      "incident": "C/O1/U1/I4",
+      "receipt": "K1",
+      "result": {
+        "day": 1,
+        "finding": "a",
+        "source": "F1"
+      },
+      "decision": {
+        "day": 2,
+        "version": "V2",
+        "duty": "D",
+        "grounds": [
+          "a"
+        ],
+        "complete": true,
+        "authorized": true
+      },
+      "retained": {
+        "day": 9,
+        "version": "V2",
+        "duty": "D",
+        "verified": true,
+        "transfer_day": 3,
+        "received_by": [
+          "A"
+        ],
+        "recalled_by": [
+          "A"
+        ]
+      },
+      "jobs": [
+        {
+          "id": "O21",
+          "day": 10,
+          "comparable": true,
+          "owner": "L",
+          "deadline": 15,
+          "operators": [
+            {
+              "actor": "A",
+              "timely_access": true,
+              "authorized": true,
+              "checked_order": "O21",
+              "duty": "D",
+              "revision": "V2"
+            }
+          ],
+          "disposition": null,
+          "nonperformance": false
+        },
+        {
+          "id": "O22",
+          "day": 20,
+          "comparable": true,
+          "owner": "L",
+          "deadline": 15,
+          "operators": [
+            {
+              "actor": "A",
+              "timely_access": true,
+              "authorized": true,
+              "checked_order": "O22",
+              "duty": "D",
+              "revision": "V2"
+            }
+          ],
+          "disposition": {
+            "actor": "A",
+            "order": "O22",
+            "minute": 12,
+            "change": "hold enforced",
+            "reference": "D/V2"
+          },
+          "nonperformance": false
+        }
+      ],
+      "ledger_complete": true
+    },
+    "change": {
+      "path": [
+        "jobs",
+        0,
+        "disposition"
+      ],
+      "value": {
+        "actor": "A",
+        "order": "O21",
+        "minute": 12,
+        "change": "hold enforced",
+        "reference": "D/V2"
+      }
+    },
+    "irrelevant": {
+      "path": [
+        "label"
+      ],
+      "value": "Copy for review"
+    },
+    "expected": [
+      "recover-first",
+      "bounded-repeat",
+      "recover-first"
+    ]
+  }
+]

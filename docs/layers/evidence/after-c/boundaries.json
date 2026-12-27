@@ -1,0 +1,331 @@
+[
+  {
+    "probe": "same-day result and approval",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "result.day": 2
+    },
+    "expected": "check-timing"
+  },
+  {
+    "probe": "same-day retention and task",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "retained.day": 10
+    },
+    "expected": "check-timing"
+  },
+  {
+    "probe": "unknown ground in complete list",
+    "case": 2,
+    "view": "reference",
+    "changes": {
+      "decision.grounds": [
+        null
+      ]
+    },
+    "expected": "seek-grounds"
+  },
+  {
+    "probe": "positive link but incomplete grounds",
+    "case": 2,
+    "view": "decisive",
+    "changes": {
+      "decision.complete": false
+    },
+    "expected": "seek-grounds"
+  },
+  {
+    "probe": "absent result field",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "result": "DELETE"
+    },
+    "expected": "find-result"
+  },
+  {
+    "probe": "missing result source",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "result.source": "DELETE"
+    },
+    "expected": "find-result"
+  },
+  {
+    "probe": "invalid shape for revision",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "decision": "V2"
+    },
+    "expected": "review-records"
+  },
+  {
+    "probe": "missing named custodian",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.owner": "DELETE"
+    },
+    "expected": "seek-execution"
+  },
+  {
+    "probe": "disposition absent",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.disposition": "DELETE"
+    },
+    "expected": "recover-first"
+  },
+  {
+    "probe": "late unrelated action",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.disposition.minute": 16,
+      "jobs.0.disposition.reference": "Q/V1"
+    },
+    "expected": "repair-join"
+  },
+  {
+    "probe": "action by unauthorized person with authorized alternate",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.operators.0.timely_access": true,
+      "jobs.0.operators.1.authorized": false
+    },
+    "expected": "review-permission"
+  },
+  {
+    "probe": "unknown grant and established alternative",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.operators.0.timely_access": true,
+      "jobs.0.operators.1.authorized": null
+    },
+    "expected": "verify-authority-access"
+  },
+  {
+    "probe": "missing order on disposition",
+    "case": 5,
+    "view": "decisive",
+    "changes": {
+      "jobs.0.disposition.order": null
+    },
+    "expected": "seek-execution"
+  },
+  {
+    "probe": "incomplete first response remains first",
+    "case": 6,
+    "view": "reference",
+    "changes": {},
+    "expected": "recover-first"
+  },
+  {
+    "probe": "second job out of scope",
+    "case": 6,
+    "view": "decisive",
+    "changes": {
+      "jobs.1.comparable": false
+    },
+    "expected": "credit-one"
+  },
+  {
+    "probe": "wrong version before deadline",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.operators.1.revision": "V1"
+    },
+    "expected": "repair-join"
+  },
+  {
+    "probe": "same job absent authority record",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.operators.1.authorized": "DELETE"
+    },
+    "expected": "verify-authority-access"
+  },
+  {
+    "probe": "grant cannot establish execution",
+    "case": 3,
+    "view": "decisive",
+    "changes": {},
+    "expected": "seek-execution"
+  },
+  {
+    "probe": "reserved actor without primary failure",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.operators.0.timely_access": true
+    },
+    "expected": "credit-one"
+  },
+  {
+    "probe": "trigger attached to other incident",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "incident": "B/O1/U1/I4"
+    },
+    "expected": "review-records"
+  },
+  {
+    "probe": "earlier check lost",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.operators.1.checked_order": null
+    },
+    "expected": "seek-execution"
+  },
+  {
+    "probe": "partial job receipt",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.disposition.minute": "DELETE"
+    },
+    "expected": "seek-execution"
+  },
+  {
+    "probe": "deadline boundary",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.disposition.minute": 15
+    },
+    "expected": "preserve-reserve"
+  },
+  {
+    "probe": "authorization required for continuation",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "decision.authorized": false
+    },
+    "expected": "review-permission"
+  },
+  {
+    "probe": "confirmed lack of execution",
+    "case": 3,
+    "view": "decisive",
+    "changes": {
+      "jobs.0.nonperformance": true
+    },
+    "expected": "address-omission"
+  },
+  {
+    "probe": "unverified transfer to next operator",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "retained.received_by": [
+        "A"
+      ]
+    },
+    "expected": "check-transfer"
+  },
+  {
+    "probe": "receipt after work",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "retained.transfer_day": 11
+    },
+    "expected": "check-transfer"
+  },
+  {
+    "probe": "stated incomplete opportunity ledger",
+    "case": 6,
+    "view": "decisive",
+    "changes": {
+      "ledger_complete": false
+    },
+    "expected": "check-ledger"
+  },
+  {
+    "probe": "different order in retrospective check",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.operators.1.checked_order": "O22"
+    },
+    "expected": "repair-join"
+  },
+  {
+    "probe": "within legitimate window",
+    "case": 6,
+    "view": "decisive",
+    "changes": {
+      "jobs.1.day": 17
+    },
+    "expected": "bounded-repeat"
+  },
+  {
+    "probe": "partial retention record",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "retained.duty": "DELETE"
+    },
+    "expected": "test-retention"
+  },
+  {
+    "probe": "bad clock after intervention",
+    "case": 6,
+    "view": "decisive",
+    "changes": {
+      "jobs.1.disposition.minute": false
+    },
+    "expected": "review-records"
+  },
+  {
+    "probe": "no roster record",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "jobs.0.operators": null
+    },
+    "expected": "review-records"
+  },
+  {
+    "probe": "identical role repeated only",
+    "case": 6,
+    "view": "decisive",
+    "changes": {
+      "jobs.1.id": "O21"
+    },
+    "expected": "review-records"
+  },
+  {
+    "probe": "different finding attached to reason",
+    "case": 4,
+    "view": "reference",
+    "changes": {
+      "decision.grounds": [
+        "b"
+      ]
+    },
+    "expected": "correct-attribution"
+  },
+  {
+    "probe": "no earlier opportunity",
+    "case": 6,
+    "view": "decisive",
+    "changes": {
+      "jobs.0.day": 8
+    },
+    "expected": "credit-one"
+  }
+]

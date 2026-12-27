@@ -6,6 +6,8 @@ PD-KST explains how a system uses knowledge to pursue an aim. CEF identifies the
 
 **Worked example** · [O1 · When did the operator know?](https://muharremayici.github.io/pd-kst-cef/layers/o1/) · [Records and replay](docs/layers/o1/README.md)
 
+**Evidence across layers** · [Methods and four judgments](docs/layers/evidence/README.md) · [First-party application](docs/layers/evidence/application.md) · [After C · fictional continuation](docs/layers/evidence/after-c/README.md)
+
 ## One engineering branch
 
 | Layer | Version | Relationship | Access in this collection |

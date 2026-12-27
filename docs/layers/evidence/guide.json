@@ -1,0 +1,131 @@
+{
+  "version": "1.1",
+  "basis": "0d9927d3881c93237f4be365d743bebc0aaf367d",
+  "layer_tasks": {
+    "theory": "Which finding changed which duty? Keep the event, rationale and later use identifiable.",
+    "reference": "Locate the providers. One function may be shared and one provider can serve several roles.",
+    "engineering": "Choose an intervention, check its authority and preserve a route for reporting its effects. The governed view covers part of ERM.",
+    "software": "Identify the software artifact, revision and verification step that carry the duty.",
+    "family": "Optional. Reuse a common contract across products when they share an obligation. A standalone system can inherit SEDM directly.",
+    "system": "Bind the obligation to a provider, interface, acceptance condition and exception for one system.",
+    "implementation": "Read the record for that provider and version. Keep a declared assignment, build result and observed effect separate."
+  },
+  "judgments": [
+    {
+      "id": "eligibility",
+      "title": "Eligibility for study",
+      "fiction": "Bench A has a defined aim and responsible operator. L uses the incident report in choosing an investigation. The fictional boundary stays fixed even when A fails.",
+      "application": "A local team sought reproducible setup and used the locked graph to choose an intervention. M2 is a retrospective case with a bounded comparison."
+    },
+    {
+      "id": "maturity",
+      "title": "Learning maturity",
+      "fiction": "L selected an investigation at 09.14. Its execution and any retained revision remain unobserved in C.",
+      "application": "M2 informed M3 in the same session. Retention and use after handoff remain open."
+    },
+    {
+      "id": "conformance",
+      "title": "Architectural conformance",
+      "fiction": "The Bench A design covers twelve dependencies at design level. E12 and E13 are excluded. E14 is open. Full conformance remains unestablished.",
+      "application": "The record supports a bounded comparison. It contains no complete claim about all roles, dependencies or providers."
+    },
+    {
+      "id": "compliance",
+      "title": "Policy compliance",
+      "fiction": "Route D1 was used without a grant. The earlier hold failed. The later incident response was supported by 09.14. The breach stands.",
+      "application": "The author authorized isolated trials. Release approval was outside scope. A separate zero-warning gate remained unmet."
+    }
+  ],
+  "questions": {
+    "E01": {
+      "function": "Reality",
+      "question": "What actual constraint made this aim relevant?",
+      "fiction": "Rival openings make the source of a reply consequential. O1 is the order under review.",
+      "application": "The installation completed although an application import remained unresolved."
+    },
+    "E02": {
+      "function": "Purpose",
+      "question": "Which signals were selected for this purpose?",
+      "fiction": "The aim is to use the reply only for the right opening and with permission. Check identity and grant separately.",
+      "application": "The first question concerned setup. The compiler result arose after that choice."
+    },
+    "E03": {
+      "function": "Observation",
+      "question": "Can the original observation be located in the record?",
+      "fiction": "C records A’s awareness at 09.08 in W1. B has no earlier trigger by stipulation.",
+      "application": "Preflight reported a scope gap. A separate compiler run produced the import error."
+    },
+    "E04": {
+      "function": "Representation",
+      "question": "Which interpretation of the record is warranted?",
+      "fiction": "U1 identifies the reply. I4 identifies its prohibited use. F1 and K1 must refer to the same history and order.",
+      "application": "The declaration, locked graph and compiler record describe different properties of one copy."
+    },
+    "E05": {
+      "function": "Meaning",
+      "question": "What can be used after testing that interpretation?",
+      "fiction": "Knowing the source does not establish a grant. A missing grant record and an explicit denial require different descriptions.",
+      "application": "An optional indirect package need not be available to a direct importer."
+    },
+    "E06": {
+      "function": "Knowledge",
+      "question": "Which local change did that knowledge motivate?",
+      "fiction": "W1 supports the duty to withhold D1. A’s personal aim cannot be read from that duty. I4 establishes a separate issue for the team.",
+      "application": "M2 sought to restore resolution with the existing version. M3 tested how the rule applied to a tool."
+    },
+    "E07": {
+      "function": "Intent",
+      "question": "What alternatives could deliver the intended change?",
+      "fiction": "The lead could investigate or withdraw. K1 gives the choice. A comparison of the alternatives is unrecorded.",
+      "application": "M2 kept the locked version. A fresh setup tests an environment explanation. Declaring the dependency tests the ownership explanation."
+    },
+    "E08": {
+      "function": "Reason",
+      "question": "Which reasons were available before the choice?",
+      "fiction": "F1 reached L by K1. The specific reason for preferring investigation over withdrawal remains open.",
+      "application": "Before M2, the import, missing root entry and compiler error were known. The later reversal and preflight comparison cannot explain the earlier choice."
+    },
+    "E09": {
+      "function": "Decision",
+      "question": "What was chosen, permitted and actually done?",
+      "fiction": "L prohibited D1. S1 documents the missed hold. A used U1 at 09.09. Execution of L’s later investigation choice is unknown.",
+      "application": "The author permitted a local trial. The assistant tried the combined M2 change. Adoption and release remain outside scope."
+    },
+    "E10": {
+      "function": "Action",
+      "question": "What consequence can be attributed to the act?",
+      "fiction": "U1 was used and a classification followed. The use breached the prohibition. The sequence alone cannot establish that the reply changed the classification or caused harm.",
+      "application": "The compiler passed on the candidate and a fresh copy. The same error returned on reversal. The lock changed too."
+    },
+    "E11": {
+      "function": "Result",
+      "question": "Which result reached a responsible recipient?",
+      "fiction": "F1 was filed at 09.12. At 09.14 K1 links L’s receipt to F1 and the same I4.",
+      "application": "The assistant returned the M2 result to the author. A recorded rule was available at M3. Unresolved checks kept separate records."
+    },
+    "E12": {
+      "function": "Feedback",
+      "question": "Which finding prompted a revision that lasted?",
+      "fiction": "K1 establishes a response. A retained revision is stipulated only in the separate continuation.",
+      "application": "The M2 rule was read before M3. The later retention check is still outstanding."
+    },
+    "E13": {
+      "function": "Learning",
+      "question": "Could the retained change be used reliably under comparable demands?",
+      "fiction": "The original shift cannot demonstrate repeatability. A second success cannot replace an unknown first outcome.",
+      "application": "M3 used a development dependency. No later series establishes reliable provision or improvement."
+    },
+    "E14": {
+      "function": "Capability",
+      "question": "Who sustains authorized provision across jobs and shifts?",
+      "fiction": "The original record cannot establish coverage across shifts. A reserve in the continuation must serve the same order in time.",
+      "application": "The author, assistant and tools supplied different functions. No independent handoff was observed."
+    },
+    "E15": {
+      "function": "System",
+      "question": "What changed for this order or its operating conditions?",
+      "fiction": "D1 was used despite the prohibition. K1 cannot undo that fact. The additional effect of coordination is unresolved.",
+      "application": "M2 changed local dependency resolution. No production effect or long-term continuity was observed."
+    }
+  }
+}
