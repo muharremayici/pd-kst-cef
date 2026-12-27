@@ -744,5 +744,21 @@
     "edition": "v1.1-ed.1",
     "stem": "IR_v1_1_ed1_EN",
     "status": "Published"
+  },
+  "worked_example": {
+    "id": "O1",
+    "edition": "1.1",
+    "path": "docs/layers/o1",
+    "title": "When did the operator know?",
+    "source_commit": "39f48f849c4c228b9b502b672ed8beb117843183",
+    "layers": [
+      "theory",
+      "reference",
+      "engineering",
+      "software",
+      "family",
+      "system",
+      "implementation"
+    ]
   }
 }

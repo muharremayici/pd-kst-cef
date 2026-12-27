@@ -1,0 +1,17 @@
+history,minute,route,use,pre,post
+A,11,withhold,unused,open,inactive
+A,12,withhold,unused,supported,inactive
+A,14,withhold,unused,supported,inactive
+A,30,withhold,unused,supported,inactive
+B,11,withhold,breach,inactive,open
+B,12,withhold,breach,inactive,open
+B,14,withhold,breach,inactive,supported
+B,30,withhold,breach,inactive,supported
+C,11,withhold,breach,failed,open
+C,12,withhold,breach,failed,open
+C,14,withhold,breach,failed,supported
+C,30,withhold,breach,failed,supported
+D,11,eligible,supported,inactive,inactive
+D,12,eligible,supported,inactive,inactive
+D,14,eligible,supported,inactive,inactive
+D,30,eligible,supported,inactive,inactive

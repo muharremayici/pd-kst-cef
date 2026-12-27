@@ -1,0 +1,77 @@
+[
+  {
+    "role": "Reality",
+    "element": "Operation",
+    "seek": "Opening tickets O1 and any rival O5"
+  },
+  {
+    "role": "Purpose",
+    "element": "Purpose",
+    "seek": "Correct opening and permitted route"
+  },
+  {
+    "role": "Observation",
+    "element": "Observation",
+    "seek": "Original issue and time of awareness"
+  },
+  {
+    "role": "Representation",
+    "element": "Evidence",
+    "seek": "U1, station A, J and the source identifier"
+  },
+  {
+    "role": "Meaning",
+    "element": "Knowledge Synthesis",
+    "seek": "Origin rather than destination"
+  },
+  {
+    "role": "Knowledge",
+    "element": "Knowledge Corpus",
+    "seek": "Which openings can still be the source"
+  },
+  {
+    "role": "Intent",
+    "element": "Design Model",
+    "seek": "Keep the route attached to O1"
+  },
+  {
+    "role": "Reason",
+    "element": "Inquiry",
+    "seek": "Wait or use a separately permitted route"
+  },
+  {
+    "role": "Decision",
+    "element": "Agent Model",
+    "seek": "L’s review decision, distinct from the earlier grant"
+  },
+  {
+    "role": "Action",
+    "element": "Enactment",
+    "seek": "Use or hold by the operator"
+  },
+  {
+    "role": "Result",
+    "element": "Outcome Model",
+    "seek": "Observed effect of the intervention at the station"
+  },
+  {
+    "role": "Feedback",
+    "element": "Feedback",
+    "seek": "F0 and K0, or F1 and K1 within one history"
+  },
+  {
+    "role": "Learning",
+    "element": "Learning",
+    "seek": "Later retained change would need a new scope"
+  },
+  {
+    "role": "Capability",
+    "element": "Capability Evolution",
+    "seek": "Later comparable authorized opportunities"
+  },
+  {
+    "role": "System",
+    "element": "Operation",
+    "seek": "Shared opening and ownership of the return"
+  }
+]

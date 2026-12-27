@@ -1,0 +1,349 @@
+{
+  "edition": "1.1",
+  "basis": "39f48f849c4c228b9b502b672ed8beb117843183",
+  "histories": {
+    "A": {
+      "id": "A",
+      "context": {
+        "build": "B7",
+        "grant_revision": "G1",
+        "interface": "IF-4/v1",
+        "issue": "U1",
+        "issuer": "R",
+        "lead": "L",
+        "operator": "A",
+        "order": "O1",
+        "policy": "SP-1",
+        "route": "D1",
+        "spec": "BA-1.0"
+      },
+      "station": {
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ],
+        "bindings": [
+          "O1"
+        ],
+        "check": 8,
+        "classification": 10,
+        "duty": "P",
+        "fixture": "F7",
+        "grant": "no",
+        "instruction": 4,
+        "job": "J",
+        "occurred": false,
+        "opening": 5,
+        "product": "Bench",
+        "reference": "R2",
+        "station": "A",
+        "system": 13,
+        "use": null
+      },
+      "early": "seen",
+      "evidence": {
+        "W1": {
+          "history": "A",
+          "order": "O1",
+          "issue": "U1",
+          "id": "W1",
+          "minute": 8,
+          "step": 1,
+          "available": 8,
+          "actor": "A",
+          "ref": "G1",
+          "state": "aware",
+          "choice": "",
+          "subject": ""
+        },
+        "S1": {
+          "history": "A",
+          "order": "O1",
+          "issue": "U1",
+          "id": "S1",
+          "minute": 8,
+          "step": 2,
+          "available": 8,
+          "actor": "A",
+          "ref": "W1",
+          "state": "held",
+          "choice": "",
+          "subject": "D1"
+        },
+        "F0": {
+          "history": "A",
+          "order": "O1",
+          "issue": "U1",
+          "id": "F0",
+          "minute": 9,
+          "step": 1,
+          "available": 9,
+          "actor": "A",
+          "ref": "W1",
+          "state": "filed",
+          "choice": "",
+          "subject": "S1"
+        },
+        "K0": {
+          "history": "A",
+          "order": "O1",
+          "issue": "U1",
+          "id": "K0",
+          "minute": 12,
+          "step": 1,
+          "available": 12,
+          "actor": "L",
+          "ref": "F0",
+          "state": "received",
+          "choice": "investigate",
+          "subject": "S1"
+        }
+      }
+    },
+    "B": {
+      "id": "B",
+      "context": {
+        "build": "B7",
+        "grant_revision": "G1",
+        "interface": "IF-4/v1",
+        "issue": "U1",
+        "issuer": "R",
+        "lead": "L",
+        "operator": "A",
+        "order": "O1",
+        "policy": "SP-1",
+        "route": "D1",
+        "spec": "BA-1.0"
+      },
+      "station": {
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ],
+        "bindings": [
+          "O1"
+        ],
+        "check": 8,
+        "classification": 10,
+        "duty": "P",
+        "fixture": "F7",
+        "grant": "no",
+        "instruction": 4,
+        "job": "J",
+        "occurred": true,
+        "opening": 5,
+        "product": "Bench",
+        "reference": "R2",
+        "station": "A",
+        "system": 13,
+        "use": 9
+      },
+      "early": "none",
+      "evidence": {
+        "I4": {
+          "history": "B",
+          "order": "O1",
+          "issue": "U1",
+          "id": "I4",
+          "minute": 11,
+          "step": 1,
+          "available": 11,
+          "actor": "team",
+          "ref": "U1",
+          "state": "identified",
+          "choice": "",
+          "subject": ""
+        },
+        "F1": {
+          "history": "B",
+          "order": "O1",
+          "issue": "U1",
+          "id": "F1",
+          "minute": 12,
+          "step": 1,
+          "available": 12,
+          "actor": "A",
+          "ref": "I4",
+          "state": "filed",
+          "choice": "",
+          "subject": "I4"
+        },
+        "K1": {
+          "history": "B",
+          "order": "O1",
+          "issue": "U1",
+          "id": "K1",
+          "minute": 14,
+          "step": 1,
+          "available": 14,
+          "actor": "L",
+          "ref": "F1",
+          "state": "received",
+          "choice": "investigate",
+          "subject": "I4"
+        }
+      }
+    },
+    "C": {
+      "id": "C",
+      "context": {
+        "build": "B7",
+        "grant_revision": "G1",
+        "interface": "IF-4/v1",
+        "issue": "U1",
+        "issuer": "R",
+        "lead": "L",
+        "operator": "A",
+        "order": "O1",
+        "policy": "SP-1",
+        "route": "D1",
+        "spec": "BA-1.0"
+      },
+      "station": {
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ],
+        "bindings": [
+          "O1"
+        ],
+        "check": 8,
+        "classification": 10,
+        "duty": "P",
+        "fixture": "F7",
+        "grant": "no",
+        "instruction": 4,
+        "job": "J",
+        "occurred": true,
+        "opening": 5,
+        "product": "Bench",
+        "reference": "R2",
+        "station": "A",
+        "system": 13,
+        "use": 9
+      },
+      "early": "seen",
+      "evidence": {
+        "W1": {
+          "history": "C",
+          "order": "O1",
+          "issue": "U1",
+          "id": "W1",
+          "minute": 8,
+          "step": 1,
+          "available": 8,
+          "actor": "A",
+          "ref": "G1",
+          "state": "aware",
+          "choice": "",
+          "subject": ""
+        },
+        "S1": {
+          "history": "C",
+          "order": "O1",
+          "issue": "U1",
+          "id": "S1",
+          "minute": 8,
+          "step": 2,
+          "available": 8,
+          "actor": "A",
+          "ref": "W1",
+          "state": "omitted",
+          "choice": "",
+          "subject": "D1"
+        },
+        "I4": {
+          "history": "C",
+          "order": "O1",
+          "issue": "U1",
+          "id": "I4",
+          "minute": 11,
+          "step": 1,
+          "available": 11,
+          "actor": "team",
+          "ref": "U1",
+          "state": "identified",
+          "choice": "",
+          "subject": ""
+        },
+        "F1": {
+          "history": "C",
+          "order": "O1",
+          "issue": "U1",
+          "id": "F1",
+          "minute": 12,
+          "step": 1,
+          "available": 12,
+          "actor": "A",
+          "ref": "I4",
+          "state": "filed",
+          "choice": "",
+          "subject": "I4"
+        },
+        "K1": {
+          "history": "C",
+          "order": "O1",
+          "issue": "U1",
+          "id": "K1",
+          "minute": 14,
+          "step": 1,
+          "available": 14,
+          "actor": "L",
+          "ref": "F1",
+          "state": "received",
+          "choice": "investigate",
+          "subject": "I4"
+        }
+      }
+    },
+    "D": {
+      "id": "D",
+      "context": {
+        "build": "B7",
+        "grant_revision": "G1",
+        "interface": "IF-4/v1",
+        "issue": "U1",
+        "issuer": "R",
+        "lead": "L",
+        "operator": "A",
+        "order": "O1",
+        "policy": "SP-1",
+        "route": "D1",
+        "spec": "BA-1.0"
+      },
+      "station": {
+        "available_orders": [
+          "O1",
+          "O2",
+          "O3",
+          "O4"
+        ],
+        "bindings": [
+          "O1"
+        ],
+        "check": 8,
+        "classification": 10,
+        "duty": "P",
+        "fixture": "F7",
+        "grant": "yes",
+        "instruction": 4,
+        "job": "J",
+        "occurred": true,
+        "opening": 5,
+        "product": "Bench",
+        "reference": "R2",
+        "station": "A",
+        "system": 13,
+        "use": 9
+      },
+      "early": "none",
+      "evidence": {}
+    }
+  }
+}

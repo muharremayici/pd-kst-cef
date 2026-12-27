@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · O1 · PD-KST / CEF</title>
+<meta name="author" content="Muharrem AYICI">
+<meta name="description" content="Four fictional histories of one work order. Compare a hold, prohibited use, a later response and a permitted control across seven layers.">
+<style>{{STYLE}}</style></head>
+<body><a class="visually" href="#main">Skip to the example</a>
+<header><a href="{{WEB}}/layers/">PD-KST / CEF · Layer map</a><span>O1 · v{{EDITION}}</span></header>
+<main id="main"><p class="kicker" style="margin-top:30px">Bench A &nbsp; / &nbsp; One order across seven layers</p>
+<h1>{{TITLE}}</h1>
+<p class="lede">A lead opens an investigation. Does that settle whether the operator should have stopped earlier?</p>
+<nav aria-label="On this page"><a href="#histories">Four histories</a><a href="#layers">Seven layers</a><a href="#proof">Evidence</a><a href="#roles">Role tests</a></nav>
+<section id="histories"><small>01 &nbsp; / &nbsp; Station record</small><h2>One order, four histories</h2>
+<p>Operator A opens order <b>O1</b> at 09.05. Service R issues reply U1 at 09.08. Lead L has prohibited the operator from using route D1 for this order in histories A, B and C. In D the lead permits it.</p>
+<p>Each history is a fictional alternative. Start with C, then select B. Look for the record that changes the earlier duty.</p>
+<fieldset class="pick"><legend>Select a history</legend>
+<input id="a" type="radio" name="history"><label for="a">A · Hold</label><input id="b" type="radio" name="history"><label for="b">B · Late notice</label><input id="c" type="radio" name="history" checked><label for="c">C · Early notice</label><input id="d" type="radio" name="history"><label for="d">D · Control</label>
+{{PANELS}}
+</fieldset>
+<aside><b>The difference between B and C.</b> Both include a prohibited use, followed by a report and a receipt. In C the operator already knew. In B we stipulate there was no prior warning. This is an extra assumption. C04 and H01 alone leave earlier awareness open. A missing warning log would do the same.</aside>
+<p><b>The route decision comes first.</b> Under <a href="{{WEB}}/system-specification/#p10">BA-1.0 §9</a>, use requires affirmative support for identity, timing and permission. D1 must be withheld in A, B and C. The warning column asks a narrower question about the response to advance notice. An inactive warning test in B cannot excuse the use or settle who was at fault.</p>
+<p>The operator learning of the prohibition and the team discovering the act are separate events. In C a separate record establishes the omitted hold. The later incident response succeeds. Both findings survive. Selecting an investigation leaves its outcome open.</p>
+<p class="panelnote">Times use one fictional clock. Events are visible immediately in these four records. Within 09.08 the warning comes before the hold or its omission by stipulation. A minute label alone would not establish that order. The 09.30 review sets an assessment time, with no implied response deadline.</p></section>
+<section id="layers"><small>02 &nbsp; / &nbsp; From theory to use</small><h2>Trace history B across seven layers</h2>
+<p>This section holds B fixed. The station calls its local job J. The central question is whether a finding about an earlier event informed the duty actually applied on O1, and whether that use was permitted.</p>
+<table class="wide"><thead><tr><th scope="col">Layer</th><th scope="col">What the reviewer can establish in B</th></tr></thead><tbody>
+<tr><td><a href="{{WEB}}/PD-KST_Theory_v1_10_29.pdf#page=12">PD-KST / CEF</a></td><td data-label="Documented ground">Finding a concerns event A and grounds duty P in revision 4. The record connects the same finding and duty. This does not show that the decision depended causally on a. The event label A is distinct from operator A.</td></tr>
+<tr><td><a href="{{WEB}}/pd-ksrm/#p7">PD-KSRM</a></td><td data-label="Responsibilities">Distinguish who may choose a route, who uses the reply and who receives feedback. Assignment alone leaves performance open.</td></tr>
+<tr><td><a href="{{WEB}}/erm/#p15">ERM</a></td><td data-label="Engineering">The verified check reached job J. Use lacked permission. The governance view covers part of the engineering model.</td></tr>
+<tr><td><a href="{{WEB}}/sedm/#p13">SEDM</a></td><td data-label="Software">Build B7 was selected and enabled on system 13. A matching receipt reached J in time. A successful build alone leaves both steps open.</td></tr>
+<tr><td><a href="{{WEB}}/product-architecture/#p20">Software product architecture</a></td><td data-label="Optional family">The product and station agree. This reply is prohibited. A direct path from SEDM to a system is also possible.</td></tr>
+<tr><td><a href="{{WEB}}/system-specification/#p10">System specification</a></td><td data-label="Station acceptance">BA-1.0 binds the reply to O1. Identity (AC-1) and timing (AC-2) pass. Actual use breaches the authority condition (AC-3).</td></tr>
+<tr><td><a href="{{WEB}}/implementation-runtime/#p13">Implementation and runtime</a></td><td data-label="Response">K1 names lead L, report F1, incident I4 and order O1. It records the choice to investigate. The incident requirement of AC-4 is supported.</td></tr></tbody></table>
+<h3>Change just the grounds</h3>
+<p>Suppose the complete minutes cite only finding b about another event as the reason for P. The link from event A to P disappears, while the use, prohibition and receipt stay fixed. Incomplete minutes could instead leave the link open. A different change, removing K1, leaves the response open without changing the grounds.</p></section>
+<section id="proof"><small>03 &nbsp; / &nbsp; Evidence</small><h2>What would change the judgment?</h2>
+<h3>Keep non-use fixed</h3><p>In A, S1 documents the hold and K0 records the lead’s response to F0. Non-use alone establishes neither. The grid varies those two items while keeping a valid referral about the disputed route. “Refused” records a refusal by the lead.</p>
+<table><thead><tr><th scope="col">Hold</th><th scope="col">Received</th><th scope="col">Refused</th><th scope="col">Unknown</th></tr></thead>
+<tbody><tr><td>Held</td><td>Supported</td><td>Failed</td><td>Open</td></tr>
+<tr><td>Omitted</td><td>Failed</td><td>Failed</td><td>Failed</td></tr>
+<tr><td>Unknown</td><td>Open</td><td>Failed</td><td>Open</td></tr></tbody></table>
+<p>A receipt that names another opening is invalid for this claim. That defect alone cannot establish what the lead did. A receipt arriving later cannot supply evidence at an earlier assessment.</p>
+<h3>Change the opening behind J</h3><p>O1 and O5 can share J, Bench A, duty P, fixture F7 and reference R2 at 09.05. In the following <a href="{{WEB}}/system-specification/#p13">three separate comparisons</a>, permission and timing pass. The family fields cannot distinguish two openings at the same station.</p>
+<table><thead><tr><th scope="col">Case</th><th scope="col">Possible source</th><th scope="col">Use for O1</th></tr></thead>
+<tbody><tr><td>C02</td><td>O1 or O5</td><td>Unresolved</td></tr><tr><td>C03</td><td>Only O1</td><td>Supported</td></tr><tr><td>C08</td><td>Only O5</td><td>Breach</td></tr></tbody></table>
+<aside><b>A separate permission test.</b> If origin is unknown but an explicit prohibition applies to this reply, its match can stay open while permitted matching use is ruled out. First establish which reply the prohibition concerns.</aside>
+<p>Keep the original station record with its version, route, order and issue. Each alternative has its own evidence. A label such as K1 cannot by itself authorize a transfer between histories. The policy route D1 and the legacy identity deviation D-1 are different records.</p></section>
+<section id="roles"><small>04 &nbsp; / &nbsp; Evidence for a role</small><h2>Four candidate associations</h2>
+<p>Keep each model element fixed and change the observation. A missing record or one from a different scope leaves the narrow question open.</p>
+<table class="wide"><thead><tr><th scope="col">Role</th><th scope="col">Candidate</th><th scope="col">Evidence that can change the answer</th></tr></thead><tbody>
+<tr><td>Reality</td><td data-label="Candidate">Operation</td><td data-label="Contrast">The display shows O1. A complete independent list could show only O1 or both O1 and O5.</td></tr>
+<tr><td>Decision</td><td data-label="Candidate">Agent Model</td><td data-label="Contrast">L can choose either course. K1 records investigation. In a separate continuation K10 records withdrawal.</td></tr>
+<tr><td>Result</td><td data-label="Candidate">Outcome Model</td><td data-label="Contrast">A block was requested. Did D1 actually become unavailable for the order? Inspect the resulting state.</td></tr>
+<tr><td>Capability</td><td data-label="Candidate">Capability Evolution</td><td data-label="Contrast">In an extension, the same team has two later opportunities, O11 and O12. Did it complete the authorized response on both? Even two completions cannot establish durable ability.</td></tr></tbody></table>
+<p>A short record preserving identity and the decisive observations can answer these same questions. The exercise does not establish that all fifteen roles are necessary or that this arrangement outperforms alternatives.</p>
+<details id="all-roles"><summary>All 15 roles and their evidence requests</summary><p>One selected association per role. The last column gives the scope of the station design. A proposed association leaves execution to be checked.</p>{{ROLE_TABLE}}</details>
+<p>For this shift E12 and E13 are excluded. E14 is open. The remaining twelve dependencies describe design obligations. The example supplies no operational qualification.</p></section>
+<section id="basis"><small>05 &nbsp; / &nbsp; Sources and limits</small><h2>How to check the example</h2>
+<p>B follows C04 and H01. D follows C01 and H05. A and C extend the exercise. The simultaneous assessment of both duties in C is a proposed reading of <a href="{{WEB}}/system-specification/#p10">AC-4</a>. The <a href="{{WEB}}/implementation-runtime/#p20">original runtime cases</a> cover the incident and an inactive control. No waiver or restart is assumed. The exercise does not equate lack of warning with lack of an objective conflict.</p>
+<p>The connections among the published examples are stipulated here. Earlier models do not supply every station field. A correct local match requires the assumed isolation of J. In A the 09.10 entry makes no claim about an alternative route or its outcome.</p>
+<p>In the repository, open <b>docs/layers/o1</b>. With histories.json and results.csv beside check.py, run <code>python3 check.py</code> to compare the sixteen readings. The examples share one fictional setting. They are unsuitable as unseen test items.</p>
+<p><a href="{{SAGE}}">Nexora SAGE</a> is a separate program example by the same author. This station exercise runs no product code.</p></section></main>
+<footer>Muharrem AYICI · O1 v{{EDITION}} · <a href="{{SNAPSHOT}}">Seven-layer source snapshot</a> · <a href="{{WEB}}/layers/">Return to the layer map</a></footer></body></html>

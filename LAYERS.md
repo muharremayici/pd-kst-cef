@@ -4,6 +4,8 @@
 
 PD-KST explains how a system uses knowledge to pursue an aim. CEF identifies the functions and their dependencies. The reference architecture makes its responsibilities explicit. A domain can specialize them through zero or more intermediate models before a system specification identifies actual providers. Implementation and operational records show what those providers did.
 
+**Worked example** · [O1 · When did the operator know?](https://muharremayici.github.io/pd-kst-cef/layers/o1/) · [Records and replay](docs/layers/o1/README.md)
+
 ## One engineering branch
 
 | Layer | Version | Relationship | Access in this collection |
