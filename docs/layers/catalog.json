@@ -65,12 +65,12 @@
       "id": "family",
       "name": "Software Product Architecture",
       "scope": "Product family",
-      "version": "v1.0",
-      "access": "Optional · overview only",
-      "description": "Which design choices recur across products? The generic path permits zero or more intermediate specializations. This particular system specification names the product architecture as its parent.",
+      "version": "v1.0 · reading v1.2-ed.1",
+      "access": "Optional · Published",
+      "description": "Which obligations travel across products? A family may share conditions while each system chooses its providers. A system can also inherit SEDM directly.",
       "kind": "intermediate",
       "parent": "software",
-      "url": null
+      "url": "../product-architecture/index.html"
     },
     {
       "id": "system",
@@ -666,11 +666,6 @@
     },
     {
       "layer": "engineering",
-      "version": "v1.0",
-      "sha256": "ee7adc4012ae36ae49346b8b7aad663dfb82fbb5a07b36d442a0597825774b38"
-    },
-    {
-      "layer": "engineering",
       "version": "editorial v1.3-ed.1",
       "sha256": "0e5f8c50ce5d09ee6200caa5a25f0e747f9a36454f01475cdd320d00084f6a32"
     },
@@ -691,18 +686,8 @@
     },
     {
       "layer": "family",
-      "version": "editorial v1.1",
-      "sha256": "0e2e92e8d472e117cd863b6c290d467eb80842c77ee256a7f7c340a4d6b47ecb"
-    },
-    {
-      "layer": "implementation",
-      "version": "illustration · system specification v1.0",
-      "sha256": "73208a16bcf3e3d5c508f4019873896fbe01718dee258d40a6f1f883e649a7b4"
-    },
-    {
-      "layer": "implementation",
-      "version": "illustration · evidence v1.1",
-      "sha256": "73288913867d0dcf0786935cd7cb1edc2eedf00dc2df2496ea40401871cd2889"
+      "version": "editorial v1.2-ed.1",
+      "sha256": "6b87df3198f1f09a0002986ee45c7f1a3694aae0438be87f769eac9fd9a08562"
     }
   ],
   "engineering": {
@@ -714,6 +699,11 @@
   "software": {
     "edition": "v1.2-ed.1",
     "stem": "SEDM_v1_2_ed1_EN",
+    "status": "Published"
+  },
+  "product": {
+    "edition": "v1.2-ed.1",
+    "stem": "SPA_v1_2_ed1_EN",
     "status": "Published"
   }
 }

@@ -1,0 +1,36 @@
+%% Layered Specialization View v2.1
+%% Status: REVIEWED SOURCE CANDIDATE v2.1 — NOT HUMAN-SEALED
+flowchart TB
+    accTitle: Layer types and software lineage — reviewed candidate v2.1, not sealed
+    accDescr: Generic layer types and a separate named software branch. ERM is retained; product specialization is optional.
+    T["Knowledge / Theory<br/>generic layer type"] --> R["Reference Model<br/>generic layer type"]
+    R --> D["Domain Specialization<br/>generic layer type"]
+    D --> I["0..n Optional Intermediate Specializations<br/>example: Software Product Architecture"]
+    I --> S["Concrete System Specification"]
+    S --> IMP["Implementation / Runtime"]
+
+    D -. "may specialize directly when no intermediate layer is needed" .-> S
+
+    BA["Boundary Analysis<br/>applicability / falsification"]
+    GOV["Governance / AAA<br/>cross-cutting constraints"]
+    C11["C11 Independent Validation<br/>external scientific testing"]
+
+    BA -. "evaluates" .-> T
+    BA -. "evaluates domain applicability" .-> D
+    GOV -. "constrains as applicable" .-> R
+    GOV -. "constrains as applicable" .-> D
+    GOV -. "constrains as applicable" .-> S
+    GOV -. "constrains as applicable" .-> IMP
+    C11 -. "tests theory/method claims" .-> T
+
+    subgraph SOFTWARE["Software branch — named lineage"]
+      direction TB
+      ST["PD-KST / CEF"] --> SR["PD-KSRM"]
+      SR --> ER["ERM"]
+      ER --> SD["SEDM"]
+      SD --> PR["Software Product Architecture<br/>optional intermediate specialization"]
+      PR --> SS["Concrete software System Specification"]
+      SD -. "direct child when product specialization is not used" .-> SS
+      SS --> SI["Software Implementation / Runtime"]
+    end
+    T -. "named example" .-> SOFTWARE

@@ -1,0 +1,16 @@
+id,source,target,SEDM left,SEDM right,product left,product right,example question
+E01,Reality,Purpose,Operation,Software Purpose,Operation,Product Purpose,Which actual reuse of local names motivated the family objective?
+E02,Purpose,Observation,Software Purpose,Observation,Product Purpose,Observation,Why inspect both the issuing station and the consuming one?
+E03,Observation,Representation,Observation,Software Evidence,Observation,Product Evidence,Did the stored origin come from this observation or a default?
+E04,Representation,Meaning,Software Evidence,Software Knowledge Synthesis,Product Evidence,Product Knowledge Synthesis,How was the repeated label interpreted in its own station?
+E05,Meaning,Knowledge,Software Knowledge Synthesis,Software Engineering Knowledge Corpus,Product Knowledge Synthesis,Product Knowledge Corpus,Which comparison ruled out the earlier revision as the explanation?
+E06,Knowledge,Intent,Software Engineering Knowledge Corpus,Architecture / Design Model,Product Knowledge Corpus,Product Architecture / Design Model,Did the retained finding inform this particular proposed correction?
+E07,Intent,Reason,Architecture / Design Model,Software Inquiry / Research,Product Architecture / Design Model,Product Inquiry / Research,Which alternatives were compared for that stated change?
+E08,Reason,Decision,Software Inquiry / Research,Software Organization Model,Product Inquiry / Research,Product Context Model,What record connects the trade-off to the limited rollout?
+E09,Decision,Action,Software Organization Model,Release / Deployment,Product Context Model,Deployment / Activation,"Did the approval cover this product, station and action?"
+E10,Action,Result,Release / Deployment,Software Artifact Model,Deployment / Activation,Specification Model,Which observed state changed as a result of activation?
+E11,Result,Feedback,Software Artifact Model,Feedback,Specification Model,Feedback,Did the owner receive evidence about that change and its effects?
+E12,Feedback,Learning,Feedback,Learning,Feedback,Learning,Which returned example led to the retained regression rule?
+E13,Learning,Capability,Learning,Capability Evolution,Learning,Capability Evolution,Did the revision improve provision on comparable later jobs?
+E14,Capability,System,Capability Evolution,Operation,Capability Evolution,Operation,Which people and services can sustain the check across shifts?
+E15,System,Reality,Operation,Operation,Operation,Operation,What changed for actual users when the service was reorganized?

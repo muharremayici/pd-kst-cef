@@ -1,0 +1,23 @@
+region,PD-KSRM,ERM,SEDM,product,example
+knowledge_loop,Purpose,Purpose,Software Purpose,Product Purpose,Make each decision answerable to the work it concerned.
+knowledge_loop,Inquiry,Research,Software Inquiry / Research,Product Inquiry / Research,Ask where the same job labels can recur.
+knowledge_loop,Evidence,Evidence,Software Evidence,Product Evidence,Compare original work orders with delivered replies.
+knowledge_loop,Knowledge Synthesis,Knowledge Synthesis,Software Knowledge Synthesis,Product Knowledge Synthesis,Distinguish reuse across stations from an old local instruction.
+knowledge_loop,Knowledge Corpus,Engineering Knowledge Corpus,Software Engineering Knowledge Corpus,Product Knowledge Corpus,Keep the finding with the products and period it covers.
+knowledge_loop,Theory,Engineering Theory,Software Engineering Theory / Doctrine,Product Theory / Doctrine,Describe when a service can rely on a local name.
+knowledge_loop,Formalization,Engineering Formalization,Software Formalization,Product Formalization,State the matching rule and its boundary.
+model_zone,Agent Model,Organization Model,Software Organization Model,Product Context Model,Name the station operators and the platform steward.
+model_zone,Knowledge System Model,Engineering System Model,Software System Model,Product Model,Distinguish the two products and the workflows they serve.
+model_zone,Knowledge System Model,Engineering System Model,Software System Model,Platform Dependency Model,Locate the shared reply store and the handoff it promises.
+model_zone,Outcome Model,Deliverable Model,Software Artifact Model,Requirements Model,Require an answer for this particular work order.
+model_zone,Outcome Model,Deliverable Model,Software Artifact Model,Specification Model,"Define acceptance for a match, conflict or missing source."
+model_zone,Design Model,Engineering Design,Architecture / Design Model,Product Architecture / Design Model,Choose how the consumer obtains and compares origin.
+operational_zone,Enactment,Implementation,Change / Implementation,Implementation / Change,Change the lookup or the routing rule.
+operational_zone,Enactment,Implementation,Build / Integration,Build / Integration,Exercise two products against a shared test store.
+operational_zone,Enactment,Implementation,Release / Deployment,Release,Make the tested package available to both product teams.
+operational_zone,Enactment,Implementation,Release / Deployment,Deployment / Activation,Enable the change for Bench at station A.
+operational_zone,Operation,Operation,Operation,Operation,Run the next eligible job and consume the reply.
+operational_zone,Observation,Observation,Observation,Observation,Read the effective setting and actual source.
+operational_zone,Feedback,Feedback,Feedback,Feedback,Return a discrepancy to the service owner.
+operational_zone,Learning,Learning,Learning,Learning,Retain the correction in design and regression tests.
+operational_zone,Capability Evolution,Capability Evolution,Capability Evolution,Capability Evolution,Keep the check available across ordinary staff changes.

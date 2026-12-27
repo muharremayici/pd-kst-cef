@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Product Architecture · PD-KST</title><meta name="author" content="Muharrem AYICI"><meta name="description" content="Explore two valid routes from software engineering to a system and compare four jobs with the same labels.">
+<link rel="canonical" href="https://muharremayici.github.io/pd-kst-cef/product-architecture/"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../layers/style.css"><style>@media(max-width:405px){header nav{font-size:13px;display:grid;grid-template-columns:repeat(3,1fr);row-gap:2px}}.paths{padding:18px 22px;background:#e8f4f2;margin:24px 0;border-left:4px solid #09615b}.paths p{margin:5px 0}.paths a{display:inline-block;margin-top:8px}header nav{flex-wrap:wrap}@media(max-width:500px){header nav{display:grid;grid-template-columns:repeat(3,1fr);row-gap:2px}} </style><style>#exercise details{padding:16px;background:#eff4f4;margin:12px auto}#exercise summary{cursor:pointer;font-weight:bold}#exercise p{max-width:76ch} #exercise details[open]{border-left:4px solid #12645c} #exercise summary small{color:#075e56}
+#p4 td:first-child{min-width:9.5em}
+tr:target>td{background:#fff1c8!important}tr:target>td:first-child{box-shadow:inset 4px 0 #af6615}
+.page .via{font:14px/1.5 DM,Arial,sans-serif;color:#075e56;margin-top:8px;display:block}
+#p1 .title{font:normal clamp(31px,4vw,47px)/1.16 Lora,serif;color:#193450}
+#p1 h2{font-size:clamp(23px,3vw,30px);margin-top:15px}
+#p3 img{max-width:820px;margin:auto;display:block}
+#sources li{padding:.2em 0}#sources ul{padding-left:1.25em}
+@media(max-width:780px){#governed .duo{grid-template-columns:1fr;gap:5px}}
+@media(max-width:405px){header nav{font-size:13px}}#matrix{background:#f0f5f7;padding:15px clamp(10px,3vw,26px);border:0;margin:20px auto;color:#18354c}#matrix legend{padding:5px 12px;color:#0d6155;font-weight:bold;background:#e4f0ed}#matrix>label{display:inline-block;padding:6px 9px;margin:2px 6px 2px 0;cursor:pointer;font-size:15px}#matrix input:checked+label{background:#18354c;color:white;border-radius:4px}#matrix input{position:absolute;height:1px;width:1px;opacity:0}#matrix>label{border:1px solid #7998a3;border-radius:4px;padding:8px 10px;margin-bottom:5px}#matrix input:focus+label{outline:2px solid #b76300;outline-offset:1px}@media(max-width:620px){#matrix>label{display:block;width:100%;margin-right:0;text-align:center}}#matrix input:focus-visible+label{outline:2px solid #c17c2a}#matrix .sq{display:grid;grid-template-columns:repeat(5,1fr);margin:16px auto 10px;max-width:570px;gap:4px;text-align:center;align-items:stretch}#matrix .sq span{align-content:center;line-height:1.2;padding:10px 0;font-size:clamp(12px,2.4vw,16px);display:flex;align-items:center;justify-content:center;min-height:44px;background:white}#matrix .sq span.th{font-weight:bold;background:#dce7ed}#matrix .sq span.y{color:white;background:#09615b}#matrix .sq span.bad{color:#773309;background:#f9ddc9}#matrix .res{display:none}#local:checked~.local,#plus:checked~.plus,#both:checked~.both,#part:checked~.part{display:block}#matrix .res p{font-size:16px}</style></head>
+<body><a class="skipnav" href="#main">Skip to content</a><header><a href="../index.html"><img src="../assets/mark.svg" alt="">PD-KST</a><nav aria-label="Primary">
+<a href="../paper.html">Theory</a><a href="../layers/index.html">Layers</a><a href="../pd-ksrm/index.html">PD-KSRM</a><a href="../erm/index.html">ERM</a><a href="../sedm/index.html">SEDM</a><a href="../product-architecture/index.html">Product</a><a href="https://github.com/muharremayici/pd-kst-cef">GitHub</a></nav></header>
+<main id="main"><section class="intro" id="product"><small>Optional specialization · v1.2-ed.1 · Published</small>
+<h1>Software Product <em>Architecture</em></h1>
+<p>Four jobs share the same local number. Which reply belongs to which job? Follow a family decision from the shared platform to a station.</p>
+<p class="ref">Muharrem AYICI · 27 December 2026</p>
+<div class="buttons"><a class="primary" href="#contents">Read online</a><a class="" href="SPA_v1_2_ed1_EN.pdf">PDF · 21 pages</a><a href="#exercise">Compare the matches</a><a href="#p3">Two paths</a><a href="#sources">Data and sources</a></div></section>
+<section class="band" id="contents"><small>Reader’s guide</small><h2>Which decisions can products share?</h2>
+<p>Start with the <a href="#p3">two routes from SEDM</a> or <a href="#p4">choose a role</a>. Compare <a href="#p13">four work orders</a>, then inspect a <a href="#p15">system specification</a>. <a href="#p16">Nexora SAGE</a> is a separate program example.</p>
+<div class="toc"><a href="#p1"><small>01</small> Scope and abstract</a><a href="#p2"><small>02</small> When to use a family</a><a href="#p3"><small>03</small> Two paths to a system</a><a href="#p4"><small>04</small> Fifteen roles</a><a href="#p5"><small>05</small> Who supplies the check?</a><a href="#p6"><small>06</small> Knowledge</a><a href="#p7"><small>07</small> Six models</a><a href="#p8"><small>08</small> Release and activation</a><a href="#p9"><small>09</small> From a need to a contract</a><a href="#p10"><small>10</small> Permission and adoption</a><a href="#p11"><small>11</small> Evidence for acceptance</a><a href="#p12"><small>12</small> Which correction travels?</a><a href="#p13"><small>13</small> Four work orders</a><a href="#p14"><small>14</small> Sixteen pairings</a><a href="#p15"><small>15</small> The system handoff</a><a href="#p16"><small>16</small> Nexora SAGE example</a><a href="#p17"><small>17</small> Conformance and revision</a><a href="#p18"><small>18</small> E01–E08</a><a href="#p19"><small>19</small> E09–E15</a><a href="#p20"><small>20</small> Sixteen reply cases</a><a href="#p21"><small>21</small> Sources and interests</a></div><div class="booklinks"><a href="../layers/index.html#layers">All layers</a><a href="../sedm/index.html#p13">Software case</a><a href="../erm/index.html#p15">Engineering case</a><a href="../pd-ksrm/index.html#p5">General architecture</a><a href="../paper.html">Theory</a></div></section>
+<section class="page" id="p1"><div class="tagline">01 / 21 · Scope and abstract</div><div><div class="title">Software Product Architecture</div>
+<h2>When does the same job number mean the same work?</h2>
+<p>Muharrem AYICI · 27 December 2026<br>
+Editorial companion v1.2-ed.1 · Published edition</p>
+<p>Two products share a verification service. A reply arrives on time. Every field a station has used for years matches. Yet the reply can concern a different piece of work. Which decision belongs to the family, and which one must the station make?</p>
+<h3>Abstract</h3>
+<p>Software Product Architecture is an optional specialization of the Software Engineering Domain Model (SEDM). It records reusable obligations, identifies where products may differ and specifies what a concrete system must settle. This article traces one obligation through a local service and a shared platform. It distinguishes the purpose of a requirement, the contract a consumer can inspect and the design chosen to meet it.</p>
+<p>Four fictional work orders share the same local labels. Of sixteen possible pairings, four concern the requested work. Adding the product name alone leaves four erroneous matches. Two designs recover the expected relation under explicit assumptions. A separate exercise asks what can be concluded when the record is incomplete or use is prohibited.</p>
+<blockquote>
+<p><strong>Reading guide.</strong> For the two paths from SEDM, start on page 3. For the worked comparison, read pages 12–14 and 20. Page 15 gives a handoff to a system team. Page 16 locates Nexora SAGE in the wider collection.</p>
+</blockquote>
+<p><strong>Basis.</strong> <a href="https://github.com/muharremayici/pd-kst-cef/releases/tag/v1.10.29">PD-KST v1.10.29</a> · <a href="https://muharremayici.github.io/pd-kst-cef/pd-ksrm/">PD-KSRM</a> · <a href="https://muharremayici.github.io/pd-kst-cef/erm/">ERM</a> · <a href="https://muharremayici.github.io/pd-kst-cef/sedm/">SEDM</a> · Software Product Architecture v1.0.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p2">Next · When to use a family</a></div></section>
+<section class="page" id="p2"><div class="tagline">02 / 21 · 01–02   /   Specialization</div><div><h2>1. When a family model earns its place</h2>
+<p>The measurement service introduced in ERM checks a fixture and a reference before classification. SEDM follows one change into the software used by the next shift. Now imagine two products. Bench serves fixed equipment. Field supports a visiting team. Both can ask a colleague to verify the setup. [E §14, S §§11–13]</p>
+<p>A decision starts to matter at family level when several systems can rely on it and a change would require them to reconsider their own design or acceptance evidence. The two products can share a rule about the identity of a job while choosing different storage and delivery arrangements.</p>
+<h2>2. Two legitimate routes</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th>What the next specification must identify</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Route">Directly from SEDM</td>
+<td data-title="What the next specification must identify">A single local service can define its own work identifiers and checks. It names SEDM as its parent and records its assumptions.</td>
+</tr>
+<tr class="even">
+<td data-title="Route">Through a product architecture</td>
+<td data-title="What the next specification must identify">A family agrees on the meaning of a matching reply. Each system names the family version it inherits and identifies how it meets the rule.</td>
+</tr>
+<tr class="odd">
+<td data-title="Route">Through further specializations</td>
+<td data-title="What the next specification must identify">A narrower profile may add constraints for a class of stations. Record each actual parent so a reader can follow the chain back to SEDM.</td>
+</tr>
+</tbody>
+</table>
+<p>The choice turns on the obligation being reused. Two applications can share a platform without sharing a product contract. A single product with several supported configurations may already benefit from one. [P §§1–3, 26–27, R §11]</p>
+<p><strong>Practical test.</strong> Remove the proposed family document. Which decision would two teams now have to reconstruct separately? If all that disappears is a directory listing, move those details to the system record.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p3">Next · Two paths to a system</a></div></section>
+<section class="page" id="p3"><div class="tagline">03 / 21 · 02   /   Figure 1</div><div><h2>Two paths to a system specification</h2>
+<p><img src="figures/two-paths.png" alt="SEDM leads directly to a concrete system specification or reaches it through optional Software Product Architecture. Implementation and runtime follow."></p>
+<p><strong>Figure 1.</strong> This editorial detail follows the software branch in the approved layered specialization view [V]. The left path derives a system directly from SEDM. The right path shows one optional specialization. Both end in work that can be inspected.</p>
+<p>The source collection also includes the complete v2.1 view. It shows the general pattern, governance, boundary analysis and independent testing. The new detail above illustrates just the parent choice. The two paths are alternatives.</p>
+</div><p class="via"><a class="" href="figures/two-paths.png">Two paths</a> · <a class="" href="figures/04_LAYERED_SPECIALIZATION_VIEW_v2_1_REVIEWED.png">Complete view v2.1</a> · <a class="" href="figures/04_LAYERED_SPECIALIZATION_VIEW_v2_1_REVIEWED.mmd">Mermaid source</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p4">Next · Fifteen roles</a></div></section>
+<section class="page" id="p4"><div class="tagline">04 / 21 · 03   /   Functions</div><div><h2>3. Fifteen roles in one product family</h2>
+<p>The station team, product teams and platform operator can share work. A function can span those providers. Read the following as a possible account of a change to the family, with each row inviting a separate evidential question. [T §5, P §§6–8]</p>
+<table>
+<thead>
+<tr class="header">
+<th>CEF role</th>
+<th>What to look for in this example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="role-reality">
+<td data-title="CEF role">Reality<span class="via"><a href="../layers/index.html#role-reality">All layers</a> · <a href="../sedm/index.html#role-reality">SEDM</a> · <a href="#edge-1">E01</a></span></td>
+<td data-title="What to look for in this example">Two installed products share a store and reuse local job names.</td>
+</tr>
+<tr class="even" id="role-purpose">
+<td data-title="CEF role">Purpose<span class="via"><a href="../layers/index.html#role-purpose">All layers</a> · <a href="../sedm/index.html#role-purpose">SEDM</a> · <a href="#edge-2">E02</a></span></td>
+<td data-title="What to look for in this example">Keep a classification tied to the work that justified it.</td>
+</tr>
+<tr class="odd" id="role-observation">
+<td data-title="CEF role">Observation<span class="via"><a href="../layers/index.html#role-observation">All layers</a> · <a href="../sedm/index.html#role-observation">SEDM</a> · <a href="#edge-3">E03</a></span></td>
+<td data-title="What to look for in this example">Inspect a station log and the work order behind a reply.</td>
+</tr>
+<tr class="even" id="role-representation">
+<td data-title="CEF role">Representation<span class="via"><a href="../layers/index.html#role-representation">All layers</a> · <a href="../sedm/index.html#role-representation">SEDM</a> · <a href="#edge-4">E04</a></span></td>
+<td data-title="What to look for in this example">Record the product, station, local job and times.</td>
+</tr>
+<tr class="odd" id="role-meaning">
+<td data-title="CEF role">Meaning<span class="via"><a href="../layers/index.html#role-meaning">All layers</a> · <a href="../sedm/index.html#role-meaning">SEDM</a> · <a href="#edge-5">E05</a></span></td>
+<td data-title="What to look for in this example">Recognize that two identical labels refer to different jobs.</td>
+</tr>
+<tr class="even" id="role-knowledge">
+<td data-title="CEF role">Knowledge<span class="via"><a href="../layers/index.html#role-knowledge">All layers</a> · <a href="../sedm/index.html#role-knowledge">SEDM</a> · <a href="#edge-6">E06</a></span></td>
+<td data-title="What to look for in this example">Retain the conditions under which a local lookup is reliable.</td>
+</tr>
+<tr class="odd" id="role-intent">
+<td data-title="CEF role">Intent<span class="via"><a href="../layers/index.html#role-intent">All layers</a> · <a href="../sedm/index.html#role-intent">SEDM</a> · <a href="#edge-7">E07</a></span></td>
+<td data-title="What to look for in this example">Prevent replies from another station from qualifying here.</td>
+</tr>
+<tr class="even" id="role-reason">
+<td data-title="CEF role">Reason<span class="via"><a href="../layers/index.html#role-reason">All layers</a> · <a href="../sedm/index.html#role-reason">SEDM</a> · <a href="#edge-8">E08</a></span></td>
+<td data-title="What to look for in this example">Compare routing by station with carrying origin on each reply.</td>
+</tr>
+<tr class="odd" id="role-decision">
+<td data-title="CEF role">Decision<span class="via"><a href="../layers/index.html#role-decision">All layers</a> · <a href="../sedm/index.html#role-decision">SEDM</a> · <a href="#edge-9">E09</a></span></td>
+<td data-title="What to look for in this example">Choose a limited rollout for Bench at one station.</td>
+</tr>
+<tr class="even" id="role-action">
+<td data-title="CEF role">Action<span class="via"><a href="../layers/index.html#role-action">All layers</a> · <a href="../sedm/index.html#role-action">SEDM</a> · <a href="#edge-10">E10</a></span></td>
+<td data-title="What to look for in this example">Activate the approved lookup rule on that station.</td>
+</tr>
+<tr class="odd" id="role-result">
+<td data-title="CEF role">Result<span class="via"><a href="../layers/index.html#role-result">All layers</a> · <a href="../sedm/index.html#role-result">SEDM</a> · <a href="#edge-11">E11</a></span></td>
+<td data-title="What to look for in this example">The selected station now has a different effective setting.</td>
+</tr>
+<tr class="even" id="role-feedback">
+<td data-title="CEF role">Feedback<span class="via"><a href="../layers/index.html#role-feedback">All layers</a> · <a href="../sedm/index.html#role-feedback">SEDM</a> · <a href="#edge-12">E12</a></span></td>
+<td data-title="What to look for in this example">Send the observed mismatch and its context to the responsible team.</td>
+</tr>
+<tr class="odd" id="role-learning">
+<td data-title="CEF role">Learning<span class="via"><a href="../layers/index.html#role-learning">All layers</a> · <a href="../sedm/index.html#role-learning">SEDM</a> · <a href="#edge-13">E13</a></span></td>
+<td data-title="What to look for in this example">Retain a revised rule and a regression example for both products.</td>
+</tr>
+<tr class="even" id="role-capability">
+<td data-title="CEF role">Capability<span class="via"><a href="../layers/index.html#role-capability">All layers</a> · <a href="../sedm/index.html#role-capability">SEDM</a> · <a href="#edge-14">E14</a></span></td>
+<td data-title="What to look for in this example">Maintain reliable access to the matching check on later shifts.</td>
+</tr>
+<tr class="odd" id="role-system">
+<td data-title="CEF role">System<span class="via"><a href="../layers/index.html#role-system">All layers</a> · <a href="../sedm/index.html#role-system">SEDM</a> · <a href="#edge-15">E15</a></span></td>
+<td data-title="What to look for in this example">Operators, products and platform jointly maintain the service.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A boundary matters.</strong> A change can be effective at one station while its adoption elsewhere remains undecided. Keep the product, station, time and version attached to the claim. Appendix A follows the links between the roles.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p5">Next · Who supplies the check?</a></div></section>
+<section class="page" id="p5"><div class="tagline">05 / 21 · 04   /   Boundaries</div><div><h2>4. Who supplies the check?</h2>
+<p>A product owner asks for reliable identification across shifts. A platform team offers a common store. A station operator still has to act on a particular answer. The three parties can each fulfil one part of the arrangement while the complete service fails at the handoff. [P §§4–6, S §4]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Arrangement</th>
+<th>Evidence to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Arrangement">Local</td>
+<td data-title="Evidence to inspect">The station controls its own register. Establish that labels are unique within the relevant period and the lookup stays inside it.</td>
+</tr>
+<tr class="even">
+<td data-title="Arrangement">Platform</td>
+<td data-title="Evidence to inspect">A service returns a receipt. Inspect the agreement about source identity and a record of what the service actually returned.</td>
+</tr>
+<tr class="odd">
+<td data-title="Arrangement">Distributed</td>
+<td data-title="Evidence to inspect">The platform establishes the issuing context. The product checks that context against its open job. Inspect both ends of that exchange.</td>
+</tr>
+<tr class="even">
+<td data-title="Arrangement">External</td>
+<td data-title="Evidence to inspect">A colleague or supplier reports a result. Establish which work the answer covers, how it was delivered and how its use was governed.</td>
+</tr>
+</tbody>
+</table>
+<h3>The state behind a display</h3>
+<p>The physical fixture, actual users, running configuration and state of the shared store belong to the situation being investigated. A dashboard represents selected observations of that situation. Its green indicator may lag a change in routing. Shared Reality supplies the wider context in which different actors encounter consequences. [T §3, P §6]</p>
+<p><strong>Failure to distinguish.</strong> A platform log shows a successful response. The consumer log is missing. The response supports provision at the interface. Use in the classification remains open. If a complete trace instead shows the operator ignored it, that supports a different conclusion.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p6">Next · Knowledge</a></div></section>
+<section class="page" id="p6"><div class="tagline">06 / 21 · 05   /   Knowledge</div><div><h2>5. What can another product learn?</h2>
+<p>A support note says “wrong job”. Before changing the family rule, compare a reused local identifier, a stale display and an older instruction. Each can yield a plausible but inappropriate answer. They lead to different repairs. [P §9, S §5]</p>
+<table>
+<thead>
+<tr class="header">
+<th>SEDM</th>
+<th>Product reading</th>
+<th>Work in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="SEDM">Software Purpose</td>
+<td data-title="Product reading">Product Purpose</td>
+<td data-title="Work in the example">Make each decision answerable to the work it concerned.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Software Inquiry / Research</td>
+<td data-title="Product reading">Product Inquiry / Research</td>
+<td data-title="Work in the example">Ask where the same job labels can recur.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Software Evidence</td>
+<td data-title="Product reading">Product Evidence</td>
+<td data-title="Work in the example">Compare original work orders with delivered replies.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Software Knowledge Synthesis</td>
+<td data-title="Product reading">Product Knowledge Synthesis</td>
+<td data-title="Work in the example">Distinguish reuse across stations from an old local instruction.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Software Engineering Knowledge Corpus</td>
+<td data-title="Product reading">Product Knowledge Corpus</td>
+<td data-title="Work in the example">Keep the finding with the products and period it covers.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Software Engineering Theory / Doctrine</td>
+<td data-title="Product reading">Product Theory / Doctrine</td>
+<td data-title="Work in the example">Describe when a service can rely on a local name.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Software Formalization</td>
+<td data-title="Product reading">Product Formalization</td>
+<td data-title="Work in the example">State the matching rule and its boundary.</td>
+</tr>
+</tbody>
+</table>
+<h3>Preserve the limits of a finding</h3>
+<p>Keep the work orders, versions, observations and comparison that support the proposed explanation. Record which products were examined and where identifiers could recur. A correction at a single site can remain local until there is a reason to generalize it.</p>
+<p>The objective itself can be reconsidered. A team may find that simultaneous work by visiting staff changes whose needs the service must meet. Preserve the earlier objective and the grounds for the revision.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p7">Next · Six models</a></div></section>
+<section class="page" id="p7"><div class="tagline">07 / 21 · 06   /   Models</div><div><h2>6. Six models, different decisions</h2>
+<p>A shared store appears in both the product model and the platform dependency model. The first explains what service a user receives. The second explains how a provider supplies part of it and what happens if the interface changes. [P §§10–11, S §6]</p>
+<table>
+<thead>
+<tr class="header">
+<th>SEDM</th>
+<th>Product reading</th>
+<th>Work in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="SEDM">Software Organization Model</td>
+<td data-title="Product reading">Product Context Model</td>
+<td data-title="Work in the example">Name the station operators and the platform steward.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Software System Model</td>
+<td data-title="Product reading">Product Model</td>
+<td data-title="Work in the example">Distinguish the two products and the workflows they serve.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Software System Model</td>
+<td data-title="Product reading">Platform Dependency Model</td>
+<td data-title="Work in the example">Locate the shared reply store and the handoff it promises.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Software Artifact Model</td>
+<td data-title="Product reading">Requirements Model</td>
+<td data-title="Work in the example">Require an answer for this particular work order.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Software Artifact Model</td>
+<td data-title="Product reading">Specification Model</td>
+<td data-title="Work in the example">Define acceptance for a match, conflict or missing source.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Architecture / Design Model</td>
+<td data-title="Product reading">Product Architecture / Design Model</td>
+<td data-title="Work in the example">Choose how the consumer obtains and compares origin.</td>
+</tr>
+</tbody>
+</table>
+<p>The middle column follows the six model headings of the approved specification. Each row selects one relevant software responsibility for navigation. A context model can also describe external systems, and a requirement can draw on a purpose, evidence and several design constraints. The table leaves those other links available.</p>
+<h3>Keep the decision visible</h3>
+<p>Suppose Field can work offline. Its team must explain how a delayed reply will be associated with the right work and whether a late answer is acceptable. The family may leave the storage mechanism open while fixing the timing condition. A system that cannot meet that condition must expose the difference.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p8">Next · Release and activation</a></div></section>
+<section class="page" id="p8"><div class="tagline">08 / 21 · 07   /   Operation</div><div><h2>7. A release and an activation</h2>
+<p>One tested package is available to both products. Only Bench at station A is switched over. Each row gives a possible place to look for evidence. A configuration change may revisit just a few of these responsibilities. [P §§12–14, S §§7, 10]</p>
+<table>
+<thead>
+<tr class="header">
+<th>SEDM</th>
+<th>Product reading</th>
+<th>Work in the example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="SEDM">Change / Implementation</td>
+<td data-title="Product reading">Implementation / Change</td>
+<td data-title="Work in the example">Change the lookup or the routing rule.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Build / Integration</td>
+<td data-title="Product reading">Build / Integration</td>
+<td data-title="Work in the example">Exercise two products against a shared test store.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Release / Deployment</td>
+<td data-title="Product reading">Release</td>
+<td data-title="Work in the example">Make the tested package available to both product teams.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Release / Deployment</td>
+<td data-title="Product reading">Deployment / Activation</td>
+<td data-title="Work in the example">Enable the change for Bench at station A.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Operation</td>
+<td data-title="Product reading">Operation</td>
+<td data-title="Work in the example">Run the next eligible job and consume the reply.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Observation</td>
+<td data-title="Product reading">Observation</td>
+<td data-title="Work in the example">Read the effective setting and actual source.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Feedback</td>
+<td data-title="Product reading">Feedback</td>
+<td data-title="Work in the example">Return a discrepancy to the service owner.</td>
+</tr>
+<tr class="even">
+<td data-title="SEDM">Learning</td>
+<td data-title="Product reading">Learning</td>
+<td data-title="Work in the example">Retain the correction in design and regression tests.</td>
+</tr>
+<tr class="odd">
+<td data-title="SEDM">Capability Evolution</td>
+<td data-title="Product reading">Capability Evolution</td>
+<td data-title="Work in the example">Keep the check available across ordinary staff changes.</td>
+</tr>
+</tbody>
+</table>
+<p>The act of enabling a new rule can realize Action. The changed setting is a direct Result. Whether fewer jobs receive the wrong answer is a further question. It requires observations of comparable opportunities and attention to changes in the work.</p>
+<p>A migration, rollback or change to a manual procedure may also realize Action. A team can change what happens without compiling a new package.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p9">Next · From a need to a contract</a></div></section>
+<section class="page" id="p9"><div class="tagline">09 / 21 · 08   /   Product contract</div><div><h2>8. From a need to a checkable contract</h2>
+<p>“We need reliable replies” leaves several decisions unresolved. A team can preserve flexibility by specifying the condition another system must satisfy, then recording the design it chose. [P §§10–11, 21–23]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Example for this family</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Item">Purpose</td>
+<td data-title="Example for this family">Allow an operator to justify a classification against the work actually performed.</td>
+</tr>
+<tr class="even">
+<td data-title="Item">Requirement R1</td>
+<td data-title="Example for this family">A reply for another job must never qualify as verification of this job.</td>
+</tr>
+<tr class="odd">
+<td data-title="Item">Specification C1</td>
+<td data-title="Example for this family">On this route, accept only evidence for the same work, effective duty, fixture and reference, checked at or after opening and used at or after the check but before classification. Withhold acceptance when identity is unresolved.</td>
+</tr>
+<tr class="even">
+<td data-title="Item">Design D1</td>
+<td data-title="Example for this family">Carry the issuing product and station with the reply and compare them at consumption.</td>
+</tr>
+<tr class="odd">
+<td data-title="Item">Design D2</td>
+<td data-title="Example for this family">Route the request to a correctly isolated register in which the local work identifier is unique for the relevant period.</td>
+</tr>
+<tr class="even">
+<td data-title="Item">System decision</td>
+<td data-title="Example for this family">Name one design or another justified alternative, its providers, version, exception handling and acceptance tests.</td>
+</tr>
+</tbody>
+</table>
+<h3>What can vary?</h3>
+<p>D1 and D2 are alternatives. A design using a globally unique work identifier might also satisfy R1. A concrete specification has to explain how that identifier is assigned, how long it remains unique and how the consumer uses it.</p>
+<p><strong>A useful distinction.</strong> A missing record can leave historical use unknown. A prospective policy can still require the operator to wait or use another permitted route.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p10">Next · Permission and adoption</a></div></section>
+<section class="page" id="p10"><div class="tagline">10 / 21 · 09   /   Decisions</div><div><h2>9. Permission to release and permission to use</h2>
+<p>The engineering team validates a common comparison rule. The product steward accepts a pilot at Bench A. A station lead can enable it there. Field requires a separate operating decision. Record the scope and time of each grant. [E §§8–11, S §9, P §§18–20]</p>
+<table>
+<thead>
+<tr class="header">
+<th>State in this example</th>
+<th>What would reopen the question?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="State in this example">Validated and waiting</td>
+<td data-title="What would reopen the question?">The steward has a test record but no rollout decision. Revisit when the target stations and operating costs are known.</td>
+</tr>
+<tr class="even">
+<td data-title="State in this example">Hold and monitor</td>
+<td data-title="What would reopen the question?">A product owner awaits evidence on delayed replies. Name the review date, the event that ends the hold and the responsible person.</td>
+</tr>
+<tr class="odd">
+<td data-title="State in this example">Capability debt</td>
+<td data-title="What would reopen the question?">A required route is unavailable at Field. Record the shortfall, risk, temporary provision and owner of the remedy.</td>
+</tr>
+<tr class="even">
+<td data-title="State in this example">Rejected or superseded</td>
+<td data-title="What would reopen the question?">Preserve the reason, the relevant comparison and the version that displaced the proposal.</td>
+</tr>
+</tbody>
+</table>
+<h3>What if an operator acted outside the grant?</h3>
+<p>A time-stamped trace can establish that a reply was used. A separate rule can show the route was prohibited. Keep the observed action and the governance finding together. Lack of authority does not make the act vanish.</p>
+<p>A company may supply resources, accountability and decision authority. These duties cross several CEF roles. Commercial goals can contribute to Purpose alongside mission and user interests.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p11">Next · Evidence for acceptance</a></div></section>
+<section class="page" id="p11"><div class="tagline">11 / 21 · 10   /   Acceptance</div><div><h2>10. What must both products demonstrate?</h2>
+<p>A family can ask for comparable evidence without prescribing identical tools. State which criteria apply to every participating product and which depend on its operating situation. Record the basis for any exception. [P §§21–24, S §§8, 14]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Evidence a system team could supply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Question">Correct work</td>
+<td data-title="Evidence a system team could supply">One genuine match and a reply for a different station with identical local labels. Preserve both work orders.</td>
+</tr>
+<tr class="even">
+<td data-title="Question">Integration</td>
+<td data-title="Evidence a system team could supply">A record of the origin the platform supplied and the identity the consumer checked. Repeat after a provider change.</td>
+</tr>
+<tr class="odd">
+<td data-title="Question">Operation</td>
+<td data-title="Evidence a system team could supply">The installed build, active rule, response time and trace of what happened when a reply was delayed.</td>
+</tr>
+<tr class="even">
+<td data-title="Question">Migration</td>
+<td data-title="Evidence a system team could supply">Comparable records before and after the move. Check old and new names, retained replies and rollback behaviour.</td>
+</tr>
+<tr class="odd">
+<td data-title="Question">User outcome</td>
+<td data-title="Evidence a system team could supply">A separate observation of whether operators classified the intended items correctly under comparable conditions.</td>
+</tr>
+</tbody>
+</table>
+<h3>Where the criteria become exact</h3>
+<p>A system specification identifies the allowed providers, timing limits, evidence sources and thresholds. It also names who may approve exceptions. The table selects a few questions for this family. Other settings can require evidence about reliability, privacy, safety, compatibility or accessibility.</p>
+<p>The next exercise examines identity and timing only, with permission as a separate observation. It cannot certify all these criteria.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p12">Next · Which correction travels?</a></div></section>
+<section class="page" id="p12"><div class="tagline">12 / 21 · 11   /   Learning</div><div><h2>11. Which correction should travel?</h2>
+<p>At Bench A an operator notices that a reply arrived from another station. The team also discovers a display that rounds times. A single meeting considers both problems. The minutes authorize an origin check. Which finding informed that decision? [T §7.1, E §14.3, S §11]</p>
+<h3>Two links to investigate</h3>
+<p>Find a record that both describes the cross-station incident and served as a reason for changing C1. A separate finding about the display can explain a change to the clock format. It cannot supply the missing link to the origin rule merely because both decisions appear in one document.</p>
+<p>Now look at the next job. A working comparison on that job can establish use. It cannot recover missing grounds for the earlier revision. Minutes supporting a revision leave later use to be established separately.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>What the record would need to show</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Claim">Feedback</td>
+<td data-title="What the record would need to show">The owner received selected evidence about the result under review.</td>
+</tr>
+<tr class="even">
+<td data-title="Claim">Learning</td>
+<td data-title="What the record would need to show">The team retained the revised condition in its specification and tests.</td>
+</tr>
+<tr class="odd">
+<td data-title="Claim">Capability</td>
+<td data-title="What the record would need to show">The check remained available to the relevant operators on comparable later jobs.</td>
+</tr>
+<tr class="even">
+<td data-title="Claim">Family reach</td>
+<td data-title="What the record would need to show">Each product adopted or otherwise provided the required check in the configuration being assessed.</td>
+</tr>
+</tbody>
+</table>
+<p>A platform contract might be withdrawn after the rule has been learned. The rule can remain in the handbook while the ability to execute it is lost. A team could also acquire a working check from another provider. [P §§14–17, T §§5.12–5.15]</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p13">Next · Four work orders</a></div></section>
+<section class="page" id="p13"><div class="tagline">13 / 21 · 12   /   Four jobs</div><div><h2>12. One label in four histories</h2>
+<p>Take job J from the <a href="https://muharremayici.github.io/pd-kst-cef/sedm/#p13">SEDM measurement example</a>. The job runs under system version 13 and instruction revision 4, duty P. The fixture is F7 and the reference is R2. The job starts at 09.05. Verification occurs at 09.08, the service uses the answer at 09.09 and classification follows at 09.10.</p>
+<h3>What changes in the family example?</h3>
+<p>Make four separate fictional work orders. The products Bench and Field operate at stations A and B. Each station uses the same local values and times for its own job in each product. Each of the four replies is issued for just one of these orders. The four physical tasks differ.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Work order</th>
+<th>Product and station</th>
+<th>Reply issued for it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Work order">1</td>
+<td data-title="Product and station">Bench at A</td>
+<td data-title="Reply issued for it">1, labelled J</td>
+</tr>
+<tr class="even">
+<td data-title="Work order">2</td>
+<td data-title="Product and station">Bench at B</td>
+<td data-title="Reply issued for it">2, labelled J</td>
+</tr>
+<tr class="odd">
+<td data-title="Work order">3</td>
+<td data-title="Product and station">Field at A</td>
+<td data-title="Reply issued for it">3, labelled J</td>
+</tr>
+<tr class="even">
+<td data-title="Work order">4</td>
+<td data-title="Product and station">Field at B</td>
+<td data-title="Reply issued for it">4, labelled J</td>
+</tr>
+</tbody>
+</table>
+<p>These order numbers are for the reader and the comparison. The lookup sees local information and whatever origin the particular design supplies. It does not get the answer from the order number.</p>
+<p><strong>Contrast with SEDM.</strong> The earlier exercise considered a single bounded history at a time. Here the possible replies come from several histories. A team that pools those records changes an assumption the earlier example could leave implicit.</p>
+</div><p class="via"><a class="" href="../sedm/index.html#p13">Local job in SEDM</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p14">Next · Sixteen pairings</a></div></section>
+<section class="page" id="p14"><div class="tagline">14 / 21 · 13   /   Pair comparison</div><div><h2>13. Which pairings survive?</h2>
+<p>Compare every request with every reply. For each of the four requests exactly one reply concerns the intended work. A comparison can admit a pair even if the system never used it. This table counts admissible pairs under each method. [P §§5, 11, 21]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Information considered</th>
+<th>Pairs admitted</th>
+<th>Of these, wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Information considered">Local fields and time</td>
+<td data-title="Pairs admitted">16</td>
+<td data-title="Of these, wrong">12</td>
+</tr>
+<tr class="even">
+<td data-title="Information considered">Also require the same product</td>
+<td data-title="Pairs admitted">8</td>
+<td data-title="Of these, wrong">4</td>
+</tr>
+<tr class="odd">
+<td data-title="Information considered">Require product and station</td>
+<td data-title="Pairs admitted">4</td>
+<td data-title="Of these, wrong">0</td>
+</tr>
+<tr class="even">
+<td data-title="Information considered">Use a correctly isolated local table</td>
+<td data-title="Pairs admitted">4</td>
+<td data-title="Of these, wrong">0</td>
+</tr>
+</tbody>
+</table>
+<h3>Why does the product alone leave four errors?</h3>
+<p>For Bench A, replies 1 and 2 both name Bench. They agree on all the local fields. Only reply 1 comes from station A. The other three requests each have one comparable distractor. That accounts for the four remaining errors.</p>
+<p>D1 makes both origin values available to the consumer. D2 limits which records are visible to the lookup. Under the assumed isolation, one local reply is visible per request. The exercise models correct routing directly. It does not test a real routing implementation.</p>
+<p><strong>Where both designs can fail.</strong> If the same station reuses J for two jobs during the retention period, even the product and station together may fail to identify the work. Require a stronger identity or demonstrate that reuse cannot occur within that period. Appendix B considers two further limits.</p>
+</div><p class="via"><a class="" href="#exercise">Explore all pairings</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p15">Next · The system handoff</a></div></section>
+<section class="page" id="p15"><div class="tagline">15 / 21 · 14   /   Handoff</div><div><h2>14. What a station must settle</h2>
+<p>A family establishes a condition for accepting a reply. The system specification chooses a provider, states the time constraint, identifies who can act and names the evidence to retain. The following is an excerpt for Bench A using D1. [P §§21–24, S §14]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Record</th>
+<th>Concrete decision in this example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Record">SYS-1 · Scope</td>
+<td data-title="Concrete decision in this example">Bench A, system 13, instruction 4, duty P. Parent for this route is Software Product Architecture v1.0, which inherits SEDM v1.0.</td>
+</tr>
+<tr class="even">
+<td data-title="Record">IF-1 · Provider</td>
+<td data-title="Concrete decision in this example">The shared register returns the origin, job, duty, revision, fixture, reference and time of the check. The station records use and classification.</td>
+</tr>
+<tr class="odd">
+<td data-title="Record">AC-1 · Identity</td>
+<td data-title="Concrete decision in this example">Compare product, station and local fields. Replies 2–4 must not qualify for work order 1. Retain the original orders separately.</td>
+</tr>
+<tr class="even">
+<td data-title="Record">AC-2 · Timing</td>
+<td data-title="Concrete decision in this example">Require the check at or after opening, use at or after the check and use strictly before classification.</td>
+</tr>
+<tr class="odd">
+<td data-title="Record">AC-3 · Authority</td>
+<td data-title="Concrete decision in this example">The station lead authorizes the route. Record both actual use and the grant in effect. Preserve a prohibited use as an incident.</td>
+</tr>
+<tr class="even">
+<td data-title="Record">EX-1 · Exception</td>
+<td data-title="Concrete decision in this example">If identity is unresolved, pause this route. Record the responsible reviewer and any independently permitted alternative.</td>
+</tr>
+</tbody>
+</table>
+<p>The full specification would also identify the remaining interfaces, role and dependency traces, versions, deviations and handoff identifiers. The implementation team can then bind its running evidence to those obligations.</p>
+<p>A local service directly under SEDM could meet the same objective using a separate table. That team must state its own identity and timing rules and demonstrate the isolation on which it relies.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p16">Next · Nexora SAGE example</a></div></section>
+<section class="page" id="p16"><div class="tagline">16 / 21 · 15   /   Program example</div><div><h2>15. Why the actual parent matters</h2>
+<p>A reader can encounter the word “optional” and infer that a system team may silently discard an inherited rule. The choice occurs when the team defines or revises the specialization. Once a specification names its parent, evaluate that version against the rules it claims to inherit. A change of parent requires an explicit new account. [R §11, P §§22–25]</p>
+<h3>Nexora SAGE</h3>
+<p><a href="https://github.com/muharremayici/nexora-sage">Nexora SAGE</a> illustrates a program within a wider system. Its recorded system specification v1.0 names Software Product Architecture v1.0 as its immediate parent. The version of the software is a separate identifier. The cited <a href="https://github.com/muharremayici/nexora-sage/tree/9aecd7827682bbcc82230c085b1f29c4fc6ae772">software v1.4.0 snapshot</a> has a specific recorded build check. [S §15, R §14]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scope</th>
+<th>How far the retained evidence reaches</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Scope">Program</td>
+<td data-title="How far the retained evidence reaches"><strong>build_verified</strong> applies to the recorded software provider in the reviewed source-checkout environment.</td>
+</tr>
+<tr class="even">
+<td data-title="Scope">Composed system</td>
+<td data-title="How far the retained evidence reaches"><strong>declared_mapping</strong> covers the stated arrangement of people, AI, tools and the target repository. Runtime conduct requires evidence from those providers.</td>
+</tr>
+<tr class="odd">
+<td data-title="Scope">Product family</td>
+<td data-title="How far the retained evidence reaches">Reuse by another system, product success and sustained provision would each need their own evidence.</td>
+</tr>
+</tbody>
+</table>
+<p>The author developed both the theory and the software. Work on the software preceded the theory. The Bench and Field records are fictional and independent of the program. No SAGE source was used to generate them.</p>
+</div><p class="via"><a class="" href="../layers/index.html#program-example">Example on the map</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p17">Next · Conformance and revision</a></div></section>
+<section class="page" id="p17"><div class="tagline">17 / 21 · 16   /   Review</div><div><h2>16. How a family claim can fail</h2>
+<p>Consider four judgments separately. Is the system eligible for this analysis? What evidence supports adaptation? Which architectural obligations does it satisfy? How did it perform against applicable rules? An incomplete record can leave one judgment open while supporting another. [T §§3–4, S §§4, 16]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>A reason to challenge the claim</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Dimension">Concept</td>
+<td data-title="A reason to challenge the claim">A purportedly complete family cannot locate Feedback in any product, platform or external arrangement.</td>
+</tr>
+<tr class="even">
+<td data-title="Dimension">Semantics</td>
+<td data-title="A reason to challenge the claim">A team treats a dashboard as Reality, a roadmap as Purpose or every deployment as the whole meaning of Action.</td>
+</tr>
+<tr class="odd">
+<td data-title="Dimension">Dependency</td>
+<td data-title="A reason to challenge the claim">A station cites a successful verification but cannot connect it to the work under review.</td>
+</tr>
+<tr class="even">
+<td data-title="Dimension">Invariant</td>
+<td data-title="A reason to challenge the claim">A report counts any captured observation as a revision of retained knowledge.</td>
+</tr>
+<tr class="odd">
+<td data-title="Dimension">Traceability</td>
+<td data-title="A reason to challenge the claim">A team claims the family version while silently removing an inherited acceptance condition.</td>
+</tr>
+</tbody>
+</table>
+<h3>When to revise the family</h3>
+<p>A new station address can be a local update. A change that allows two active orders with the same previously unique identity affects the shared assumption. Identify affected products, interfaces, retained replies and migrations. Compare compatibility, acceptance evidence and authority requirements. Record the change and preserve the older rules for earlier jobs. [P §§24–28]</p>
+<p>A family can govern shared meaning without fixing the language, cloud provider, repository structure, release cadence or commercial strategy. The examples on these pages are choices to investigate.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p18">Next · E01–E08</a></div></section>
+<section class="page" id="p18"><div class="tagline">18 / 21 · A   /   E01–E08</div><div><h2>Appendix A. From conditions to a decision</h2>
+<p>Follow a proposed correction from the work that motivated it to the decision to run a pilot. The middle column gives places to inspect. A model can describe a provider or the evidence to seek. Testing the relation requires records of the actual work. [T §6, S Appendix A, P §§7–8]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Relation</th>
+<th>Where to inspect</th>
+<th>Evidence question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="edge-1">
+<td data-title="Relation">E01 · Reality → Purpose<span class="via"><a href="#role-reality">Family example</a></span></td>
+<td data-title="Where to inspect">Operation → Product Purpose</td>
+<td data-title="Evidence question">Which actual reuse of local names motivated the family objective?</td>
+</tr>
+<tr class="even" id="edge-2">
+<td data-title="Relation">E02 · Purpose → Observation<span class="via"><a href="#role-purpose">Family example</a></span></td>
+<td data-title="Where to inspect">Product Purpose → Observation</td>
+<td data-title="Evidence question">Why inspect both the issuing station and the consuming one?</td>
+</tr>
+<tr class="odd" id="edge-3">
+<td data-title="Relation">E03 · Observation → Representation<span class="via"><a href="#role-observation">Family example</a></span></td>
+<td data-title="Where to inspect">Observation → Product Evidence</td>
+<td data-title="Evidence question">Did the stored origin come from this observation or a default?</td>
+</tr>
+<tr class="even" id="edge-4">
+<td data-title="Relation">E04 · Representation → Meaning<span class="via"><a href="#role-representation">Family example</a></span></td>
+<td data-title="Where to inspect">Product Evidence → Product Knowledge Synthesis</td>
+<td data-title="Evidence question">How was the repeated label interpreted in its own station?</td>
+</tr>
+<tr class="odd" id="edge-5">
+<td data-title="Relation">E05 · Meaning → Knowledge<span class="via"><a href="#role-meaning">Family example</a></span></td>
+<td data-title="Where to inspect">Product Knowledge Synthesis → Product Knowledge Corpus</td>
+<td data-title="Evidence question">Which comparison ruled out the earlier revision as the explanation?</td>
+</tr>
+<tr class="even" id="edge-6">
+<td data-title="Relation">E06 · Knowledge → Intent<span class="via"><a href="#role-knowledge">Family example</a></span></td>
+<td data-title="Where to inspect">Product Knowledge Corpus → Product Architecture / Design Model</td>
+<td data-title="Evidence question">Did the retained finding inform this particular proposed correction?</td>
+</tr>
+<tr class="odd" id="edge-7">
+<td data-title="Relation">E07 · Intent → Reason<span class="via"><a href="#role-intent">Family example</a></span></td>
+<td data-title="Where to inspect">Product Architecture / Design Model → Product Inquiry / Research</td>
+<td data-title="Evidence question">Which alternatives were compared for that stated change?</td>
+</tr>
+<tr class="even" id="edge-8">
+<td data-title="Relation">E08 · Reason → Decision<span class="via"><a href="#role-reason">Family example</a></span></td>
+<td data-title="Where to inspect">Product Inquiry / Research → Product Context Model</td>
+<td data-title="Evidence question">What record connects the trade-off to the limited rollout?</td>
+</tr>
+</tbody>
+</table>
+<p>For E03, both stations might show J even though a default origin was inserted. An apparently complete row can misdescribe the observation that produced it. For E08, a record of options can survive without evidence that any of them informed the choice.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p19">Next · E09–E15</a></div></section>
+<section class="page" id="p19"><div class="tagline">19 / 21 · A   /   E09–E15</div><div><h2>Appendix A. From a decision to later work</h2>
+<p>The family can name different providers at either end of a dependency. Look for an actual connection at the interface before assigning the failure to the product or the platform. [E Appendix B, S Appendix A]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Relation</th>
+<th>Where to inspect</th>
+<th>Evidence question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="edge-9">
+<td data-title="Relation">E09 · Decision → Action<span class="via"><a href="#role-decision">Family example</a></span></td>
+<td data-title="Where to inspect">Product Context Model → Deployment / Activation</td>
+<td data-title="Evidence question">Did the approval cover this product, station and action?</td>
+</tr>
+<tr class="even" id="edge-10">
+<td data-title="Relation">E10 · Action → Result<span class="via"><a href="#role-action">Family example</a></span></td>
+<td data-title="Where to inspect">Deployment / Activation → Specification Model</td>
+<td data-title="Evidence question">Which observed state changed as a result of activation?</td>
+</tr>
+<tr class="odd" id="edge-11">
+<td data-title="Relation">E11 · Result → Feedback<span class="via"><a href="#role-result">Family example</a></span></td>
+<td data-title="Where to inspect">Specification Model → Feedback</td>
+<td data-title="Evidence question">Did the owner receive evidence about that change and its effects?</td>
+</tr>
+<tr class="even" id="edge-12">
+<td data-title="Relation">E12 · Feedback → Learning<span class="via"><a href="#role-feedback">Family example</a></span></td>
+<td data-title="Where to inspect">Feedback → Learning</td>
+<td data-title="Evidence question">Which returned example led to the retained regression rule?</td>
+</tr>
+<tr class="odd" id="edge-13">
+<td data-title="Relation">E13 · Learning → Capability<span class="via"><a href="#role-learning">Family example</a></span></td>
+<td data-title="Where to inspect">Learning → Capability Evolution</td>
+<td data-title="Evidence question">Did the revision improve provision on comparable later jobs?</td>
+</tr>
+<tr class="even" id="edge-14">
+<td data-title="Relation">E14 · Capability → System<span class="via"><a href="#role-capability">Family example</a></span></td>
+<td data-title="Where to inspect">Capability Evolution → Operation</td>
+<td data-title="Evidence question">Which people and services can sustain the check across shifts?</td>
+</tr>
+<tr class="odd" id="edge-15">
+<td data-title="Relation">E15 · System → Reality<span class="via"><a href="#role-system">Family example</a></span></td>
+<td data-title="Where to inspect">Operation → Operation</td>
+<td data-title="Evidence question">What changed for actual users when the service was reorganized?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the last row.</strong> The organized service and the actual situation in which it operates remain distinct. Both may be investigated in operation. A new routing practice can change which records an operator will encounter on the next shift.</p>
+<h3>Other proposed relations</h3>
+<p>R01–R05 retain their candidate status. They concern Feedback to Observation, Learning to Representation, Capability to Observation, Knowledge to Purpose and Result to Intent. C01 locates Shared Reality as context for Reality. These entries remain separate from the fifteen principal relations.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p20">Next · Sixteen reply cases</a></div></section>
+<section class="page" id="p20"><div class="tagline">20 / 21 · B   /   Evidence</div><div><h2>Appendix B. Check one reply at a time</h2>
+<p>The pair comparison tests which matches a rule admits. A second exercise fixes the request at Bench A. It reads a candidate reply and asks whether the service used a qualifying answer and whether that use was permitted. The clock and local fields come from the SEDM example. [S §§12–13]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Cases</th>
+<th>Change</th>
+<th>What is supported?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Cases">01</td>
+<td data-title="Change">The complete matching record</td>
+<td data-title="What is supported?">Timely use and permission.</td>
+</tr>
+<tr class="even">
+<td data-title="Cases">02–04</td>
+<td data-title="Change">Product, station or both differ</td>
+<td data-title="What is supported?">This reply does not qualify.</td>
+</tr>
+<tr class="odd">
+<td data-title="Cases">05–06</td>
+<td data-title="Change">One origin value is missing</td>
+<td data-title="What is supported?">The available record leaves the match open.</td>
+</tr>
+<tr class="even">
+<td data-title="Cases">07</td>
+<td data-title="Change">One origin value is unknown and the station conflicts</td>
+<td data-title="What is supported?">The known conflict excludes the reply.</td>
+</tr>
+<tr class="odd">
+<td data-title="Cases">08–13</td>
+<td data-title="Change">Change job, revision, duty, fixture, reference or time</td>
+<td data-title="What is supported?">Each change breaks a required condition.</td>
+</tr>
+<tr class="even">
+<td data-title="Cases">14</td>
+<td data-title="Change">A prohibited route was used</td>
+<td data-title="What is supported?">Qualifying use occurred. Permission failed.</td>
+</tr>
+<tr class="odd">
+<td data-title="Cases">15</td>
+<td data-title="Change">The permission record is missing</td>
+<td data-title="What is supported?">Use is supported. Permission remains open.</td>
+</tr>
+<tr class="even">
+<td data-title="Cases">16</td>
+<td data-title="Change">The record of the reply is missing</td>
+<td data-title="What is supported?">Both judgments remain open.</td>
+</tr>
+</tbody>
+</table>
+<p>The second answer concerns a permitted matching use of this reply. A failed match does not establish that an operator broke a rule. The reader assumes the supplied times and origin are reliable. It considers no other route.</p>
+<p><strong>Two checks on interpretation.</strong> An incorrectly routed table can admit a different station’s reply. Falsely attributed origin values can pass the explicit comparison. The matching rule alone cannot establish trustworthy provenance.</p>
+<p>The accompanying Python file verifies all sixteen pairs and sixteen separate reply cases. These are finite teaching examples. They supply no measured failure rate.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p21">Next · Sources and interests</a></div></section>
+<section class="page" id="p21"><div class="tagline">21 / 21 · C   /   Sources</div><div><h2>Appendix C. Versions, decisions and interests</h2>
+<h3>Reading anchors</h3>
+<ul>
+<li><strong>[T]</strong> <a href="https://github.com/muharremayici/pd-kst-cef/releases/tag/v1.10.29">Purpose-Driven Knowledge System Theory v1.10.29</a>. Sections 3–7 provide the judgments, roles, dependencies and attribution conditions.</li>
+<li><strong>[R]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/pd-ksrm/">PD-KSRM v1.3-ed.2</a>. Sections 10–12 address specialization, parentage and the reach of evidence.</li>
+<li><strong>[E]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/erm/">Engineering Reference Model v1.3-ed.1</a>. Sections 8–15 cover governance, adoption and the measurement service.</li>
+<li><strong>[S]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/sedm/">Software Engineering Domain Model v1.2-ed.1</a>. The companion and job exercise accompany the approved SEDM v1.0.</li>
+<li><strong>[P]</strong> Software Product Architecture, full specification v1.0. The author approved this exact text on 6 October 2026 as an optional intermediate specialization. Its header and §29 predate that decision.</li>
+<li><strong>[V]</strong> Layered specialization view v2.1, approved with its rendering on 6 October. The original source retains its drafting label.</li>
+</ul>
+<h3>Two earlier texts numbered v1.1</h3>
+<p>The short editorial text dated 5 October and the alignment candidate dated 7 October are distinct. The latter clarifies distributed provision, decisions and permission. Neither supersedes the approved full specification. This reading adds the family comparison, a proposed architectural mapping and evidence questions. The author approved this editorial companion and its supporting material for publication on 27 December 2026.</p>
+<p>ChatGPT assisted with preparation, comparison and technical checks under the author’s direction. The author’s <a href="https://github.com/muharremayici/pd-kst-cef/blob/v1.10.29/DISCLOSURES.md">disclosures</a> include self-funding and a potential commercial interest in Nexora SAGE.</p>
+<p><strong>Suggested citation.</strong> Ayıcı, M. (2026). <em>Software Product Architecture</em>. Editorial companion v1.2-ed.1, published edition.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#exercise">Compare the matches</a></div></section>
+<section class="band" id="exercise"><small>Four orders · Sixteen pairs</small><h2>Which replies would you admit?</h2>
+<p>Pick a rule. Rows are requests, columns are replies. <b>Right</b> means the same work, <b>Wrong</b> a different job that slipped through and <b>Out</b> a pair the rule excludes. All four jobs have the same local labels.</p>
+<fieldset id="matrix"><legend>Information used</legend><input type="radio" name="route" id="local" checked><label for="local">Local only</label><input type="radio" name="route" id="plus" ><label for="plus">Add product</label><input type="radio" name="route" id="both" ><label for="both">Add product and station</label><input type="radio" name="route" id="part" ><label for="part">Isolated tables</label><div class="res local"><div class="sq"><span class="th">Job / reply</span><span class="th">Bench A</span><span class="th">Bench B</span><span class="th">Field A</span><span class="th">Field B</span><span class="th">Bench A</span><span class="y">Right</span><span class="bad">Wrong</span><span class="bad">Wrong</span><span class="bad">Wrong</span><span class="th">Bench B</span><span class="bad">Wrong</span><span class="y">Right</span><span class="bad">Wrong</span><span class="bad">Wrong</span><span class="th">Field A</span><span class="bad">Wrong</span><span class="bad">Wrong</span><span class="y">Right</span><span class="bad">Wrong</span><span class="th">Field B</span><span class="bad">Wrong</span><span class="bad">Wrong</span><span class="bad">Wrong</span><span class="y">Right</span></div><p><b>16 admitted · 12 wrong.</b> Every reply matches the local fields.</p></div><div class="res plus"><div class="sq"><span class="th">Job / reply</span><span class="th">Bench A</span><span class="th">Bench B</span><span class="th">Field A</span><span class="th">Field B</span><span class="th">Bench A</span><span class="y">Right</span><span class="bad">Wrong</span><span class="no">Out</span><span class="no">Out</span><span class="th">Bench B</span><span class="bad">Wrong</span><span class="y">Right</span><span class="no">Out</span><span class="no">Out</span><span class="th">Field A</span><span class="no">Out</span><span class="no">Out</span><span class="y">Right</span><span class="bad">Wrong</span><span class="th">Field B</span><span class="no">Out</span><span class="no">Out</span><span class="bad">Wrong</span><span class="y">Right</span></div><p><b>8 admitted · 4 wrong.</b> Each product still has two stations.</p></div><div class="res both"><div class="sq"><span class="th">Job / reply</span><span class="th">Bench A</span><span class="th">Bench B</span><span class="th">Field A</span><span class="th">Field B</span><span class="th">Bench A</span><span class="y">Right</span><span class="no">Out</span><span class="no">Out</span><span class="no">Out</span><span class="th">Bench B</span><span class="no">Out</span><span class="y">Right</span><span class="no">Out</span><span class="no">Out</span><span class="th">Field A</span><span class="no">Out</span><span class="no">Out</span><span class="y">Right</span><span class="no">Out</span><span class="th">Field B</span><span class="no">Out</span><span class="no">Out</span><span class="no">Out</span><span class="y">Right</span></div><p><b>4 admitted · 0 wrong.</b> The two fields distinguish the four orders in this example.</p></div><div class="res part"><div class="sq"><span class="th">Job / reply</span><span class="th">Bench A</span><span class="th">Bench B</span><span class="th">Field A</span><span class="th">Field B</span><span class="th">Bench A</span><span class="y">Right</span><span class="no">Out</span><span class="no">Out</span><span class="no">Out</span><span class="th">Bench B</span><span class="no">Out</span><span class="y">Right</span><span class="no">Out</span><span class="no">Out</span><span class="th">Field A</span><span class="no">Out</span><span class="no">Out</span><span class="y">Right</span><span class="no">Out</span><span class="th">Field B</span><span class="no">Out</span><span class="no">Out</span><span class="no">Out</span><span class="y">Right</span></div><p><b>4 admitted · 0 wrong.</b> Each request can reach only its own register. This assumes correct routing.</p></div></fieldset>
+<p>Try a single reply. Assume Bench A is waiting for its own job J.</p>
+<details><summary><small>03</small> &nbsp; Bench B sends an otherwise identical reply.</summary><p>The station conflicts. A product-only comparison would admit this reply. The origin-aware comparison excludes it.</p><a href="#p14">Why four errors remain</a></details>
+<details><summary><small>06</small> &nbsp; The station of origin is unknown.</summary><p>Identity remains open. Record the missing evidence and withhold acceptance on this route until the issue is resolved.</p><a href="#p9">The acceptance condition</a></details>
+<details><summary><small>14</small> &nbsp; The right reply was used through a prohibited route.</summary><p>Use and a permission breach can both be recorded. Investigate who acted and which rule applied.</p><a href="#p10">The decision and grant</a></details></section>
+<section class="band" id="sources"><small>Reading materials</small><h2>Inspect the records</h2>
+<p>Keep the Python file, cases and pair table together. Run <code>python3 data/scope_check.py</code> from the product architecture directory with Python 3.9 or newer. The first comparison considers sixteen pairs, the second checks sixteen individual records.</p>
+<div class="buttons"><a class="" href="data/cases.json">Reply cases</a><a class="" href="data/pairs.csv">Pair table</a><a class="" href="data/scope_check.py">Python check</a><a class="" href="SPA_v1_2_ed1_EN.md">Markdown</a><a class="" href="CITATION.bib">BibTeX</a><a class="" href="SHA256SUMS.txt">File checksums</a><a class="" href="README.md">Reading notes</a></div>
+<h3>Tables and results</h3><ul><li><a class="" href="data/alignment.csv">Comparison across 29 sections</a></li><li><a class="" href="data/architecture.csv">Twenty-two product entries</a></li><li><a class="" href="data/dependencies.csv">Fifteen dependency questions</a></li><li><a class="" href="data/roles.csv">Fifteen role examples</a></li><li><a class="" href="data/pairs.csv">All sixteen pairs</a></li><li><a class="" href="data/sources.csv">Sources and checksums</a></li></ul><h3>Product specification</h3><p>The original heading predates approval. See <a href="#p21">Appendix C</a> for the scope of each decision.</p><a class="" href="contracts/SOFTWARE_PRODUCT_ARCHITECTURE_FULL_SPECIFICATION_v1_0.md">Full specification v1.0</a><div class="back"><a href="#product">↑ Product architecture</a><a href="../layers/index.html">All layers</a></div></section></main>
+<footer><span>Muharrem AYICI · Research collection</span><a href="../index.html#cite">Theory files and terms</a><a href="https://github.com/muharremayici/pd-kst-cef/issues/new">Report a discrepancy</a></footer></body></html>

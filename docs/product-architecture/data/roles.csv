@@ -1,0 +1,16 @@
+role,family,example,theory_section,role_id
+Reality,"Actual users, production environment, market/mission conditions, platform/dependency state, constraints",Two installed products share a store and reuse local job names.,5.1,reality
+Purpose,"Product mission, stakeholder/user outcome, business/public/safety objective",Keep a classification tied to the work that justified it.,5.2,purpose
+Observation,"Research, telemetry, experiments, support/incident signals, operational measurement",Inspect a station log and the work order behind a reply.,5.3,observation
+Representation,"Requirements, roadmap, models, metrics, specifications, personas, architecture artifacts","Record the product, station, local job and times.",5.4,representation
+Meaning,Interpreted user/product/market/system evidence,Recognize that two identical labels refer to different jobs.,5.5,meaning
+Knowledge,Accepted product/engineering/domain knowledge and qualified evidence,Retain the conditions under which a local lookup is reliable.,5.6,knowledge
+Intent,The local product change sought within its purpose,Prevent replies from another station from qualifying here.,5.7,intent
+Reason,"Trade-off analysis, option evaluation, risk/constraint reasoning",Compare routing by station with carrying origin on each reply.,5.8,reason
+Decision,Select a product course and check who may approve it,Choose a limited rollout for Bench at one station.,5.9,decision
+Action,"A change to the product, its release or its operation",Activate the approved lookup rule on that station.,5.10,action
+Result,Produced artifact/state/effect of product Action,The selected station now has a different effective setting.,5.11,result
+Feedback,"Returned evidence about outcomes, operation, process or environment",Send the observed mismatch and its context to the responsible team.,5.12,feedback
+Learning,"Persistent revision of knowledge, assumptions, rules, models, tests or product doctrine",Retain a revised rule and a regression example for both products.,5.13,learning
+Capability,Durable product/organization/system ability,Maintain reliable access to the matching check on later shifts.,5.14,capability
+System,Keep product responsibilities and continuity across releases,"Operators, products and platform jointly maintain the service.",5.15,system

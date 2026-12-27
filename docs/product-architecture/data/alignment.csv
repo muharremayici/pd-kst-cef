@@ -1,0 +1,30 @@
+Product v1.0 section,subject,companion v1.2-ed.1,SEDM v1.2-ed.1 sections
+1,Core contract,1–2,1–2
+2,Position in the layered architecture,2,2
+3,Product specialization scope,"2, 6–7","2, 6"
+4,Company / organization relation,"4, 9","6, 9"
+5,Platform / product boundary,"4, 11–14","4, 6"
+6,Product Operational Reality,4,4
+7,CEF inheritance,"3, Appendix A","3, Appendix A"
+8,Product role-realization contract,3,3
+9,Product knowledge architecture,5,5
+10,Product model region,6,6
+11,Requirements → Specification → Design relation,8,"6, 14"
+12,Product operational architecture,7,7
+13,Product Action realization,"7, 9","7, 9"
+14,Result and outcome discipline,"7, 11","7, 8"
+15,Product observation and feedback,"5, 11",7–8
+16,Product learning,"5, 11",7–8
+17,Product capability evolution,11,7–8
+18,Governance / Agency / Authority / Accountability,9,9
+19,Validation vs adoption,9,9
+20,Backlog / Debt / Hold,9,9
+21,Reusable product acceptance model,"10, 14","8, 14"
+22,Concrete System Specification handoff,14,14
+23,Implementation / runtime handoff,14–15,14–15
+24,Specialization conformance,16,16
+25,Evolution and versioning,16,16
+26,Non-goals,"2, 16",1–2
+27,Conforming examples,"2, 4, 14","2, 14"
+28,Counterexamples / non-conformance,"4, 7–8, 16","4, 16"
+29,Current authority boundary,Appendix C,Appendix C

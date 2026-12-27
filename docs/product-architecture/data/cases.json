@@ -1,0 +1,194 @@
+{
+  "scope": "Fictional jobs only. Four work records are ordered Bench A, Bench B, Field A, Field B. Job i and reply i describe the same work, regardless of local labels. Each product and station pair has one current job and one reply. The time values are minutes from midnight. The separate tests hold the requested job at Bench A. An empty object keeps that reply unchanged. A null value means unknown. The second answer concerns a permitted matching use of this reply only.",
+  "products": [
+    "Bench",
+    "Field"
+  ],
+  "stations": [
+    "A",
+    "B"
+  ],
+  "job": {
+    "event": "A",
+    "revision": 4,
+    "duty": "P",
+    "job": "J",
+    "system": 13,
+    "build": "B7",
+    "fixture": "F7",
+    "reference": "R2",
+    "start": 545,
+    "classified": 550
+  },
+  "reply": {
+    "system": 13,
+    "revision": 4,
+    "duty": "P",
+    "job": "J",
+    "fixture": "F7",
+    "reference": "R2",
+    "checked": 548,
+    "used": 549,
+    "permitted": true
+  },
+  "tests": [
+    {
+      "case": "01-same-work",
+      "reply": {},
+      "expected": [
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "case": "02-other-product",
+      "reply": {
+        "product": "Field"
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "03-other-station",
+      "reply": {
+        "station": "B"
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "04-other-both",
+      "reply": {
+        "product": "Field",
+        "station": "B"
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "05-unknown-product",
+      "reply": {
+        "product": null
+      },
+      "expected": [
+        "open",
+        "open"
+      ]
+    },
+    {
+      "case": "06-unknown-station",
+      "reply": {
+        "station": null
+      },
+      "expected": [
+        "open",
+        "open"
+      ]
+    },
+    {
+      "case": "07-mismatch-despite-gap",
+      "reply": {
+        "product": null,
+        "station": "B"
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "08-wrong-job",
+      "reply": {
+        "job": "K"
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "09-old-duty-revision",
+      "reply": {
+        "revision": 3
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "10-other-duty",
+      "reply": {
+        "duty": "Q"
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "11-wrong-fixture",
+      "reply": {
+        "fixture": "F8"
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "12-wrong-reference",
+      "reply": {
+        "reference": "R3"
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "13-too-late",
+      "reply": {
+        "used": 550
+      },
+      "expected": [
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "14-prohibited-use",
+      "reply": {
+        "permitted": false
+      },
+      "expected": [
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "case": "15-missing-grant-record",
+      "reply": {
+        "permitted": null
+      },
+      "expected": [
+        "yes",
+        "open"
+      ]
+    },
+    {
+      "case": "16-missing-reply-log",
+      "reply": null,
+      "expected": [
+        "open",
+        "open"
+      ]
+    }
+  ]
+}
