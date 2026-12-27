@@ -1,0 +1,30 @@
+[
+  {
+    "id": "AC2-no-time-left",
+    "base": "C15",
+    "change": {"check": 10},
+    "expected": ["pass", "fail", "pass", "yes", "breach"],
+    "reason": "Use occurred. The check and classification are both at 09.10. No use can be at or after the check and strictly before classification."
+  },
+  {
+    "id": "AC2-time-unknown",
+    "base": "C15",
+    "change": {"check": 8},
+    "expected": ["pass", "open", "pass", "yes", "unresolved"],
+    "reason": "With the check at 09.08, a valid use time is possible. Its actual time is still missing."
+  },
+  {
+    "id": "SPA-known-ban",
+    "base": "Bench-A",
+    "change": {"station": null, "permitted": false},
+    "expected": ["open", "no"],
+    "reason": "The station is unknown but the prohibition is tied to this reply. Permitted matching use is excluded."
+  },
+  {
+    "id": "SPA-grant-unknown",
+    "base": "Bench-A",
+    "change": {"station": null, "permitted": null},
+    "expected": ["open", "open"],
+    "reason": "With both the station and grant unknown, neither question can be settled."
+  }
+]

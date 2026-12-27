@@ -53,6 +53,10 @@ Investigators can already trace requirements and check implementation. Section 1
 
 ## Reproduce the internal checks
 
+For the entire trusted checkout, run `python3 -B tools/verify.py` from the repository root with Python 3.12. This offline command checks all seven layers, O1, the [decision cases](tools/checks/decisions.json), generated views, local links and file integrity. Add `--json` for structured output or `--reader-zip PATH` to verify the separately distributed reader archive. Any failure returns a nonzero exit code. The [verification workflow](.github/workflows/verify.yml) runs only in public repositories on a standard Ubuntu runner. It checks the checkout without deploying anything.
+
+The [edition record](tools/checks/edition.json) pins inventories, other reading assets and reviewed PDF page counts. On a new edition, review changed files, decision expectations and page counts before updating their pins. Source references are checked against local bytes. External sites and deployment are outside this command.
+
 | If you downloaded… | Start here | Run with Python 3.12 without optimization |
 | --- | --- | --- |
 | The repository | Open the repository root, then `cd reader` | `python3 -B evidence/check_11029.py` |
