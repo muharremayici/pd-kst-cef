@@ -21,6 +21,10 @@ def match(job, reply, fields):
 
 def classify(job, reply):
     use = match(job, reply, LOCAL + SCOPE)
+    # A prohibition on this reply rules out permitted matching use
+    # even when the origin is unknown. The match itself stays open.
+    if use == "open" and reply is not None and reply.get("permitted") is False:
+        return "open", "no"
     if use != "yes":
         return use, use  # No qualifying use, or insufficient evidence of one.
     return use, {True: "yes", False: "no", None: "open"}[reply["permitted"]]
