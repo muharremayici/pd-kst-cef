@@ -1,0 +1,223 @@
+{
+  "scope": "Historical examples and eight targeted stress cases. The supplemental checks apply only to the two retained encodings and their named variations. Internal tools are outside this edition. Original fixture names are omitted. Case numbers follow the historical order within each group. Columns are case, expected result and observed result.",
+  "results": {
+    "C9": {
+      "fixtures": [
+        [
+          "Case 01",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "Case 02",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 03",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 04",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 05",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 06",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 07",
+          "FAIL",
+          "FAIL"
+        ]
+      ],
+      "probes": [
+        {
+          "id": "G1",
+          "row": "decision",
+          "field": "provider_ids",
+          "before": [
+            "engineering_team"
+          ],
+          "after": [
+            "operator"
+          ],
+          "historical": "PASS",
+          "additional": [
+            "G1"
+          ],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "id": "G2",
+          "row": "validation_gate",
+          "field": "provider_ids",
+          "before": [
+            "validation_panel"
+          ],
+          "after": [
+            "engineering_team"
+          ],
+          "historical": "PASS",
+          "additional": [
+            "G2"
+          ],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "id": "G3",
+          "row": "activation",
+          "field": "authority_grant_refs",
+          "before": [
+            "G-OPS"
+          ],
+          "after": [
+            "G-ENG"
+          ],
+          "historical": "PASS",
+          "additional": [
+            "G3"
+          ],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "id": "G4",
+          "row": "activation",
+          "field": "accountability_binding_refs",
+          "before": [
+            "A-ACTIVATE",
+            "A-SYSVER"
+          ],
+          "after": [
+            "A-PURPOSE"
+          ],
+          "historical": "PASS",
+          "additional": [
+            "G4"
+          ],
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    "COMP": {
+      "fixtures": [
+        [
+          "Case 01",
+          "PASS",
+          "PASS"
+        ],
+        [
+          "Case 02",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 03",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 04",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 05",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 06",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 07",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 08",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 09",
+          "FAIL",
+          "FAIL"
+        ],
+        [
+          "Case 10",
+          "FAIL",
+          "FAIL"
+        ]
+      ],
+      "probes": [
+        {
+          "id": "L1",
+          "row": "backlog",
+          "field": "reentry_route",
+          "before": "adoption_gate",
+          "after": "institutionalization_readiness_review",
+          "historical": "PASS",
+          "additional": [
+            "L1"
+          ],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "id": "L2",
+          "row": "debt",
+          "field": "reentry_route",
+          "before": "institutionalization_readiness_review",
+          "after": "adoption_gate",
+          "historical": "PASS",
+          "additional": [
+            "L2"
+          ],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "id": "L3",
+          "row": "rejected",
+          "field": "rejection_reason",
+          "before": "insufficient_evidence",
+          "after": "other_typed",
+          "historical": "PASS",
+          "additional": [
+            "L3"
+          ],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "id": "L4",
+          "row": "VER-001",
+          "field": "prepared_target",
+          "before": "k13",
+          "after": "k12",
+          "historical": "PASS",
+          "additional": [
+            "L4"
+          ],
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    }
+  }
+}

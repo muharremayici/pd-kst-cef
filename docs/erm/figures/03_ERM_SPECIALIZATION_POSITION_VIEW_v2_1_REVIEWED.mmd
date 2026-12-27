@@ -1,0 +1,25 @@
+%% ERM Specialization Position View v2.1
+%% Status: REVIEWED SOURCE CANDIDATE v2.1 — NOT HUMAN-SEALED
+%% The existing sealed Governed Engineering Capability Evolution View remains
+%% independently normative for that named scoped view.
+flowchart TB
+    accTitle: ERM — specialization and architecture — reviewed candidate v2.1, not sealed
+    accDescr: Overview of engineering knowledge/execution architecture. The existing sealed detailed governed view is not replaced.
+    PDKSRM["PD-KSRM"] --> ERM["ERM<br/>Engineering Reference Model"]
+
+    subgraph EK["Engineering Knowledge Architecture"]
+      direction TB
+      P["Purpose"] --> RSH["Research"] --> EV["Evidence"] --> SYN["Knowledge Synthesis"] --> COR["Engineering Knowledge Corpus"] --> TH["Engineering Theory"] --> FOR["Engineering Formalization"]
+    end
+
+    subgraph EX["Engineering Execution Architecture"]
+      direction TB
+      ORG["Organization Model"] --> SYS["Engineering System Model"] --> DEL["Deliverable Model"] --> DES["Engineering Design"]
+      DES --> IMP["Implementation"] --> OP["Operation"] --> OBS["Observation"] --> FB["Feedback"] --> L["Learning"] --> CAP["Capability Evolution"]
+    end
+
+    ERM -. "specializes / constrains" .-> EK
+    ERM -. "specializes / constrains" .-> EX
+    ERM --> CON["Engineering Constraints & Conformance"]
+    ERM -. "scoped named view" .-> GECEV["Governed Engineering Capability Evolution View v1.0<br/>separately human-sealed / normative Mermaid"]
+    ERM --> ED["Engineering Domain Specification"]

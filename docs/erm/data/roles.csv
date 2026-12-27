@@ -1,0 +1,16 @@
+role,engineering,station_example,theory_section,role_id
+Reality,"Actual bounded operating conditions, constraints and consequences","The actual fixture, item, configuration and working conditions.",5.1,reality
+Purpose,The orientation against which work is directed and evaluated,Defensible classifications within the agreed scope and time.,5.2,purpose
+Observation,Acquisition of relevant signals and evidence,Acquire the readings and context of the disputed job.,5.3,observation
+Representation,"Structured records, models, drawings or other encodings","Encode the job, fixture, reference and time in a record.",5.4,representation
+Meaning,Interpretation of what the represented evidence signifies,Determine whether the field identifies a fixture or a reference.,5.5,meaning
+Knowledge,"Defensible, usable understanding under stated conditions",Assess which conclusion the records warrant under these conditions.,5.6,knowledge
+Intent,The specific change sought under current constraints,Make the identity check usable on the next shift.,5.7,intent
+Reason,"Inference, alternatives and trade-off evaluation","Compare a display change, a revised procedure and assisted access.",5.8,reason
+Decision,"Selection of an intervention, deferral or inaction","Choose a limited pilot, defer rollout or decline the change.",5.9,decision
+Action,An intentional engineering intervention by people or tools,Deliberately change the pilot display under the chosen plan.,5.10,action
+Result,"The direct output, state or immediate effect",The display now shows the reference identity at that station.,5.11,result
+Feedback,"Returned, relevant information about result, process or environment",Send information on the observed change to the review team.,5.12,feedback
+Learning,"Persistent revision of knowledge, rules, models or practices",Retain a revised rule after interpreting the job evidence.,5.13,learning
+Capability,Durable capacity carried by a system or its providers,Repeat the required check in time across comparable eligible jobs.,5.14,capability
+System,Coordinate engineering responsibilities and preserve continuity across handoffs,"Coordinate access, review and handoff across people and tools.",5.15,system

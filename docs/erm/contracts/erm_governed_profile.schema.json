@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pd-kst.local/schemas/erm_governed_profile_v1_0.json",
+  "title": "ERM Governed Applied Conformance Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "claim",
+    "system_boundary",
+    "upstream_pins",
+    "providers",
+    "canonical_role_bindings",
+    "authority_grants",
+    "accountability_bindings",
+    "mechanism_bindings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim": {
+      "enum": [
+        "descriptive",
+        "governed_partial",
+        "erm_governed_applied"
+      ]
+    },
+    "system_boundary": {
+      "type": "object",
+      "required": [
+        "id",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "upstream_pins": {
+      "type": "object",
+      "required": [
+        "cef_role_registry_sha256",
+        "cef_edge_registry_sha256",
+        "erm_editorial_sha256",
+        "erm_governed_view_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cef_role_registry_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cef_edge_registry_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "erm_editorial_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "erm_governed_view_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "providers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "agency"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "human",
+              "team",
+              "organization",
+              "artificial_component",
+              "hybrid"
+            ]
+          },
+          "agency": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode",
+              "scope",
+              "evidence_refs"
+            ],
+            "properties": {
+              "mode": {
+                "enum": [
+                  "direct",
+                  "collective",
+                  "delegated",
+                  "functional_artificial",
+                  "none"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "delegated_from": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "canonical_role_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "provider_ids"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "provider_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "authority_grant_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "accountability_binding_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "authority_grants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "subject_provider",
+          "source",
+          "permissions",
+          "scope",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "subject_provider": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "permissions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "purpose_approve",
+                "observe",
+                "decide",
+                "act",
+                "hold",
+                "validate_candidate",
+                "adopt_candidate",
+                "institutionalize",
+                "activate",
+                "policy_update"
+              ]
+            }
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspended",
+              "revoked",
+              "expired"
+            ]
+          },
+          "delegated_from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "accountability_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "accountable_provider",
+          "object_type",
+          "target_id",
+          "scope",
+          "evidence_refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "accountable_provider": {
+            "type": "string"
+          },
+          "object_type": {
+            "enum": [
+              "purpose",
+              "decision",
+              "action",
+              "result_impact",
+              "capability_change",
+              "institutionalization",
+              "activation",
+              "system_version",
+              "learning_followthrough",
+              "remediation_rollback"
+            ]
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "escalation_or_remediation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "mechanism_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mechanism",
+          "provider_ids",
+          "authority_grant_refs",
+          "accountability_binding_refs",
+          "evidence_refs"
+        ],
+        "properties": {
+          "mechanism": {
+            "enum": [
+              "governance_assurance",
+              "knowledge_contract",
+              "reasoning_contract",
+              "hold_monitor",
+              "evaluation",
+              "validation_gate",
+              "adoption_gate",
+              "institutionalization",
+              "activation"
+            ]
+          },
+          "provider_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "authority_grant_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "accountability_binding_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

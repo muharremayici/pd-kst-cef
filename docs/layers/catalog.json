@@ -43,12 +43,12 @@
       "id": "engineering",
       "name": "ERM",
       "scope": "Engineering Reference Model",
-      "version": "v1.0",
-      "access": "Overview only",
+      "version": "v1.0 · reading v1.3-ed.1",
+      "access": "Published",
       "description": "How does engineering carry these obligations? The governed capability evolution view addresses governance and adoption within the wider model. It is one scoped view.",
       "kind": "domain",
       "parent": "reference",
-      "url": null
+      "url": "../erm/index.html"
     },
     {
       "id": "software",
@@ -671,8 +671,8 @@
     },
     {
       "layer": "engineering",
-      "version": "editorial v1.2",
-      "sha256": "345733eda9316d473e2dd68843b7514cd9030850f305707bbd4a45235bed68dc"
+      "version": "editorial v1.3-ed.1",
+      "sha256": "0e5f8c50ce5d09ee6200caa5a25f0e747f9a36454f01475cdd320d00084f6a32"
     },
     {
       "layer": "software",
@@ -704,5 +704,11 @@
       "version": "illustration · evidence v1.1",
       "sha256": "73288913867d0dcf0786935cd7cb1edc2eedf00dc2df2496ea40401871cd2889"
     }
-  ]
+  ],
+  "engineering": {
+    "edition": "v1.3-ed.1",
+    "stem": "ERM_v1_3_ed1_EN",
+    "status": "Published",
+    "public_model_sha256": "af976033c2cec2af999271de2e10d3f7b873b7617f5bfe2427da6b31e01edbc9"
+  }
 }

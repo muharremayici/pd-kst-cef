@@ -1,0 +1,16 @@
+id,source,target,parent_left,parent_right,engineering_left,engineering_right,question
+E01,Reality,Purpose,Operation,Purpose,Operation,Purpose,Which actual constraints bound a defensible classification?
+E02,Purpose,Observation,Purpose,Observation,Purpose,Observation,Why select the reference identity as well as the reading?
+E03,Observation,Representation,Observation,Evidence,Observation,Evidence,Does the stored record belong to the observed station and job?
+E04,Representation,Meaning,Evidence,Knowledge Synthesis,Evidence,Knowledge Synthesis,Which definition governed that field at the time?
+E05,Meaning,Knowledge,Knowledge Synthesis,Knowledge Corpus,Knowledge Synthesis,Engineering Knowledge Corpus,Does independent reference evidence support this interpretation?
+E06,Knowledge,Intent,Knowledge Corpus,Design Model,Engineering Knowledge Corpus,Engineering Design,What local change did the accepted finding motivate?
+E07,Intent,Reason,Design Model,Inquiry,Engineering Design,Research,Which alternatives address that same intent?
+E08,Reason,Decision,Inquiry,Agent Model,Research,Organization Model,Which comparison informed the actual choice?
+E09,Decision,Action,Agent Model,Enactment,Organization Model,Implementation,Was the selected edit carried out? Check permission separately.
+E10,Action,Result,Enactment,Outcome Model,Implementation,Deliverable Model,Which configuration actually changed when the edit ran?
+E11,Result,Feedback,Outcome Model,Feedback,Deliverable Model,Feedback,Did information about that same result reach review?
+E12,Feedback,Learning,Feedback,Learning,Feedback,Learning,Which dated revision persisted because of that information?
+E13,Learning,Capability,Learning,Capability Evolution,Learning,Capability Evolution,Can the service repeat the revised check on eligible jobs?
+E14,Capability,System,Capability Evolution,Operation,Capability Evolution,Operation,How does the service keep the verification route available?
+E15,System,Reality,Operation,Operation,Operation,Operation,Which actual conditions confront the next coordinated cycle?

@@ -1,0 +1,316 @@
+{
+  "scope": "Fictional alternatives for §14. System version 13 is stipulated to carry instruction revision 4 on job J. The ground_for_prior_version and old cases vary a cited revision only. An unresolved link or ambiguous entry is omitted from the positive facts and its completeness flag is false. A time is a minute from midnight. The relay is authorized under the stipulated service rule. The Q event only records an owner assignment. Its identifier checks do not apply. Each case replaces whole named base fields.",
+  "columns": [
+    "common finding for event A and P at revision 4",
+    "P verified and used in time for J",
+    "at least one such use authorized",
+    "documented path through permitted use"
+  ],
+  "target": {
+    "event": "A",
+    "revision": 4,
+    "duty": "P",
+    "job": "J",
+    "classification_minute": 550
+  },
+  "base": {
+    "about": [
+      [
+        "a",
+        "A"
+      ],
+      [
+        "b",
+        "B"
+      ]
+    ],
+    "grounds": [
+      [
+        "a",
+        4,
+        "P"
+      ],
+      [
+        "b",
+        4,
+        "Q"
+      ]
+    ],
+    "history_complete": true,
+    "job_complete": true,
+    "work": [
+      "relay",
+      "owner"
+    ]
+  },
+  "work": {
+    "relay": {
+      "revision": 4,
+      "duty": "P",
+      "job": "J",
+      "fixture": true,
+      "reference": true,
+      "verified_at": 548,
+      "used_at": 549,
+      "authorized": true
+    },
+    "owner": {
+      "revision": 4,
+      "duty": "Q",
+      "job": "J",
+      "fixture": false,
+      "reference": false,
+      "verified_at": 548,
+      "used_at": 549,
+      "authorized": true
+    },
+    "breach": {
+      "revision": 4,
+      "duty": "P",
+      "job": "J",
+      "fixture": true,
+      "reference": true,
+      "verified_at": 548,
+      "used_at": 549,
+      "authorized": false
+    },
+    "other_job": {
+      "revision": 4,
+      "duty": "P",
+      "job": "K",
+      "fixture": true,
+      "reference": true,
+      "verified_at": 548,
+      "used_at": 549,
+      "authorized": true
+    },
+    "old": {
+      "revision": 3,
+      "duty": "P",
+      "job": "J",
+      "fixture": true,
+      "reference": true,
+      "verified_at": 548,
+      "used_at": 549,
+      "authorized": true
+    },
+    "late": {
+      "revision": 4,
+      "duty": "P",
+      "job": "J",
+      "fixture": true,
+      "reference": true,
+      "verified_at": 551,
+      "used_at": 552,
+      "authorized": true
+    },
+    "partial": {
+      "revision": 4,
+      "duty": "P",
+      "job": "J",
+      "fixture": true,
+      "reference": false,
+      "verified_at": 548,
+      "used_at": 549,
+      "authorized": true
+    },
+    "unused": {
+      "revision": 4,
+      "duty": "P",
+      "job": "J",
+      "fixture": true,
+      "reference": true,
+      "verified_at": 548,
+      "used_at": 550,
+      "authorized": true
+    }
+  },
+  "cases": [
+    {
+      "case": "I_permitted_relay",
+      "replace": {},
+      "expected": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "case": "II_other_finding",
+      "replace": {
+        "grounds": [
+          [
+            "b",
+            4,
+            "P"
+          ],
+          [
+            "b",
+            4,
+            "Q"
+          ]
+        ]
+      },
+      "expected": [
+        "no",
+        "yes",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "case": "III_meeting_only",
+      "replace": {
+        "grounds": [
+          [
+            "b",
+            4,
+            "Q"
+          ]
+        ],
+        "history_complete": false
+      },
+      "expected": [
+        "open",
+        "yes",
+        "yes",
+        "open"
+      ]
+    },
+    {
+      "case": "only_Q",
+      "replace": {
+        "work": [
+          "owner"
+        ]
+      },
+      "expected": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "ambiguous_entry",
+      "replace": {
+        "work": [],
+        "job_complete": false
+      },
+      "expected": [
+        "yes",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    {
+      "case": "prohibited_route",
+      "replace": {
+        "work": [
+          "breach"
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "ground_for_prior_version",
+      "replace": {
+        "grounds": [
+          [
+            "a",
+            3,
+            "P"
+          ],
+          [
+            "b",
+            4,
+            "Q"
+          ]
+        ]
+      },
+      "expected": [
+        "no",
+        "yes",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "case": "other_job",
+      "replace": {
+        "work": [
+          "other_job"
+        ]
+      },
+      "expected": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "old",
+      "replace": {
+        "work": [
+          "old"
+        ]
+      },
+      "expected": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "late",
+      "replace": {
+        "work": [
+          "late"
+        ]
+      },
+      "expected": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "partial",
+      "replace": {
+        "work": [
+          "partial"
+        ]
+      },
+      "expected": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "unused",
+      "replace": {
+        "work": [
+          "unused"
+        ]
+      },
+      "expected": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    }
+  ]
+}

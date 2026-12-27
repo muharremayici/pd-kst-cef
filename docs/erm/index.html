@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Reference Model · PD-KST</title><meta name="author" content="Muharrem AYICI"><meta name="description" content="Read the full engineering model and its governed view. Trace the revision of a rule through a second shift.">
+<link rel="canonical" href="https://muharremayici.github.io/pd-kst-cef/erm/"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../layers/style.css"><style>@media(max-width:405px){header nav{font-size:13px}}</style><style>#governed .duo{display:grid;grid-template-columns:1.04fr 1fr;gap:32px;align-items:start}
+#governed img{height:auto;width:100%;border:1px solid #dbe1e6}#governed ol{padding-left:1.3em}#governed li{margin:.65em 0}
+#governed .duo p:first-child{margin-top:0}#p4 td:first-child{min-width:9.5em}
+tr:target>td{background:#fff1c8!important}tr:target>td:first-child{box-shadow:inset 4px 0 #af6615}
+.page .via{font:14px/1.5 DM,Arial,sans-serif;color:#075e56;margin-top:8px;display:block}
+#p1 .title{font:normal clamp(31px,4vw,47px)/1.16 Lora,serif;color:#193450}
+#p1 h2{font-size:clamp(23px,3vw,30px);margin-top:15px}
+#p3 img{max-width:680px;margin:auto;display:block}
+#sources li{padding:.2em 0}#sources ul{padding-left:1.25em}
+@media(max-width:780px){#governed .duo{grid-template-columns:1fr;gap:5px}}
+@media(max-width:405px){header nav{font-size:13px}}</style></head>
+<body><a class="skipnav" href="#main">Skip to content</a><header><a href="../index.html"><img src="../assets/mark.svg" alt="">PD-KST</a><nav aria-label="Primary">
+<a href="../paper.html">Theory</a><a href="../layers/index.html">Layers</a><a href="../pd-ksrm/index.html">PD-KSRM</a><a href="../erm/index.html">ERM</a><a href="https://github.com/muharremayici/pd-kst-cef">GitHub</a></nav></header>
+<main id="main"><section class="intro" id="engineering"><small>ERM · v1.3-ed.1 · Published</small>
+<h1>Engineering <em>Reference Model</em></h1>
+<p>One shift changes a rule. The next shift cannot open the record it needs. Can the service still perform the check in time?</p>
+<p class="ref">Muharrem AYICI · 27 December 2026</p>
+<div class="buttons"><a class="primary" href="#contents">Read online</a><a class="" href="ERM_v1_3_ed1_EN.pdf">PDF · 27 pages</a><a href="#governed">Governed view</a><a href="#p15">Worked case</a><a href="#sources">Data and sources</a></div></section>
+<section class="band" id="contents"><small>Reader’s guide</small><h2>Which question are you asking?</h2>
+<p>Start with the <a href="#p3">full architecture</a> to locate an engineering responsibility. Use the <a href="#governed">governed view</a> to trace a decision through adoption and activation. Compare the <a href="#p16">reason for the revision</a> with the <a href="#p17">later job</a>.</p>
+<div class="toc"><a href="#p1"><small>01</small> Scope and abstract</a><a href="#p2"><small>02</small> Full model and view</a><a href="#p3"><small>03</small> Position diagram</a><a href="#p4"><small>04</small> Fifteen roles</a><a href="#p5"><small>05</small> System boundary</a><a href="#p6"><small>06</small> Knowledge architecture</a><a href="#p7"><small>07</small> Execution architecture</a><a href="#p8"><small>08</small> Warrant and alternatives</a><a href="#p9"><small>09</small> Agency and authority</a><a href="#p10"><small>10</small> Reviewable holds</a><a href="#p11"><small>11</small> Result and feedback</a><a href="#p12"><small>12</small> Validation and adoption</a><a href="#p13"><small>13</small> Version and activation</a><a href="#p14"><small>14</small> Recovery and return</a><a href="#p15"><small>15</small> Measurement station</a><a href="#p16"><small>16</small> Finding and revision</a><a href="#p17"><small>17</small> Next shift</a><a href="#p18"><small>18</small> Nexora SAGE example</a><a href="#p19"><small>19</small> Conformance</a><a href="#p20"><small>20</small> Related work</a><a href="#p21"><small>21</small> Diagnosis and limits</a><a href="#p22"><small>22</small> Review record</a><a href="#p23"><small>23</small> E01–E08</a><a href="#p24"><small>24</small> E09–E15</a><a href="#p25"><small>25</small> Declaration checks</a><a href="#p26"><small>26</small> Authority record</a><a href="#p27"><small>27</small> References and interests</a></div><div class="booklinks"><a href="../layers/index.html#layers">All layers</a><a href="../pd-ksrm/index.html#p5">Parent diagram</a><a href="../layers/index.html#trace">Trace a role</a><a href="../paper.html">Theory v1.10.29</a></div></section>
+<section class="page" id="p1"><div class="tagline">01 / 27 · Scope and abstract</div><div><div class="title">Engineering Reference Model</div>
+<h2>From a finding to a working engineering practice</h2>
+<p>Muharrem AYICI · 27 December 2026<br>
+Editorial companion v1.3-ed.1 · Published edition</p>
+<p>A team installs a check on a measurement workstation. The next shift can explain the change but cannot open the reference record. A maintenance engineer can open it. Did the service carry out the check? Could it repeat the check tomorrow?</p>
+<h3>Abstract</h3>
+<p>The Engineering Reference Model (ERM) specializes the Purpose-Driven Knowledge System Reference Model (PD-KSRM) for engineering. It connects inquiry, evidence and formalization to the design, operation and adaptation of a system. A separate governed view sets out how an organization evaluates, authorizes, adopts and activates a proposed change.</p>
+<p>This article follows a fictional measurement service from a disputed classification to a later shift. It identifies which finding informed a particular obligation, who had permission to carry it out and which records would show that the obligation reached practice. Technical validation, organizational adoption, activation and subsequent performance can each have a different answer.</p>
+<p>The accompanying tables trace seventeen architectural responsibilities and fifteen functional dependencies. Two historical declaration checks are examined with retained and deliberately altered examples. These examples test the reach of the checks. The effect of using ERM on engineering outcomes remains an empirical question.</p>
+<blockquote>
+<p><strong>Reading guide.</strong> For the full architecture, start with §§1–6. For the governed view, use §§7–13. For a concrete engineering review, start with §14 and compare the two job histories. Appendices A–D supply questions, traces, checks and sources.</p>
+</blockquote>
+<p><strong>Basis.</strong> <a href="https://github.com/muharremayici/pd-kst-cef/releases/tag/v1.10.29">PD-KST v1.10.29</a> · <a href="https://muharremayici.github.io/pd-kst-cef/pd-ksrm/">PD-KSRM v1.3-ed.2</a> · ERM reference contract v1.0.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p2">Next · Full model and view</a></div></section>
+<section class="page" id="p2"><div class="tagline">02 / 27 · 01–02   /   Scope</div><div><h2>1. What did delivery establish?</h2>
+<p>A team delivers a tool, obtains approval and announces an improved service. An engineer investigating the announcement needs to know what the approval covered. It may have covered a pilot station during one shift. The delivered tool may require a reference object that a second station lacks. The service may even have improved for a different reason.</p>
+<p>ERM helps a reviewer locate which part of the account needs evidence. Finding that a procedure changed sends the reviewer to the job history. Finding that it never changed sends the reviewer back to the decision and the attempted edit. The distinction matters when the two diagnoses suggest different remedies.</p>
+<h2>2. Three sources of engineering obligations</h2>
+<p>Purpose-Driven Knowledge System Theory (PD-KST) provides the explanatory claims. CEF identifies the functional roles and dependencies. PD-KSRM organizes the architectural responsibilities. ERM specializes those responsibilities while leaving the discipline, technology and staffing choices open. [T §4, R §11, E §§1–2]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scope</th>
+<th>Question for the reader</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Scope">Full Engineering Reference Model</td>
+<td data-title="Question for the reader">How does an engineering system develop knowledge, model work, operate, specialize and preserve its inherited constraints?</td>
+</tr>
+<tr class="even">
+<td data-title="Scope">Governed Engineering Capability Evolution View</td>
+<td data-title="Question for the reader">How does a proposed change move through authorization, evaluation and institutional adoption?</td>
+</tr>
+<tr class="odd">
+<td data-title="Scope">Companion contracts</td>
+<td data-title="Question for the reader">Which permissions, time limits, evidence and recovery paths apply to a particular governed claim?</td>
+</tr>
+</tbody>
+</table>
+<p>A team can use the full model to locate a missing design responsibility without claiming compliance with the governed view. Conversely, an adoption record accounts for only a small part of an engineering architecture. A claim about the full model must also address the foundations, knowledge and execution structures, domain specialization and conformance. [E §§3–8, G, C]</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p3">Next · Position diagram</a></div></section>
+<section class="page" id="p3"><div class="tagline">03 / 27 · 02   /   Figure 1</div><div><h2>Where engineering enters the architecture</h2>
+<p><img src="figures/03_ERM_SPECIALIZATION_POSITION_VIEW_v2_1_REVIEWED.png" alt="Figure 1. Engineering specialization and the two architectural structures."></p>
+<p><strong>Figure 1.</strong> The approved position view places engineering knowledge and execution side by side. The callout to the governed view identifies a narrower subject. The engineering domain specification is the next specialization in this branch. [V]</p>
+<p>Read the arrows within each structure as architectural relationships. A test can expose a design mistake while the team is still developing the procedure. An inquiry can continue after a service has begun operating. The figure allows both situations.</p>
+<p>The source retains the status line it carried at review. A later decision accepted this exact version and its associated rendering. The more detailed governed diagram has its own source and authority, discussed in §8.</p>
+</div><p class="via"><a class="" href="figures/03_ERM_SPECIALIZATION_POSITION_VIEW_v2_1_REVIEWED.png">View full figure</a> · <a class="" href="figures/03_ERM_SPECIALIZATION_POSITION_VIEW_v2_1_REVIEWED.mmd">Mermaid source</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p4">Next · Fifteen roles</a></div></section>
+<section class="page" id="p4"><div class="tagline">04 / 27 · 03   /   Roles</div><div><h2>3. Fifteen functions in a measurement service</h2>
+<p>The following example allocates work within one service. A provider can contribute to several functions. One function can span a person, a record system and another team. Each row points to a different question about the same work. [T §5, R §§4–8]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>What to look for at the station</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="role-reality">
+<td data-title="Role">Reality<span class="via"><a href="../layers/index.html#role-reality">All layers</a> · <a href="#edge-1">E01</a></span></td>
+<td data-title="What to look for at the station">The actual fixture, item, configuration and working conditions.</td>
+</tr>
+<tr class="even" id="role-purpose">
+<td data-title="Role">Purpose<span class="via"><a href="../layers/index.html#role-purpose">All layers</a> · <a href="#edge-2">E02</a></span></td>
+<td data-title="What to look for at the station">Defensible classifications within the agreed scope and time.</td>
+</tr>
+<tr class="odd" id="role-observation">
+<td data-title="Role">Observation<span class="via"><a href="../layers/index.html#role-observation">All layers</a> · <a href="#edge-3">E03</a></span></td>
+<td data-title="What to look for at the station">Acquire the readings and context of the disputed job.</td>
+</tr>
+<tr class="even" id="role-representation">
+<td data-title="Role">Representation<span class="via"><a href="../layers/index.html#role-representation">All layers</a> · <a href="#edge-4">E04</a></span></td>
+<td data-title="What to look for at the station">Encode the job, fixture, reference and time in a record.</td>
+</tr>
+<tr class="odd" id="role-meaning">
+<td data-title="Role">Meaning<span class="via"><a href="../layers/index.html#role-meaning">All layers</a> · <a href="#edge-5">E05</a></span></td>
+<td data-title="What to look for at the station">Determine whether the field identifies a fixture or a reference.</td>
+</tr>
+<tr class="even" id="role-knowledge">
+<td data-title="Role">Knowledge<span class="via"><a href="../layers/index.html#role-knowledge">All layers</a> · <a href="#edge-6">E06</a></span></td>
+<td data-title="What to look for at the station">Assess which conclusion the records warrant under these conditions.</td>
+</tr>
+<tr class="odd" id="role-intent">
+<td data-title="Role">Intent<span class="via"><a href="../layers/index.html#role-intent">All layers</a> · <a href="#edge-7">E07</a></span></td>
+<td data-title="What to look for at the station">Make the identity check usable on the next shift.</td>
+</tr>
+<tr class="even" id="role-reason">
+<td data-title="Role">Reason<span class="via"><a href="../layers/index.html#role-reason">All layers</a> · <a href="#edge-8">E08</a></span></td>
+<td data-title="What to look for at the station">Compare a display change, a revised procedure and assisted access.</td>
+</tr>
+<tr class="odd" id="role-decision">
+<td data-title="Role">Decision<span class="via"><a href="../layers/index.html#role-decision">All layers</a> · <a href="#edge-9">E09</a></span></td>
+<td data-title="What to look for at the station">Choose a limited pilot, defer rollout or decline the change.</td>
+</tr>
+<tr class="even" id="role-action">
+<td data-title="Role">Action<span class="via"><a href="../layers/index.html#role-action">All layers</a> · <a href="#edge-10">E10</a></span></td>
+<td data-title="What to look for at the station">Deliberately change the pilot display under the chosen plan.</td>
+</tr>
+<tr class="odd" id="role-result">
+<td data-title="Role">Result<span class="via"><a href="../layers/index.html#role-result">All layers</a> · <a href="#edge-11">E11</a></span></td>
+<td data-title="What to look for at the station">The display now shows the reference identity at that station.</td>
+</tr>
+<tr class="even" id="role-feedback">
+<td data-title="Role">Feedback<span class="via"><a href="../layers/index.html#role-feedback">All layers</a> · <a href="#edge-12">E12</a></span></td>
+<td data-title="What to look for at the station">Send information on the observed change to the review team.</td>
+</tr>
+<tr class="odd" id="role-learning">
+<td data-title="Role">Learning<span class="via"><a href="../layers/index.html#role-learning">All layers</a> · <a href="#edge-13">E13</a></span></td>
+<td data-title="What to look for at the station">Retain a revised rule after interpreting the job evidence.</td>
+</tr>
+<tr class="even" id="role-capability">
+<td data-title="Role">Capability<span class="via"><a href="../layers/index.html#role-capability">All layers</a> · <a href="#edge-14">E14</a></span></td>
+<td data-title="What to look for at the station">Repeat the required check in time across comparable eligible jobs.</td>
+</tr>
+<tr class="odd" id="role-system">
+<td data-title="Role">System<span class="via"><a href="../layers/index.html#role-system">All layers</a> · <a href="#edge-15">E15</a></span></td>
+<td data-title="What to look for at the station">Coordinate access, review and handoff across people and tools.</td>
+</tr>
+</tbody>
+</table>
+<p>When the service returns to Reality it encounters conditions that may have changed. The repeated occurrence keeps the same role identity. The two observations in the governed diagram likewise refer to different occasions. No extra roles are introduced.</p>
+<p><strong>Scope of System.</strong> The coordination function can fail even when each shift completes its own local task. The workstation service is the entity under review. Its profile is the account the reviewer gives of it. Keep the function, entity and account distinguishable. [T §5.15, A]</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p5">Next · System boundary</a></div></section>
+<section class="page" id="p5"><div class="tagline">05 / 27 · 04   /   Boundary</div><div><h2>4. Set the boundary before assessing the claim</h2>
+<p>The system under review includes two stations, their reference records, operator practice, maintenance support and the review process. An external laboratory supplies a reference object. The service depends on that interface even when the laboratory lies outside the organizational boundary.</p>
+<p><strong>Reality</strong> concerns the actual bounded conditions and consequences at the time in question. A station can have the wrong fixture while its record shows the right one. <strong>Shared Reality</strong> provides the wider context in which the laboratory and the service can refer to the same object and disagree about its condition. A common reference allows disagreement. [T §3.2, E §6.1]</p>
+<h3>Four judgments about the same case</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Judgment</th>
+<th>Evidence that would bear on it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Judgment">Eligibility for study</td>
+<td data-title="Evidence that would bear on it">An identified purpose, consequential conditions and a process within the declared scope of inquiry.</td>
+</tr>
+<tr class="even">
+<td data-title="Judgment">Maturity of adaptation</td>
+<td data-title="Evidence that would bear on it">How the service revises its practice, retains the change and responds when conditions change again.</td>
+</tr>
+<tr class="odd">
+<td data-title="Judgment">Architectural conformance</td>
+<td data-title="Evidence that would bear on it">Evidence for every role and dependency claimed at this boundary. A full claim covers all fifteen of each.</td>
+</tr>
+<tr class="even">
+<td data-title="Judgment">Compliance with policy</td>
+<td data-title="Evidence that would bear on it">The applicable rule, the actual intervention, valid permissions and any authorized exception.</td>
+</tr>
+</tbody>
+</table>
+<p>These questions can have different answers. An unauthorized edit may reveal an effective intervention and a breach. A historical fit rating cannot certify the current architecture. The five tests for comparing a specialization with its parent address another question, discussed in §16. [T §3.3, R §10]</p>
+<p><strong>Evidence gaps.</strong> If the laboratory log is inaccessible, request its signed job record or another independent trace. Record the uncertainty that remains. A verified break in the interface warrants a different finding from a missing file. When the boundary changes, register a new claim and preserve the earlier assessment.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p6">Next · Knowledge architecture</a></div></section>
+<section class="page" id="p6"><div class="tagline">06 / 27 · 05   /   Knowledge</div><div><h2>5. How engineering knowledge develops</h2>
+<p>A reference item receives different classifications after a fixture change. Before attributing the difference to handling, the team needs a way to distinguish a changed fixture from changed software, a changed reference or a recording error. The ERM knowledge architecture assigns seven responsibilities to this inquiry. [E §3, R §6]</p>
+<table>
+<thead>
+<tr class="header">
+<th>PD-KSRM</th>
+<th>Engineering responsibility</th>
+<th>Work in this case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="PD-KSRM">Purpose</td>
+<td data-title="Engineering responsibility">Purpose</td>
+<td data-title="Work in this case">Define a defensible classification and the cost of rework.</td>
+</tr>
+<tr class="even">
+<td data-title="PD-KSRM">Inquiry</td>
+<td data-title="Engineering responsibility">Research</td>
+<td data-title="Work in this case">Compare possible explanations after a fixture change.</td>
+</tr>
+<tr class="odd">
+<td data-title="PD-KSRM">Evidence</td>
+<td data-title="Engineering responsibility">Evidence</td>
+<td data-title="Work in this case">Keep readings, reference identities and relevant configurations.</td>
+</tr>
+<tr class="even">
+<td data-title="PD-KSRM">Knowledge Synthesis</td>
+<td data-title="Engineering responsibility">Knowledge Synthesis</td>
+<td data-title="Work in this case">Assess whether the apparent pattern survives comparison.</td>
+</tr>
+<tr class="odd">
+<td data-title="PD-KSRM">Knowledge Corpus</td>
+<td data-title="Engineering responsibility">Engineering Knowledge Corpus</td>
+<td data-title="Work in this case">Retain findings, exceptions and reasons for revision.</td>
+</tr>
+<tr class="even">
+<td data-title="PD-KSRM">Theory</td>
+<td data-title="Engineering responsibility">Engineering Theory</td>
+<td data-title="Work in this case">Explain how setup could affect the classification in this range.</td>
+</tr>
+<tr class="odd">
+<td data-title="PD-KSRM">Formalization</td>
+<td data-title="Engineering responsibility">Engineering Formalization</td>
+<td data-title="Work in this case">State a checkable rule and the conditions for its use.</td>
+</tr>
+</tbody>
+</table>
+<p>The middle column follows the ERM contract. Pairing its terms with the parent responsibilities is an editorial interpretation. Research here covers the investigation needed for this decision. An engineering theory can be a local explanation limited to the station and interval studied.</p>
+<p>A later inspection might show that the reference object was replaced. Preserve the earlier observation and the reason it once supported the claim. Mark the claim for review before using it with the replacement. This keeps the original investigation intelligible while stopping an expired assumption from entering a new decision unnoticed.</p>
+<p>The same report can contain an observation, an interpretation and a rule. The reviewer must be able to recover which lines do which work. Retaining a report alone cannot show whether the team still accepts its conclusion.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p7">Next · Execution architecture</a></div></section>
+<section class="page" id="p7"><div class="tagline">07 / 27 · 06   /   Execution</div><div><h2>6. From a design to actual work</h2>
+<p>The execution architecture connects four model responsibilities with six operational responsibilities. The same people may contribute to both regions. [E §4, R §§7–8]</p>
+<table>
+<thead>
+<tr class="header">
+<th>PD-KSRM</th>
+<th>ERM</th>
+<th>Evidence to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="PD-KSRM">Agent Model</td>
+<td data-title="ERM">Organization Model</td>
+<td data-title="Evidence to inspect">Allocate review, execution, access and accountability.</td>
+</tr>
+<tr class="even">
+<td data-title="PD-KSRM">Knowledge System Model</td>
+<td data-title="ERM">Engineering System Model</td>
+<td data-title="Evidence to inspect">Model the stations, reference store and external interface.</td>
+</tr>
+<tr class="odd">
+<td data-title="PD-KSRM">Outcome Model</td>
+<td data-title="ERM">Deliverable Model</td>
+<td data-title="Evidence to inspect">Specify the required record and acceptance conditions.</td>
+</tr>
+<tr class="even">
+<td data-title="PD-KSRM">Design Model</td>
+<td data-title="ERM">Engineering Design</td>
+<td data-title="Evidence to inspect">Choose a display and a path for assisted verification.</td>
+</tr>
+<tr class="odd">
+<td data-title="PD-KSRM">Enactment</td>
+<td data-title="ERM">Implementation</td>
+<td data-title="Evidence to inspect">Install the selected change and identify its version.</td>
+</tr>
+<tr class="even">
+<td data-title="PD-KSRM">Operation</td>
+<td data-title="ERM">Operation</td>
+<td data-title="Evidence to inspect">Follow an actual job at the station.</td>
+</tr>
+<tr class="odd">
+<td data-title="PD-KSRM">Observation</td>
+<td data-title="ERM">Observation</td>
+<td data-title="Evidence to inspect">Acquire a reading and the conditions under which it arose.</td>
+</tr>
+<tr class="even">
+<td data-title="PD-KSRM">Feedback</td>
+<td data-title="ERM">Feedback</td>
+<td data-title="Evidence to inspect">Return the matched report to the responsible team.</td>
+</tr>
+<tr class="odd">
+<td data-title="PD-KSRM">Learning</td>
+<td data-title="ERM">Learning</td>
+<td data-title="Evidence to inspect">Retain the revised practice after review.</td>
+</tr>
+<tr class="even">
+<td data-title="PD-KSRM">Capability Evolution</td>
+<td data-title="ERM">Capability Evolution</td>
+<td data-title="Evidence to inspect">Establish what the service can sustain across shifts.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two easy mistakes.</strong> The Deliverable Model specifies the intended classification record. A particular intervention may produce an unexpected result, including a failed configuration change. Inspect the actual station as well as its specification. Implementation is one place an Action may occur. A deliberate operational check or a rollback can also constitute Action.</p>
+<p>An Organization Model may identify a supplier while leaving the grant for a particular operator unspecified. Resolve authority at the boundary where the intervention occurred. These seventeen pairings help locate responsibilities. The parent registry retains its forty many-to-many role associations. Neither table alone establishes execution.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p8">Next · Warrant and alternatives</a></div></section>
+<section class="page" id="p8"><div class="tagline">08 / 27 · 07   /   Warrant</div><div><h2>7. Which knowledge can the team use?</h2>
+<p>The team has two records. One identifies the reference object and the station configuration. The other compares possible responses. Both may be stored in a single document. They answer different questions. [C · Knowledge and Reasoning Contracts]</p>
+<h3>Knowledge Contract</h3>
+<p>A claim is usable within conditions that support it. Record the claim, sources, provenance, scope, uncertainty, limitations, validity period and review status. Identify contradictory evidence and any superseding claim. A new configuration may invalidate a conclusion even when the archived data remain accurate.</p>
+<p>For example, the station record supports a finding that a fixture identifier was omitted on one job. That finding leaves open whether handling caused the inconsistent classification. The team can justify making the identifier visible while continuing to investigate the classification.</p>
+<h3>Reasoning Contract</h3>
+<p>Record the task, admissible inputs, assumptions, alternatives, constraints, method, risks, uncertainty and checks. Connect the reasoning to the course eventually selected. Here the team compares requiring a reference check, changing the display, revising the procedure or collecting more observations.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Evidence it calls for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Question">What supports the finding?</td>
+<td data-title="Evidence it calls for">The station record, independent reference and scope of the comparison.</td>
+</tr>
+<tr class="even">
+<td data-title="Question">Why prefer this option?</td>
+<td data-title="Evidence it calls for">The alternatives, their limitations and a reason for accepting the trade-off.</td>
+</tr>
+<tr class="odd">
+<td data-title="Question">Who could authorize it?</td>
+<td data-title="Evidence it calls for">A relevant grant in force for this provider, operation and boundary.</td>
+</tr>
+</tbody>
+</table>
+<p>An AI tool may propose an interpretation. A repeatable rule may classify the same input consistently. The reviewer still needs the source of the input, the assumptions behind the rule and the identity of the person or system that adopted the conclusion.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p9">Next · Agency and authority</a></div></section>
+<section class="page" id="p9"><div class="tagline">09 / 27 · 08   /   Governed view</div><div><h2>8. Who can act, who may act and who answers?</h2>
+<p>Read the companion diagram <em>Governed Engineering Capability Evolution View v1.0</em> (Figure G in the supplement) alongside Figure 1. Its solid arrows identify the principal transformations. Dashed arrows show constraints, context, governance or a return to the lifecycle. Actual histories may contain overlapping activities and repeated reviews.</p>
+<p>In the governed view, <strong>Agency</strong> concerns a provider’s participation in purpose, judgment and intervention. <strong>Authority</strong> concerns standing or permission to perform a defined operation. <strong>Accountability</strong> concerns who must answer for a specified object, effect or obligation. These conditions cut across the fifteen functions. [G, C · Applied Conformance Bridge]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Claim in a governed review</th>
+<th>What the reviewer must connect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Claim in a governed review">Purpose, Decision and Action</td>
+<td data-title="What the reviewer must connect">The provider, the relevant grant, its source, permission, scope, status, evidence and accountable owner.</td>
+</tr>
+<tr class="even">
+<td data-title="Claim in a governed review">Validation and adoption</td>
+<td data-title="What the reviewer must connect">Separate grounds and decisions for technical acceptance and institutional commitment. A provider may hold both permissions.</td>
+</tr>
+<tr class="odd">
+<td data-title="Claim in a governed review">Institutionalization and activation</td>
+<td data-title="What the reviewer must connect">An owner for the capability change, an authorized transition and responsibility for version and recovery.</td>
+</tr>
+<tr class="even">
+<td data-title="Claim in a governed review">Emergency route</td>
+<td data-title="What the reviewer must connect">An agreed trigger, authorized provider, permitted intervention, scope, expiry, preserved evidence, later review and applicable recovery authority.</td>
+</tr>
+</tbody>
+</table>
+<p>In the original diagram, Purpose, Decision and Action carry qualifications about legitimate authority. Those labels describe the governed path. In the theory, Decision selects a course. Action carries out an intentional intervention. If someone deliberately edits a rule outside the permitted scope, retain the edit in the history and separately record the breach. A valid grant without an edit leaves execution open. [T §§5.9–5.10, 6.3, R §8.4]</p>
+<p>A provider’s ability to alter the tool conveys no permission by itself. Trace delegated authority to its source. Check whether it was in force at the time of use and who must address any consequence. The governance envelope also covers observation, risk, rights, applicable constraints and auditability, including points beyond the arrows highlighted in the figure.</p>
+</div><p class="via"><a class="" href="#governed">See the governed diagram</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p10">Next · Reviewable holds</a></div></section>
+<section class="page" id="p10"><div class="tagline">10 / 27 · 09   /   Controlled deferral</div><div><h2>9. What happens during a hold?</h2>
+<p>A review board chooses to wait for the reference history before changing the classification procedure across both stations. That choice is a Decision. The deferred intervention has yet to occur. A separate deliberate inspection during the wait can itself be an Action with its own scope and result. [G, C · Hold / Monitor, T §§5.9–5.11]</p>
+<h3>A hold that can be reviewed</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Fictional record WK-D01</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Field">Object and rationale</td>
+<td data-title="Fictional record WK-D01">Defer general rollout because the record for the second station is incomplete.</td>
+</tr>
+<tr class="even">
+<td data-title="Field">Owner and scope</td>
+<td data-title="Fictional record WK-D01">The review coordinator monitors both stations. Only the board can release the hold under this example’s policy.</td>
+</tr>
+<tr class="odd">
+<td data-title="Field">Start and trigger</td>
+<td data-title="Fictional record WK-D01">At the first review, request the reference history. Reopen when it arrives or at the next shift handoff, whichever comes first.</td>
+</tr>
+<tr class="even">
+<td data-title="Field">Response</td>
+<td data-title="Fictional record WK-D01">Check for changed conditions and evidence expiry. Escalate an unresolved gap to the board. Record its disposition.</td>
+</tr>
+</tbody>
+</table>
+<p>The operating environment may change while a decision is on hold. Another actor may replace the fixture, or evidence may expire. Each event can alter the grounds for the next choice. At a deadline the team records an outcome, including a renewed hold with authority, escalation, further inquiry or closure.</p>
+<p>The diagram highlights a return to Observation. The companion also allows a return to Reason or Decision as appropriate. Under this governed procedure, resuming the held intervention requires a decision that authorizes it. If an operator proceeds without permission, record the Action and the breach while retaining the hold in the decision history. A justified indefinite monitoring policy still needs explicit review conditions. The record should connect the original decision, monitoring evidence and eventual re-entry or closure.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p11">Next · Result and feedback</a></div></section>
+<section class="page" id="p11"><div class="tagline">11 / 27 · 10   /   Feedback</div><div><h2>10. Follow the immediate effect and the later evidence</h2>
+<p>The pilot changes a station’s configuration. Its immediate Result is the changed configuration. The change ticket describes what someone recorded. A later classification belongs to another operation. The distinctions matter because an update can succeed while the later classification remains wrong. [T §§5.10–5.12, R Appendix D]</p>
+<h3>Read the detailed view in two passes</h3>
+<ol type="1">
+<li><strong>Before intervention.</strong> Observation acquires a signal. Representation stores the reference identifier and its time. Meaning establishes which physical object the identifier denotes. A reviewer assesses the evidence and considers alternatives.</li>
+<li><strong>After intervention.</strong> The service encounters a changed state. A second observation samples it. A corresponding record is structured and interpreted. Selected information returns to those who can use it. These are fresh occurrences of the same functions. [G]</li>
+</ol>
+<p>The observed state can reflect a maintenance change as well as the pilot. Record the observer, source, permission where applicable, boundary, sampling method, coverage, blind spots, event and observation times, latency and freshness. Preserve the raw reference, structured record and interpretation separately enough to inspect their relationship. [C · Post-Action Observation]</p>
+<p><strong>E11 in practice.</strong> A message that concerns the other station can be useful background. It leaves the claim about this pilot’s result unresolved. Link the returned information to the relevant intervention and version before using it as evidence for that claim.</p>
+<h3>What follows from feedback?</h3>
+<p>Evaluation compares the information with the standing purpose, local intent, process and stakeholder effects. It may reveal an alternative cause. For a claim of Learning, identify a lasting revision and a later check on retention. A team can retain a mistaken revision, so its accuracy and its persistence need separate evidence.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p12">Next · Validation and adoption</a></div></section>
+<section class="page" id="p12"><div class="tagline">12 / 27 · 11   /   Two decisions</div><div><h2>11. When does a proposal become a commitment?</h2>
+<p>A review team revises its understanding of the fixture problem. Sometimes the revision is enough. If the team proposes a maintained practice across stations, it has a Candidate Capability Change. Specify the originating finding, intended change, boundary, affected versions, owner, dependencies, expected benefit and risk, evidence validity and possible reversal. [C · Candidate Capability Lifecycle §§1–4]</p>
+<h3>Validation Gate</h3>
+<p>A reviewer asks whether the evidence warrants the candidate in the stated conditions. A local pilot might support a second trial while leaving a general rollout unsupported. The reviewer can validate a narrower proposal, return the formulation for revision, request new evidence or reject the claim on epistemic grounds. Preserve which version passed and the limits of that judgment.</p>
+<h3>Adoption Gate</h3>
+<p>An authorized body considers the validated candidate against priorities, resources, policy, risk and the costs of reversing course. A positive judgment creates an organizational commitment. One person may participate at both gates if properly authorized. Preserve each decision and its grounds separately.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Disposition</th>
+<th>What has been decided?</th>
+<th>Where does it go next?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Disposition">Validated Candidate Backlog</td>
+<td data-title="What has been decided?">Evidence accepted. Adoption pending.</td>
+<td data-title="Where does it go next?">Return to adoption review. Check evidence freshness.</td>
+</tr>
+<tr class="even">
+<td data-title="Disposition">Capability Debt</td>
+<td data-title="What has been decided?">Adoption recorded. Implementation deferred.</td>
+<td data-title="Where does it go next?">Review readiness for institutionalization and the cost of delay.</td>
+</tr>
+<tr class="odd">
+<td data-title="Disposition">Adopted for immediate work</td>
+<td data-title="What has been decided?">The organization commits to making the change.</td>
+<td data-title="Where does it go next?">Establish the carrier, verify readiness and identify the activation authority.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagnostic question.</strong> A proposal has been waiting for a month. Ask for the adoption record. Waiting time cannot distinguish backlog from debt. If the record is unavailable, preserve the uncertainty while seeking the decision.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p13">Next · Version and activation</a></div></section>
+<section class="page" id="p13"><div class="tagline">13 / 27 · 12   /   Version history</div><div><h2>12. Which version was actually active?</h2>
+<p>Institutionalization gives an adopted change a durable carrier. Depending on the case, the carrier might be a maintained procedure, training, tooling, a test, a policy or several of these together. Identify who keeps it usable. Incomplete preparation at one station limits a claim about both. [G, C · System / Reality Version Semantics]</p>
+<p>The operational index <em>t</em> identifies a bounded cycle. The version index <em>k</em> identifies the active system. A new measurement, external change or shift handoff can advance <em>t</em> while <em>k</em> stays fixed. The following numbers illustrate one version history.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Cycle</th>
+<th>Evidence for the declared service</th>
+<th>Active binding at the close</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Cycle">40</td>
+<td data-title="Evidence for the declared service">Version 13 is a target. One station lacks its reference link.</td>
+<td data-title="Active binding at the close">12</td>
+</tr>
+<tr class="even">
+<td data-title="Cycle">41</td>
+<td data-title="Evidence for the declared service">Both stations are prepared. The first activation attempt fails.</td>
+<td data-title="Active binding at the close">12</td>
+</tr>
+<tr class="odd">
+<td data-title="Cycle">42</td>
+<td data-title="Evidence for the declared service">A second authorized attempt succeeds for both stations.</td>
+<td data-title="Active binding at the close">13</td>
+</tr>
+<tr class="even">
+<td data-title="Cycle">43</td>
+<td data-title="Evidence for the declared service">A later job exposes a stale reference. Its effect is under review.</td>
+<td data-title="Active binding at the close">13 pending a further disposition</td>
+</tr>
+</tbody>
+</table>
+<p>Only successful activation advances the current binding to the prepared target. Preserve the prior version, target, attempt, authority, evidence, effective time and any recovery target. Report partial deployment against its own boundary. A change of notation after a successful activation must preserve the actual history.</p>
+<p><strong>What activation establishes.</strong> The governed view uses activation to identify the system in operation for the next cycle. An engineer’s switch-over operation can be analyzed as an Action at a deployment boundary. A later successful classification needs its own Action and Result at the service boundary. Entry into operation cannot supply that result.</p>
+<p>After a version change, identify the assumptions, observations and permissions that need a fresh check. Old evidence can remain useful for explaining the preceding decision.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p14">Next · Recovery and return</a></div></section>
+<section class="page" id="p14"><div class="tagline">14 / 27 · 13   /   Alternatives and recovery</div><div><h2>13. Where do interrupted changes return?</h2>
+<p>A governed account needs a way to revisit a proposal, decline it, repair incomplete work and respond to later invalidation. The full diagram shows selected paths. The lifecycle companion supplies additional return conditions. [G, C · Candidate Capability Lifecycle §§5–11]</p>
+<table>
+<thead>
+<tr class="header">
+<th>State or event</th>
+<th>What to keep and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="State or event">Validated backlog</td>
+<td data-title="What to keep and what to do">Owner, priority, trigger, supersession and freshness. Revalidate expired evidence or record an explicit bounded exception before adoption.</td>
+</tr>
+<tr class="even">
+<td data-title="State or event">Capability Debt</td>
+<td data-title="What to keep and what to do">Record adoption, owning authority, rationale, prerequisites, review date and exposure during delay. Return through readiness review.</td>
+</tr>
+<tr class="odd">
+<td data-title="State or event">Rejection</td>
+<td data-title="What to keep and what to do">Identify the gate and reason. Insufficient evidence, cost, conflict, invalid scope and lack of authority call for different responses. Explain an additional typed reason explicitly.</td>
+</tr>
+<tr class="even">
+<td data-title="State or event">Incomplete institutionalization</td>
+<td data-title="What to keep and what to do">Identify what is partial, failed, cancelled or superseded. Preserve remaining work before declaring readiness.</td>
+</tr>
+<tr class="odd">
+<td data-title="State or event">Failed or aborted activation</td>
+<td data-title="What to keep and what to do">Retain the prior active binding and the attempted target. Trace any partial effects and resulting obligations.</td>
+</tr>
+<tr class="even">
+<td data-title="State or event">Later invalidation</td>
+<td data-title="What to keep and what to do">Preserve contradictory evidence. Begin reassessment, restriction, rollback, disablement, supersession or retirement.</td>
+</tr>
+</tbody>
+</table>
+<h3>Rollback and retirement</h3>
+<p>Suppose version 13 is withdrawn after a later check. A rollback may restore the earlier configuration. Preserve the failed use, the authority for reversal, affected components, remaining effects and the verification after restoration.</p>
+<p>Retirement intentionally removes a capability. Identify dependent functions, migration arrangements, residual obligations and the responsible owner. The history must still explain why a once-supported practice was withdrawn.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p15">Next · Measurement station</a></div></section>
+<section class="page" id="p15"><div class="tagline">15 / 27 · 14   /   Workstation</div><div><h2>14. A classification under review</h2>
+<h3>14.1 Two questions about a single incident</h3>
+<p>The workstation case is fictional. It extends the earlier ERM example to examine the finding, the revision and the next job separately. It supplies no plant data or operating instructions. [H, T §7, R §9]</p>
+<p>After a fixture change at station A, the same object receives inconsistent classifications. The review raises two questions. What explains the variation? What prompted the team to change its recording rule? A missing identifier can explain the revision even if the physical cause of the variation remains unknown.</p>
+<h3>14.2 The first review</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Record</th>
+<th>What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Record">WK-K01</td>
+<td data-title="What it contains">The record for event A lacks a fixture identifier. Handling, software configuration, the reference object and other changes remain possible explanations for the variation.</td>
+</tr>
+<tr class="even">
+<td data-title="Record">WK-D01</td>
+<td data-title="What it contains">General rollout is on hold. The coordinator seeks the reference history. A new decision may permit a pilot within a narrower boundary.</td>
+</tr>
+<tr class="odd">
+<td data-title="Record">WK-A01</td>
+<td data-title="What it contains">Under a separate pilot decision, an engineer changes how station A displays the reference. The direct result is a changed display configuration.</td>
+</tr>
+<tr class="even">
+<td data-title="Record">WK-E01</td>
+<td data-title="What it contains">A later review finds fewer disagreements in the observed examples. A maintenance change overlapped the pilot. Its contribution remains unresolved.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A check on attribution.</strong> Align maintenance times, object identity, station settings and observation windows. Seek comparable observations where the changes can be distinguished. If both changes always coincide in the record, preserve the competing explanation. Record what additional evidence could separate them.</p>
+<p>A pilot authorization covers the pilot. The hold on general rollout stays in force until a separate disposition addresses it. Two valid decisions can coexist when their scopes differ.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p16">Next · Finding and revision</a></div></section>
+<section class="page" id="p16"><div class="tagline">16 / 27 · 14   /   Reliance</div><div><h2>14.3 Which finding informed the rule?</h2>
+<p>The review records <em>a</em>, the missing fixture identifier in event A, and <em>b</em>, a separate gap in maintenance ownership. Revision 4 contains two duties. <strong>P</strong> requires a check of the fixture and reference identity before classification. <strong>Q</strong> requires assignment of a maintenance owner.</p>
+<p>For this event and this version of P, let X contain findings shown to describe A. Let Y contain findings shown to have informed the amendment to P. A <strong>common witness</strong> is a finding in both sets. Compare complete histories first. [T §7.1, R §9.1]</p>
+<table>
+<thead>
+<tr class="header">
+<th>History</th>
+<th>Findings about A</th>
+<th>Grounds for P</th>
+<th>Judgment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="History">I</td>
+<td data-title="Findings about A">a</td>
+<td data-title="Grounds for P">a</td>
+<td data-title="Judgment">The same finding supports both links.</td>
+</tr>
+<tr class="even">
+<td data-title="History">II</td>
+<td data-title="Findings about A">a</td>
+<td data-title="Grounds for P">b</td>
+<td data-title="Judgment">Both local questions have answers. The path from A through a to P fails.</td>
+</tr>
+<tr class="odd">
+<td data-title="History">III</td>
+<td data-title="Findings about A">a</td>
+<td data-title="Grounds for P">Minutes name the meeting only</td>
+<td data-title="Judgment">Reliance remains unresolved. The surviving record may omit a relevant link.</td>
+</tr>
+</tbody>
+</table>
+<p>For a combined finding, identify which part of it the team relied on. A common identifier for the meeting cannot distinguish responsibility for P from responsibility for Q. A documented rationale supports the stated reason. Whether the organization would have changed P without that finding remains a separate causal question.</p>
+<h3>14.4 What was adopted?</h3>
+<p>Continue with history I. The team retains the revised instruction through a later review. WK-C01 proposes a maintained practice at both stations. Suppose the evidence eventually supports that bounded candidate. It enters backlog while responsibility for resources remains unresolved. A separate adoption decision, followed by a delay in preparation, creates debt.</p>
+<p>WK-V01 records the two activation attempts in §12. At the close of cycle 42, system version 13 carries instruction revision 4 at both stations. These numbers identify different objects. A later update to the software could keep the same instruction. Match the effective instruction and its duties to the next job before assessing performance.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p17">Next · Next shift</a></div></section>
+<section class="page" id="p17"><div class="tagline">17 / 27 · 14   /   Transfer</div><div><h2>14.5 Did the same duty reach the next shift?</h2>
+<p>Job J starts after the successful activation. Both P and Q apply under instruction revision 4. The rationale links <em>a</em> only to P and <em>b</em> only to Q. The incoming operator recalls P but lacks direct access. The service allows an authorized colleague to check both identifiers and communicate the answer in time. Compare four alternative records for J. [T §§7.1–7.2, R §9 and Appendix E]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Later record</th>
+<th>Judgment for the route from a through P</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Later record">A colleague verifies both identifiers for J at 09.08. The operator uses that answer before classifying at 09.10.</td>
+<td data-title="Judgment for the route from a through P">P reached practice through the service. The operator’s direct access still failed.</td>
+</tr>
+<tr class="even">
+<td data-title="Later record">Only Q is completed. A complete log shows classification before any verification.</td>
+<td data-title="Judgment for the route from a through P">The maintenance owner was assigned. The path through P failed on J.</td>
+</tr>
+<tr class="odd">
+<td data-title="Later record">A combined paragraph contains P and Q. The entry records one duty under that paragraph.</td>
+<td data-title="Judgment for the route from a through P">The log leaves the applied duty unresolved. Preserve both possible histories.</td>
+</tr>
+<tr class="even">
+<td data-title="Later record">An operator completes the check using a prohibited route. The result is used in time.</td>
+<td data-title="Judgment for the route from a through P">The check occurred. The route breached the applicable permission rule. Do not count it as authorized delivery.</td>
+</tr>
+</tbody>
+</table>
+<h3>What would establish a loss?</h3>
+<p>Date the revision, its transfer and the retention check. Compare repeated eligible jobs for the same unit under comparable demands. Determine whether any permitted route remained workable in time. A service that never gave the second shift a viable route has an initial provision gap. If earlier performance is unknown, the onset remains open.</p>
+<p>The worked record in the data supplement implements these alternatives as finite teaching cases. Its verdicts concern the specified path and job. They give no estimate of reliability.</p>
+</div><p class="via"><a class="" href="#sources">Run the twelve cases</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p18">Next · Nexora SAGE example</a></div></section>
+<section class="page" id="p18"><div class="tagline">18 / 27 · 15   /   Software</div><div><h2>15. A software branch and a program example</h2>
+<p>An engineering domain introduces its terminology, architecture, constraints, evidence, capability model and validation rules. It identifies the parent whose obligations it inherits. Software is one such branch. [E §5, R §11]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>What becomes specific</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Level">Software Engineering Domain Model (SEDM)</td>
+<td data-title="What becomes specific">Software artifacts, change controls and evidence for the software domain.</td>
+</tr>
+<tr class="even">
+<td data-title="Level">Software Product Architecture</td>
+<td data-title="What becomes specific">Reusable family choices when an intermediate architecture is useful. A domain can also lead directly to a system specification.</td>
+</tr>
+<tr class="odd">
+<td data-title="Level">Concrete system specification</td>
+<td data-title="What becomes specific">A chosen parent, operating boundary, providers, interfaces, obligations and acceptance conditions.</td>
+</tr>
+<tr class="even">
+<td data-title="Level">Implementation and runtime</td>
+<td data-title="What becomes specific">A particular program, its collaborators and records of their actual work.</td>
+</tr>
+</tbody>
+</table>
+<h3>Nexora SAGE</h3>
+<p>The author developed both the theory and <a href="https://github.com/muharremayici/nexora-sage">Nexora SAGE</a>. Work on the software began before the theory. The recorded system specification v1.0 uses the product architecture as its parent. Another implementation may follow a different branch. [R §14, S]</p>
+<p>For the <a href="https://github.com/muharremayici/nexora-sage/tree/9aecd7827682bbcc82230c085b1f29c4fc6ae772">reviewed software v1.4.0</a>, the retained source-checkout build record supports <strong>build_verified</strong> at the software-provider boundary. The composed human, AI, software and target-repository system has a <strong>declared_mapping</strong>. Actual authority, intervention, learning and sustained practice across those providers need separate evidence.</p>
+<p>This example uses the stored record. It adds no new execution result, claim about later code or independent test of the theory. An implementation may illustrate feasibility while leaving organizational benefit open.</p>
+</div><p class="via"><a class="" href="../layers/index.html#program-example">Example on the map</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p19">Next · Conformance</a></div></section>
+<section class="page" id="p19"><div class="tagline">19 / 27 · 16   /   Conformance</div><div><h2>16. What must a specialization preserve?</h2>
+<p>Identify the parent version and boundary at every step. A child can introduce new mechanisms and terms. A claim of architectural conformance needs all five dimensions below within its stated scope. [E §6, IV §§3–8, R §10]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Discriminating question</th>
+<th>A defect to investigate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Dimension">Concept</td>
+<td data-title="Discriminating question">Where is each required function realized?</td>
+<td data-title="A defect to investigate">Feedback has no account in a full profile.</td>
+</tr>
+<tr class="even">
+<td data-title="Dimension">Semantic</td>
+<td data-title="Discriminating question">What does the local term mean?</td>
+<td data-title="A defect to investigate">Every stored file counts as Knowledge.</td>
+</tr>
+<tr class="odd">
+<td data-title="Dimension">Dependency</td>
+<td data-title="Discriminating question">Which identified result informed the review?</td>
+<td data-title="A defect to investigate">The return concerns a different job.</td>
+</tr>
+<tr class="even">
+<td data-title="Dimension">Invariant</td>
+<td data-title="Discriminating question">Which constraints survive specialization?</td>
+<td data-title="A defect to investigate">Shared Reality replaces Reality.</td>
+</tr>
+<tr class="odd">
+<td data-title="Dimension">Traceability</td>
+<td data-title="Discriminating question">Can the actual parent chain be followed?</td>
+<td data-title="A defect to investigate">A design silently bypasses its declared parent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seven master invariants.</strong> Canonical Identity preserves the inherited roles. Canonical Abstraction preserves the order of specialization. Canonical Semantics protects meaning. Canonical Dependency preserves what each relation asserts. Canonical Traceability keeps the lineage recoverable. Canonical Stability keeps routine variation downstream. Boundary Preservation prevents a specialization from silently widening applicability.</p>
+<h3>How strong is the declaration?</h3>
+<p>A <strong>descriptive</strong> profile records arrangements. A <strong>governed_partial</strong> profile specifies selected governed mechanisms and its limits. An <strong>erm_governed_applied</strong> claim invokes the bridge requirements for active grants, accountability, separate gates, provenance, provider identity and a preserved boundary. A governed declaration and a complete account of all CEF dependencies require different checks. [C · Applied Conformance Bridge §§4–6]</p>
+<p>An implementation claim should identify the exact specification, build and operating evidence. Each statement must keep the scope of the record that supports it.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p20">Next · Related work</a></div></section>
+<section class="page" id="p20"><div class="tagline">20 / 27 · 17   /   Related work</div><div><h2>17. Where ERM overlaps with existing practice</h2>
+<p>A team may already have a requirements register, a validation process, an incident history and release decisions. Its records might preserve every distinction used in this article. In that case the first task is to inspect the links already available and identify what a second representation would add.</p>
+<h3>Three different questions about acceptance</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Example in the measurement service</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Question">Does the delivered product meet specified requirements?</td>
+<td data-title="Example in the measurement service">A check compares the implementation with the required display behavior.</td>
+</tr>
+<tr class="even">
+<td data-title="Question">Does the product support the intended use?</td>
+<td data-title="Example in the measurement service">An evaluation examines the users’ expectations and the actual operating environment.</td>
+</tr>
+<tr class="odd">
+<td data-title="Question">Should the service institutionalize this change?</td>
+<td data-title="Example in the measurement service">An authorized owner considers the validated proposal, resources, competing priorities and exposure.</td>
+</tr>
+</tbody>
+</table>
+<p>The first two questions reflect the distinction between product verification and product validation in the NASA Systems Engineering Handbook [E1, E2]. ERM’s Validation Gate concerns evidence for a proposed capability change. Its Adoption Gate asks the third question. The product checks can supply evidence to the gates. The terminology does not establish a one-to-one mapping.</p>
+<p>Leveson’s work on systems thinking and STAMP provides a precedent for examining controls and relationships across a sociotechnical system [E3]. ERM likewise draws attention to interactions. The account here neither reproduces a STAMP analysis nor supports a safety certification.</p>
+<h3>What would count as added value?</h3>
+<p>Compare the review with an existing process that already links the finding, decision, job and actual check. Record which diagnosis or remedy changes, whether a false finding appears and the time spent. An existing process that reaches the same defensible conclusion at lower cost is a substantive alternative. These are comparison questions. This article reports no such study.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p21">Next · Diagnosis and limits</a></div></section>
+<section class="page" id="p21"><div class="tagline">21 / 27 · 18–19   /   Diagnosis</div><div><h2>18. Which observation would change the diagnosis?</h2>
+<p>Start with one contested claim. Ask what evidence would change the next engineering decision. An unavailable record can leave several explanations open. Preserve them until an observation separates them. [T §8, R §12]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Current observation</th>
+<th>Discriminating evidence</th>
+<th>Consequence for review</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Current observation">The procedure was edited.</td>
+<td data-title="Discriminating evidence">The dated rationale for this version and this duty.</td>
+<td data-title="Consequence for review">Verify the finding that prompted the edit.</td>
+</tr>
+<tr class="even">
+<td data-title="Current observation">The operator was denied access.</td>
+<td data-title="Discriminating evidence">Evidence of another permitted route, its timing and its use on J.</td>
+<td data-title="Consequence for review">Separate direct access from service performance.</td>
+</tr>
+<tr class="odd">
+<td data-title="Current observation">The board accepted the evidence.</td>
+<td data-title="Discriminating evidence">A distinct organizational adoption record.</td>
+<td data-title="Consequence for review">Separate backlog from debt.</td>
+</tr>
+<tr class="even">
+<td data-title="Current observation">Both stations were prepared.</td>
+<td data-title="Discriminating evidence">The activation result for the whole declared boundary.</td>
+<td data-title="Consequence for review">Identify which version was active.</td>
+</tr>
+<tr class="odd">
+<td data-title="Current observation">Disagreements fell after the pilot.</td>
+<td data-title="Discriminating evidence">Records that distinguish the pilot from the maintenance change.</td>
+<td data-title="Consequence for review">Narrow or retain the attribution uncertainty.</td>
+</tr>
+</tbody>
+</table>
+<p>More than one problem can survive the same review. The station may have used a stale reference and the night shift may also lack the required permission. Repairing the reference does not settle the access question. Check each surviving claim against its own evidence.</p>
+<h2>19. What the model leaves open</h2>
+<p>ERM offers an engineering interpretation of the parent architecture and a governed account of capability change. Whether fifteen roles are needed in every useful analysis remains open. A simpler model may preserve the distinctions important to a particular decision. This example establishes neither general effectiveness nor a universal sequence of engineering work.</p>
+<p>For the station, the most useful next record is the one that connects the right duty to a later job. Only repeated opportunities can establish what the service can sustain.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p22">Next · Review record</a></div></section>
+<section class="page" id="p22"><div class="tagline">22 / 27 · A   /   Review record</div><div><h2>Appendix A. A review a second person can repeat</h2>
+<p>Start by writing down the claim someone might contest. For example, “After revision 4, both shifts could verify the reference in time.” A useful record names the evidence that would support or defeat each part of the sentence.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Record to retain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Field">Unit of analysis</td>
+<td data-title="Record to retain">Service, station, shift, operating interval, conditions, external support and limits of the claim.</td>
+</tr>
+<tr class="even">
+<td data-title="Field">Claim and alternative</td>
+<td data-title="Record to retain">Proposed explanation, plausible rival, missing evidence and a check that distinguishes them.</td>
+</tr>
+<tr class="odd">
+<td data-title="Field">Finding and reliance</td>
+<td data-title="Record to retain">Event, observation, finding, accepted rationale, amendment version and precise duty.</td>
+</tr>
+<tr class="even">
+<td data-title="Field">Authority</td>
+<td data-title="Record to retain">Provider, governing source, permission, scope, validity interval, relevant decision and accountable object.</td>
+</tr>
+<tr class="odd">
+<td data-title="Field">Action and direct effect</td>
+<td data-title="Record to retain">Intended course, actual intervention, resulting state and its independently inspectable record.</td>
+</tr>
+<tr class="even">
+<td data-title="Field">Later evidence</td>
+<td data-title="Record to retain">Event and observation times, source identity, interpretation, competing changes and recipients.</td>
+</tr>
+<tr class="odd">
+<td data-title="Field">Durable change</td>
+<td data-title="Record to retain">Retained revision, owner, transfer, accessible routes, comparable opportunities, observed use and reasons for any exception.</td>
+</tr>
+<tr class="even">
+<td data-title="Field">Institutional path</td>
+<td data-title="Record to retain">Candidate and gate records, current disposition, preparation, activation attempt, active version, review trigger and recovery plan.</td>
+</tr>
+</tbody>
+</table>
+<p>A small team can retain these links in a short log. A larger operation may keep them across systems. Preserve the distinction between absent evidence, evidence of absence and a condition outside the claim.</p>
+<p>The example file uses short identifiers and minutes after midnight for one fictional job. It illustrates the decision about one route. It deliberately omits many of the fields a real investigation could require. This worksheet is an editorial aid. The source contracts determine the obligations of a governed profile.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p23">Next · E01–E08</a></div></section>
+<section class="page" id="p23"><div class="tagline">23 / 27 · B   /   E01–E08</div><div><h2>Appendix B. Trace a dependency through engineering work</h2>
+<p>Each row starts with a relation in the published theory. The middle column carries the example locations from PD-KSRM Appendix D into the engineering responsibilities in §§5–6. The right column supplies a new test question for the station. These locations are illustrative. A role can draw on several elements. [T §6.1, R Appendices C–D]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Dependency</th>
+<th>Where to inspect</th>
+<th>What would connect them?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="edge-1">
+<td data-title="Dependency">E01 · Reality → Purpose<span class="via"><a href="#role-reality">Station example</a></span></td>
+<td data-title="Where to inspect">Operation → Purpose</td>
+<td data-title="What would connect them?">Which actual constraints bound a defensible classification?</td>
+</tr>
+<tr class="even" id="edge-2">
+<td data-title="Dependency">E02 · Purpose → Observation<span class="via"><a href="#role-purpose">Station example</a></span></td>
+<td data-title="Where to inspect">Purpose → Observation</td>
+<td data-title="What would connect them?">Why select the reference identity as well as the reading?</td>
+</tr>
+<tr class="odd" id="edge-3">
+<td data-title="Dependency">E03 · Observation → Representation<span class="via"><a href="#role-observation">Station example</a></span></td>
+<td data-title="Where to inspect">Observation → Evidence</td>
+<td data-title="What would connect them?">Does the stored record belong to the observed station and job?</td>
+</tr>
+<tr class="even" id="edge-4">
+<td data-title="Dependency">E04 · Representation → Meaning<span class="via"><a href="#role-representation">Station example</a></span></td>
+<td data-title="Where to inspect">Evidence → Knowledge Synthesis</td>
+<td data-title="What would connect them?">Which definition governed that field at the time?</td>
+</tr>
+<tr class="odd" id="edge-5">
+<td data-title="Dependency">E05 · Meaning → Knowledge<span class="via"><a href="#role-meaning">Station example</a></span></td>
+<td data-title="Where to inspect">Knowledge Synthesis → Engineering Knowledge Corpus</td>
+<td data-title="What would connect them?">Does independent reference evidence support this interpretation?</td>
+</tr>
+<tr class="even" id="edge-6">
+<td data-title="Dependency">E06 · Knowledge → Intent<span class="via"><a href="#role-knowledge">Station example</a></span></td>
+<td data-title="Where to inspect">Engineering Knowledge Corpus → Engineering Design</td>
+<td data-title="What would connect them?">What local change did the accepted finding motivate?</td>
+</tr>
+<tr class="odd" id="edge-7">
+<td data-title="Dependency">E07 · Intent → Reason<span class="via"><a href="#role-intent">Station example</a></span></td>
+<td data-title="Where to inspect">Engineering Design → Research</td>
+<td data-title="What would connect them?">Which alternatives address that same intent?</td>
+</tr>
+<tr class="even" id="edge-8">
+<td data-title="Dependency">E08 · Reason → Decision<span class="via"><a href="#role-reason">Station example</a></span></td>
+<td data-title="Where to inspect">Research → Organization Model</td>
+<td data-title="What would connect them?">Which comparison informed the actual choice?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the locations mean.</strong> The Organization Model can identify a decision maker. An actual decision still needs an occurrence. Research may contain the comparison of available options even if the inquiry began before the local intent was recorded. Trace the reasoning used for the particular decision.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p24">Next · E09–E15</a></div></section>
+<section class="page" id="p24"><div class="tagline">24 / 27 · B   /   E09–E15</div><div><h2>Appendix B. From the selected course to continued operation</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Dependency</th>
+<th>Where to inspect</th>
+<th>What would connect them?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="edge-9">
+<td data-title="Dependency">E09 · Decision → Action<span class="via"><a href="#role-decision">Station example</a></span></td>
+<td data-title="Where to inspect">Organization Model → Implementation</td>
+<td data-title="What would connect them?">Was the selected edit carried out? Check permission separately.</td>
+</tr>
+<tr class="even" id="edge-10">
+<td data-title="Dependency">E10 · Action → Result<span class="via"><a href="#role-action">Station example</a></span></td>
+<td data-title="Where to inspect">Implementation → Deliverable Model</td>
+<td data-title="What would connect them?">Which configuration actually changed when the edit ran?</td>
+</tr>
+<tr class="odd" id="edge-11">
+<td data-title="Dependency">E11 · Result → Feedback<span class="via"><a href="#role-result">Station example</a></span></td>
+<td data-title="Where to inspect">Deliverable Model → Feedback</td>
+<td data-title="What would connect them?">Did information about that same result reach review?</td>
+</tr>
+<tr class="even" id="edge-12">
+<td data-title="Dependency">E12 · Feedback → Learning<span class="via"><a href="#role-feedback">Station example</a></span></td>
+<td data-title="Where to inspect">Feedback → Learning</td>
+<td data-title="What would connect them?">Which dated revision persisted because of that information?</td>
+</tr>
+<tr class="odd" id="edge-13">
+<td data-title="Dependency">E13 · Learning → Capability<span class="via"><a href="#role-learning">Station example</a></span></td>
+<td data-title="Where to inspect">Learning → Capability Evolution</td>
+<td data-title="What would connect them?">Can the service repeat the revised check on eligible jobs?</td>
+</tr>
+<tr class="even" id="edge-14">
+<td data-title="Dependency">E14 · Capability → System<span class="via"><a href="#role-capability">Station example</a></span></td>
+<td data-title="Where to inspect">Capability Evolution → Operation</td>
+<td data-title="What would connect them?">How does the service keep the verification route available?</td>
+</tr>
+<tr class="odd" id="edge-15">
+<td data-title="Dependency">E15 · System → Reality<span class="via"><a href="#role-system">Station example</a></span></td>
+<td data-title="Where to inspect">Operation → Operation</td>
+<td data-title="What would connect them?">Which actual conditions confront the next coordinated cycle?</td>
+</tr>
+</tbody>
+</table>
+<p>The Deliverable Model locates the specification against which an outcome can be checked. For E10 and E11, compare it with the actual consequence and the information returned about that consequence. For E13, a service can also acquire an ability by obtaining support from another provider. For E15, returning to Reality does not entail that the service caused every change.</p>
+<h3>Other proposed relations</h3>
+<p>R01 connects Feedback to Observation, R02 Learning to Representation, R03 Capability to Observation, R04 Knowledge to Purpose and R05 Result to Intent. These five returns retain candidate status. C01 locates Reality in the context of Shared Reality. The more detailed arrows of the governed view do not promote a candidate to a core dependency. [R Appendix D, A]</p>
+<p>The fifteen checks describe different kinds of support. A sequence of timestamps alone cannot establish that a finding supplied a reason for a decision or that one revision changed future capability.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p25">Next · Declaration checks</a></div></section>
+<section class="page" id="p25"><div class="tagline">25 / 27 · C   /   Declaration checks</div><div><h2>Appendix C. What the historical tools can miss</h2>
+<p>We repeated seven C9 governed-profile cases and ten lifecycle companion cases with their original schemas. Both positive inputs passed. All fifteen negative inputs failed as expected. We then changed one field at a time in each positive input. The original programs accepted all eight additional declarations below. [X]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Probe</th>
+<th>Changed declaration</th>
+<th>What the additional check flags</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Probe">G1</td>
+<td data-title="Changed declaration">The operator is named as decision provider.</td>
+<td data-title="What the additional check flags">The cited decision grant belongs to the engineering team.</td>
+</tr>
+<tr class="even">
+<td data-title="Probe">G2</td>
+<td data-title="Changed declaration">The engineering team is named at validation.</td>
+<td data-title="What the additional check flags">The referenced grant names the validation panel.</td>
+</tr>
+<tr class="odd">
+<td data-title="Probe">G3</td>
+<td data-title="Changed declaration">Activation cites the engineering grant.</td>
+<td data-title="What the additional check flags">The cited grant lacks activation permission. An unrelated grant still supplies it elsewhere.</td>
+</tr>
+<tr class="even">
+<td data-title="Probe">G4</td>
+<td data-title="Changed declaration">Activation cites only the purpose owner.</td>
+<td data-title="What the additional check flags">The local links to activation and version accountability disappear.</td>
+</tr>
+<tr class="odd">
+<td data-title="Probe">L1</td>
+<td data-title="Changed declaration">Backlog returns directly to readiness.</td>
+<td data-title="What the additional check flags">The recorded adoption review has been bypassed.</td>
+</tr>
+<tr class="even">
+<td data-title="Probe">L2</td>
+<td data-title="Changed declaration">Debt returns only to the adoption gate.</td>
+<td data-title="What the additional check flags">The adopted change lacks its readiness route.</td>
+</tr>
+<tr class="odd">
+<td data-title="Probe">L3</td>
+<td data-title="Changed declaration">A rejection uses the additional typed category.</td>
+<td data-title="What the additional check flags">Its explicit rationale is missing.</td>
+</tr>
+<tr class="even">
+<td data-title="Probe">L4</td>
+<td data-title="Changed declaration">Active version 12 advances to target 12.</td>
+<td data-title="What the additional check flags">The identifiers fail to distinguish a successor in this example.</td>
+</tr>
+</tbody>
+</table>
+<p>The additional checks flagged each altered input while accepting both originals. These are targeted checks of known declarations. A differently encoded equivalent route, an authorized delegation or a different version scheme requires a fresh interpretation. No success rate for unknown cases follows.</p>
+<p>The results file describes each change. Historical tools and fixtures remain internal. The public job example tests a different question about reliance and use. It cannot certify a governed deployment.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p26">Next · Authority record</a></div></section>
+<section class="page" id="p26"><div class="tagline">26 / 27 · D   /   Source authority</div><div><h2>Appendix D. Version and authority record</h2>
+<p><strong>[T] and [R].</strong> The reading anchors are <a href="https://github.com/muharremayici/pd-kst-cef/releases/tag/v1.10.29">PD-KST v1.10.29</a> and <a href="https://muharremayici.github.io/pd-kst-cef/pd-ksrm/">PD-KSRM v1.3-ed.2</a>. Their judgments on role identity, authorization and evidence guide this reading. Earlier role and dependency registries remain fixed for the historical checks.</p>
+<p><strong>[E], [P] and [IV].</strong> The full ERM and PD-KSRM reference contracts are v1.0. The core decision of 6 October 2026 accepted those exact documents. The separately approved reconstruction of ERM Part IV dated 5 October supplies the current companion on constraints. The historical RC1 original remains unrecovered. Preserve any future recovery separately.</p>
+<p><strong>[G] and [V].</strong> The Governed Engineering Capability Evolution View v1.0 was approved on 16 July 2026. Its Mermaid text governs the detailed view. The original validation used a copy containing that exact text. The position diagram in Figure 1 belongs to the separate v2.1 decision of 6 October. The original labels and source files retain their historical wording.</p>
+<p><strong>[C] and [A].</strong> The lifecycle decision of 6 October identifies the agency contract, applied bridge, six companion specifications and two schemas by digest. The earlier open-work lists predate this decision. Its scope covers these specifications. It grants no implementation certification. Separate records govern the core, role interpretation, candidate promotion and diagrams.</p>
+<p><strong>[H], [X] and [S].</strong> The prior ERM reading v1.2 used a theory v1.5 clarification set. This edition revisits its nineteen topics using the published anchors. Appendix C uses the original declarations and tools. The software discussion uses the retained P2 evidence addendum v1.1.</p>
+<p>The source list covers public files. The reading copies of the full model, Part IV and the applied bridge omit internal identifiers and archive checksums. The original validation records remain private. Historical decisions apply only to their stated versions. The author approved this editorial companion and its supporting material for publication on 27 December 2026.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p27">Next · References and interests</a></div></section>
+<section class="page" id="p27"><div class="tagline">27 / 27 · D   /   References</div><div><h2>References, disclosures and use</h2>
+<h3>Targeted external references</h3>
+<p><strong>[E1]</strong> National Aeronautics and Space Administration. <a href="https://www.nasa.gov/reference/5-3-product-verification/">5.3 Product Verification</a>. <em>NASA Systems Engineering Handbook</em>, online reference.</p>
+<p><strong>[E2]</strong> National Aeronautics and Space Administration. <a href="https://www.nasa.gov/reference/5-4-product-validation/">5.4 Product Validation</a>. <em>NASA Systems Engineering Handbook</em>, online reference.</p>
+<p><strong>[E3]</strong> Leveson, N. G. (2012). <a href="https://mitpress.mit.edu/9780262016629/engineering-a-safer-world/">Engineering a Safer World</a>. <em>Systems Thinking Applied to Safety</em>. MIT Press. ISBN 9780262016629.</p>
+<p>These three references were checked on 27 December 2026. For E3 the publisher’s description and bibliographic record were used. This targeted comparison addresses terminology and related work. It supplies no independent assessment of ERM.</p>
+<h3>Authorship and interests</h3>
+<p>ChatGPT assisted with drafting, comparison, examples, document preparation and technical checks under the author’s direction. The author’s <a href="https://github.com/muharremayici/pd-kst-cef/blob/v1.10.29/DISCLOSURES.md">theory disclosures</a> describe self-funding and a potential commercial interest in Nexora SAGE. The program and the theory share an author. Section 15 distinguishes the program’s recorded evidence from the behavior of the composed system.</p>
+<h3>How to identify this copy</h3>
+<p>Ayıcı, M. (2026). <em>Engineering Reference Model</em>. Editorial companion v1.3-ed.1, published edition. Identify the section, the pinned theory release and the edition of the parent reference model. The governed view has its own v1.0 identity.</p>
+<p><strong>Companion material.</strong> The collection includes two diagrams, the reference contracts, source inventory, alignment tables, a fictional job and its structural checks. The archived compatibility tests have a separate scope. No product code or field records are needed to follow the example.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#governed">Governed diagram</a></div></section>
+<section id="governed" class="band"><small>Figure G · Governed Engineering Capability Evolution View v1.0</small>
+<h2>How does a change enter service?</h2><div class="duo"><div>
+<p>This diagram follows decisions within the <a href="#p3">wider engineering model</a>. A team can deliver a pilot while a separate decision about wider adoption is still open. The original drawing retains its English and Turkish labels.</p>
+<ol><li><a href="#p9">Identify the provider and the grant.</a> A deliberate act outside its scope remains an event in the history.</li>
+<li><a href="#p10">Inspect a hold.</a> Who may resume the work, and on what evidence?</li>
+<li><a href="#p11">Follow the effect.</a> How did the team obtain feedback about this result?</li>
+<li><a href="#p12">Separate two decisions.</a> A technically sound proposal may still await adoption.</li>
+<li><a href="#p13">Locate the active version.</a> Check activation, recovery and the next eligible job.</li></ol>
+<p>Solid arrows show principal transformations. Dashed arrows carry constraints, context, governance and return paths. Read the original labels in the scope of this view.</p>
+<div class="booklinks"><a class="" href="figures/ERM_Governed_View_v1_0_direct.png">Full image</a><a class="" href="figures/ERM_Governed_View_v1_0_direct.pdf">Diagram PDF</a><a class="" href="figures/ERM_Governed_Engineering_Capability_Evolution_View_v1_0.mmd">Mermaid source</a></div>
+</div><img src="figures/ERM_Governed_View_v1_0_direct.png" width="4604" height="6539" alt="Governed capability evolution, from purpose and bounded conditions through decision, result, evaluation, adoption and activation. The accompanying list links to the detailed text."></div></section>
+<section class="band" id="sources"><small>Reading materials</small><h2>Inspect the records</h2>
+<p>Run <code>python3 data/check_job.py</code> from the ERM folder with Python 3.9 or newer. Save the two files in the same folder if downloading them separately. Each row gives the recorded grounds for P, timely use, permitted use and the combined path. The historical probes in Appendix C are separate.</p>
+<div class="buttons"><a class="" href="data/job.json">Teaching data</a><a class="" href="data/check_job.py">Python check</a><a class="" href="ERM_v1_3_ed1_EN.md">Markdown</a><a class="" href="CITATION.bib">BibTeX</a><a class="" href="SHA256SUMS.txt">File checksums</a><a class="" href="README.md">Reading notes</a></div>
+<h3>Tables and results</h3><ul><li><a class="" href="data/alignment.csv">Comparison with PD-KST and PD-KSRM</a></li><li><a class="" href="data/architecture.csv">Seventeen architectural responsibilities</a></li><li><a class="" href="data/dependencies.csv">Fifteen dependency questions</a></li><li><a class="" href="data/roles.csv">Fifteen station examples</a></li><li><a class="" href="data/declaration_checks.json">Historical checks and eight additional probes</a></li><li><a class="" href="data/sources.csv">Public sources and checksums</a></li></ul><h3>Historical contracts and schemas</h3><p>The retained files carry their original headings. See <a href="#p26">Appendix D</a> for later decisions, including the status of the reconstructed Part IV. The inventory covers public files. Three marked reading copies omit private file references and archive checksums.</p><ul><li><a class="" href="contracts/CROSS_CUTTING_AGENCY_AUTHORITY_ACCOUNTABILITY_CONTRACT_v1_0.md">CROSS CUTTING AGENCY AUTHORITY ACCOUNTABILITY CONTRACT v1.0</a></li><li><a class="" href="contracts/ERM_APPLIED_CONFORMANCE_BRIDGE_v1_0.md">ERM APPLIED CONFORMANCE BRIDGE v1.0</a></li><li><a class="" href="contracts/ERM_CANDIDATE_CAPABILITY_LIFECYCLE_v1_0.md">ERM CANDIDATE CAPABILITY LIFECYCLE v1.0</a></li><li><a class="" href="contracts/ERM_GOVERNANCE_ASSURANCE_CONTRACT_v1_0.md">ERM GOVERNANCE ASSURANCE CONTRACT v1.0</a></li><li><a class="" href="contracts/ERM_HOLD_MONITOR_LIFECYCLE_v1_0.md">ERM HOLD MONITOR LIFECYCLE v1.0</a></li><li><a class="" href="contracts/ERM_KNOWLEDGE_AND_REASONING_CONTRACTS_v1_0.md">ERM KNOWLEDGE AND REASONING CONTRACTS v1.0</a></li><li><a class="" href="contracts/ERM_POST_ACTION_OBSERVATION_CONTRACT_v1_0.md">ERM POST ACTION OBSERVATION CONTRACT v1.0</a></li><li><a class="" href="contracts/ERM_Part_IV_Engineering_Constraints_Conformance_RECONSTRUCTED_2026-10-05.md">ERM Part IV Engineering Constraints Conformance RECONSTRUCTED 2026-10-05</a></li><li><a class="" href="contracts/ERM_Reference_Model_EDITORIAL_v1_0.md">ERM Reference Model EDITORIAL v1.0</a></li><li><a class="" href="contracts/ERM_SYSTEM_REALITY_VERSION_SEMANTICS_v1_0.md">ERM SYSTEM REALITY VERSION SEMANTICS v1.0</a></li><li><a class="" href="contracts/erm_companion_profile.schema.json">erm companion profile.schema</a></li><li><a class="" href="contracts/erm_governed_profile.schema.json">erm governed profile.schema</a></li></ul><div class="back"><a href="#engineering">↑ Engineering</a><a href="../layers/index.html">All layers</a></div></section></main>
+<footer><span>Muharrem AYICI · Research collection</span><a href="../index.html#cite">Theory files and terms</a><a href="https://github.com/muharremayici/pd-kst-cef/issues/new">Report a discrepancy</a></footer></body></html>

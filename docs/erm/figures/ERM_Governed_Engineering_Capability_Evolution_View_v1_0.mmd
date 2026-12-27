@@ -1,0 +1,232 @@
+%% ============================================================
+%% ERM — Governed Engineering Capability Evolution View v1.0
+%% SEALED — Stable Versioned Baseline
+%% Open to Falsification and Revision
+%% ============================================================
+%%
+%% Position:
+%%   ERM reference view derived from the CEF Canonical Core.
+%%
+%% Scope:
+%%   Governance, authorization, evaluation, capability adoption,
+%%   institutionalization and socio-technical system evolution.
+%%
+%% Ontological Boundary:
+%%   Shared Reality is the common referential and consequential
+%%   context across actors and systems. It does not mean consensus,
+%%   collective belief, shared representation or socially agreed truth.
+%%
+%%   Realityₜ is the system- and time-bounded operational state,
+%%   not its representation.
+%%
+%% Canonical Role Preservation:
+%%   Engineering mechanisms refine and constrain canonical roles;
+%%   they do not replace them.
+%%
+%% Flow Semantics:
+%%   Solid arrows show the principal semantic transformation path,
+%%   not a mandatory linear or chronological workflow.
+%%   Dashed arrows show constraints, context, governance influence
+%%   or lifecycle re-entry.
+%%
+%% Source Authority:
+%%   This Mermaid source is the normative source for this view.
+%%   SVG/PNG renders generated directly from the exact same version
+%%   of this Mermaid source are authoritative visual representations.
+%%   Generative illustrations are non-normative.
+%%
+%% Visual Classification:
+%%   Visual classes (loop, systemRole, mechanism, etc.) are for
+%%   diagram readability. They do not alter the canonical status of
+%%   Reality, Capability or System occurrences.
+%%
+%% Index Semantics:
+%%   - t: operational cycle counter (Reality states)
+%%   - k: system version counter (System states)
+%%   - The pre-activation subscript k+1 denotes the prepared target
+%%     version; it becomes the active current system only after
+%%     successful Activation.
+%%
+%% Notes:
+%%   - Governance applies to all nodes and edges within the envelope.
+%%   - Learning → Candidate is the specialized institutionalization path;
+%%     not every learning occurrence produces a candidate.
+%%   - Activation / Entry into Operation is a lifecycle re-entry mechanism.
+%%     It does not produce a Result; substantive effects occur through
+%%     subsequent Action → Result cycles.
+%%   - Detailed lifecycle semantics (Hold, Validation revision,
+%%     Debt/Backlog/Rejected, Observation₂ actors) are defined in
+%%     companion specifications.
+%%
+%% Seal Statement:
+%%   ERM — Governed Engineering Capability Evolution View v1.0
+%%   is sealed as a stable, versioned ERM reference view derived from
+%%   the CEF canonical core. It preserves canonical role identity while
+%%   introducing engineering-specific governance, assurance, evaluation,
+%%   capability validation, adoption, institutionalization and lifecycle
+%%   mechanisms. It remains open to falsification and revision.
+%%
+%% ============================================================
+
+flowchart TD
+    %% Sınıf (Class) Tanımlamaları
+    classDef canonicalRole fill:#ffffff,stroke:#5d6d7e,stroke-width:1.5px,color:#17202a;
+    classDef mechanism fill:#eaf2f8,stroke:#1f618d,stroke-width:1.5px,color:#154360;
+    classDef candidateState fill:#fdf2e9,stroke:#d35400,stroke-width:1.5px,color:#a04000;
+    classDef systemRole fill:#fef9e7,stroke:#b7950b,stroke-width:2px,color:#7d6608;
+    classDef loop fill:#e8f8f5,stroke:#0e6655,stroke-width:2px,color:#0b5345;
+    classDef governance fill:#f4ecf7,stroke:#7d3c98,stroke-width:2px,color:#512e5f;
+    classDef gate fill:#fdedec,stroke:#922b21,stroke-width:2px,color:#78281f;
+    classDef contract fill:#eaf2f8,stroke:#1f618d,stroke-width:2px,font-weight:bold,color:#154360;
+    classDef hold fill:#ebf5fb,stroke:#2980b9,stroke-width:1.5px,color:#1a5276;
+
+    %% ============================================================
+    %% 1. SHARED REALITY (Üst Bağlam) ve REALITY DURUMLARI
+    %% ============================================================
+    SR["🌐 Shared Reality<br>(Ortak referans ve sonuç bağlamı)"]:::loop
+
+    R_t["🌍 Realityₜ<br>(Sistemle ilişkili, zamanla sınırlı<br>gerçek operasyonel durum; temsili değildir)"]:::loop
+    R_delta["🌍 Realityₜ₊Δ<br>(Sonuç, outcome ve dışsal etkilerle değişmiş ara durum)"]:::loop
+    R_t1["🌍 Realityₜ₊₁<br>(Zaman ilerlemesi ve dışsal değişimlerle oluşan<br>sonraki operasyonel durum kesiti)"]:::loop
+
+    SR -.->|"Operasyonel Durum Kesiti"| R_t
+    SR -.->|"Operasyonel Ara Durum"| R_delta
+    SR -.->|"Sonraki Operasyonel Durum Kesiti"| R_t1
+
+    %% ============================================================
+    %% 2. GOVERNANCE & ASSURANCE ENVELOPE
+    %% ============================================================
+    subgraph GOVENV["🏛️ GOVERNANCE & ASSURANCE ENVELOPE"]
+        direction TB
+
+        GOV["⚖️ Governance & Assurance<br>(Etik · Güvenlik · Yetki · Hesap Verebilirlik<br>Risk · Uyum · Haklar · Denetlenebilirlik)"]:::governance
+
+        Sys_k["⚙️ Systemₖ<br>(Mevcut Sosyo-Teknik Sistem ve Yetkili Aktörleri)"]:::systemRole
+
+        %% Canonical CEF role occurrences
+        %% Pre-action and post-action Observation / Representation / Meaning
+        %% occurrences are shown separately. Reality, Capability and System
+        %% occurrences are represented in their dedicated state sections.
+        P["🎯 Purpose<br>(Meşru Otorite Tarafından Kabul Edilmiş Yönelim)"]:::canonicalRole
+        Obs1["📡 Observation₁<br>(Pasif Algılama · Aktif Ölçüm · Deney)"]:::canonicalRole
+        Rep1["📋 Representation₁<br>(Yapılandırılmış Veri / Model)"]:::canonicalRole
+        M1["🧠 Meaning₁<br>(Bağlamsal Anlamlandırma)"]:::canonicalRole
+        K["📚 Knowledge<br>(Savunulabilir / Gerekçelendirilmiş Bilgi)"]:::canonicalRole
+        Int["🎯 Intent<br>(Bu Bağlama Özel Taahhüt)"]:::canonicalRole
+        Reason["🧠 Reason<br>(Alternatif üretimi · Çıkarım · Karşılaştırma<br>Risk değerlendirmesi · Kısıt çözümü · Uyum sınaması)"]:::canonicalRole
+        Dec["✅ Decision<br>(Eylem, Erteleme veya Eylemsizlik Hakkında Yetkilendirilmiş Karar)"]:::canonicalRole
+        Act["⚡ Action<br>(Yetkilendirilmiş Müdahale)"]:::canonicalRole
+        Res["📊 Result / Immediate Effect<br>(Sistemin doğrudan ürettiği çıktı, durum veya ilk etki)"]:::canonicalRole
+        Obs2["📡 Observation₂<br>(Post-action durumun algılanması)"]:::canonicalRole
+        Rep2["📋 Representation₂<br>(Post-action verinin yapılandırılması)"]:::canonicalRole
+        M2["🧠 Meaning₂<br>(Post-action durumun anlamlandırılması)"]:::canonicalRole
+        FB["🔄 Feedback<br>(Gözlemlenmiş, temsil edilmiş ve anlamlandırılmış<br>sonuç/süreç/çevre bilgisinin geri döndürülen kısmı)"]:::canonicalRole
+        Lrn["🧪 Learning<br>(Genelleme · Hipotez / Model / Kural revizyonu · Ders çıkarımı)"]:::canonicalRole
+
+        %% ERM Mechanisms
+        KC["📜 KNOWLEDGE CONTRACT<br>İddia · Kanıt · Kaynak İzi · Kapsam<br>Belirsizlik · Geçerlilik Koşulları · Kullanım Sınırları"]:::contract
+        RC["⚖️ REASONING CONTRACT<br>Yöntem · Kanıt · Varsayımlar · Kısıtlar<br>Alternatifler · Belirsizlik · Kaynak İzi · Doğrulama Durumu"]:::contract
+        Hold["⏸️ Hold / Monitor<br>(Erteleme · İzleme · Ek Kanıt Bekleme)"]:::hold
+        Eval["🔎 Evaluation<br>(Amaç/Beklenti karşılaştırması · Atıf · Teşhis<br>Sonuç, süreç ve paydaş etkisinin kabul edilebilirliği)"]:::mechanism
+        ValGate["🔬 VALIDATION GATE<br>(Epistemik doğrulama:<br>Kanıt · Tutarlılık · Kapsam · Belirsizlik<br>Doğrulanabilirlik · Uygun Olduğunda Tekrar Üretilebilirlik)"]:::gate
+        AdoptGate["📋 ADOPTION GATE<br>(Kurumsal benimseme:<br>Uygunluk · Öncelik · Risk · Geri dönüş · Yetki)"]:::gate
+        Inst["🏗️ Institutionalization<br>Policy · Contract · Tooling · Documentation<br>Training · Process · Tests · Adoption Mechanisms · Governance Integration"]:::mechanism
+        Enact["▶️ Activation / Entry into Operation<br>(Güncellenmiş sistemin sonraki operasyonel çevrim için<br>etkin sistem durumu olarak devreye alınması)"]:::mechanism
+
+        %% Candidate & Lifecycle States
+        Cand["🧬 Candidate Capability Change<br>(Kazanım · İyileştirme · Kısıtlama · Emeklilik önerisi)"]:::candidateState
+        Validated["✅ Validated Candidate<br>(Epistemik olarak doğrulanmış aday)"]:::candidateState
+        Debt["📒 Capability Debt<br>(Doğrulanmış ve benimsenmiş,<br>fakat uygulaması ertelenmiş aday)"]:::candidateState
+        Backlog["📋 Validated Candidate Backlog<br>(Doğrulanmış, fakat benimseme kararı<br>henüz verilmemiş aday)"]:::candidateState
+        Rejected["🗄️ Rejected Candidate<br>(Epistemik red veya benimseme reddi)"]:::candidateState
+
+        %% Prepared System (target version, not yet active)
+        Cap_k1["🧬 Institutionalized Capabilityₖ₊₁<br>(Sisteme gömülmüş, kapsamı, sınırları ve<br>taşıyıcısı tanımlanmış yetkinlik durumu)"]:::systemRole
+        Sys_k1["⚙️ Prepared Systemₖ₊₁<br>(Hedef güncellenmiş sosyo-teknik sistem;<br>Activation tamamlanana kadar etkin değildir)"]:::systemRole
+
+        %% --- ANA AKIŞ (Canonical roller korunarak) ---
+        P --> Obs1 --> Rep1 --> M1
+        M1 --> K
+        KC -.->|"Epistemik kabul ve kullanım koşulları"| K
+
+        K --> Int --> Reason --> Dec
+        RC -.->|"Muhakeme yöntem, kanıt ve kısıtlarını tanımlar"| Reason
+
+        Dec -->|"Müdahale"| Act
+        Dec -.->|"Erteleme / Kontrollü Eylemsizlik"| Hold
+        Hold -.->|"Yeni sinyal, süre veya koşul tetiklediğinde"| Obs1
+
+        Act --> Res
+
+        Obs2 --> Rep2 --> M2 --> FB
+        FB --> Eval
+
+        Eval --> Lrn
+        Lrn -->|"Kurumsal capability değişimi gerektiren öğrenme"| Cand
+
+        Cand --> ValGate
+
+        ValGate -->|"Geçerli"| Validated
+        ValGate -.->|"Kanıt / Öğrenme Revizyonu"| Lrn
+        ValGate -.->|"Aday Kapsamı / Formülasyonu Revizyonu"| Cand
+        ValGate -.->|"Epistemik Red"| Rejected
+
+        Validated --> AdoptGate
+
+        AdoptGate -->|"Benimsendi"| Inst
+        AdoptGate -.->|"Benimsendi, Uygulaması Ertelendi"| Debt
+        AdoptGate -.->|"Benimseme Kararı Beklemede"| Backlog
+        AdoptGate -.->|"Benimseme Reddi"| Rejected
+
+        Inst --> Cap_k1 --> Sys_k1 --> Enact
+
+        Sys_k -.->|"Gözlem yapar"| Obs1
+        Sys_k -.->|"Post-action gözlemi yürütür/alır"| Obs2
+        Sys_k -.->|"Uygular / Gerçekleştirir"| Act
+
+        P -.->|"Başarı ve kabul ölçütleri"| Eval
+        Int -.->|"Beklenen yerel sonuç"| Eval
+
+        GOV -.->|"Amaçları meşrulaştırır ve sınırlar"| P
+        GOV -.->|"İzin verilen gözlem yöntemlerini tanımlar"| Obs1
+        GOV -.->|"Kanıt, bilgi ve kullanım sınırlarını tanımlar"| KC
+        GOV -.->|"Muhakeme yöntemlerini kısıtlar"| RC
+        GOV -.->|"Karar yetkisini belirler"| Dec
+        GOV -.->|"Müdahale sınırlarını belirler"| Act
+        GOV -.->|"Erteleme ve eylemsizlik sınırlarını belirler"| Hold
+        GOV -.->|"Değerlendirme ve etki ölçütlerini sınırlar"| Eval
+        GOV -.->|"Epistemik Doğrulama ve Kanıt Ölçütlerini Belirler"| ValGate
+        GOV -.->|"Benimseme Yetkisi, Risk ve Öncelik Ölçütlerini Belirler"| AdoptGate
+        GOV -.->|"Kurumsallaştırma sürecini sınırlar"| Inst
+        GOV -.->|"Operasyonel kısıtları belirler"| Enact
+
+        Inst -.->|"Yetkili politika revizyonu"| GOV
+        Eval -.->|"Amaç, varsayım veya yönetişim gözden geçirme önerisi"| GOV
+
+        %% System version advances only after Activation completes
+        Enact -.->|"Başarılı etkinleştirme;<br>sonraki güncel sistem bağlamı: k ← k + 1"| Sys_k
+
+    end
+    %% GOVENV sonu
+
+    %% ============================================================
+    %% 3. SINIR ÖTESİ İLİŞKİLER (Subgraph DIŞINDA)
+    %% ============================================================
+
+    R_t -.->|"Systemₖ için işletim bağlamı"| Sys_k
+    R_t -->|"Sorunlar · İhtiyaçlar · Fırsatlar · Kısıtlar"| P
+
+    SR -.->|"Yasal · Kurumsal · Toplumsal Normatif Kaynaklar"| GOV
+
+    Res --> R_delta
+    R_delta --> Obs2
+
+    R_delta -.->|"Güncel operasyonel bağlam yeniden doğrulanır"| Enact
+    Enact -.->|"Sonraki çevrimde etkin sistem bağlamı;<br>nedensel etki değildir"| R_t1
+
+    R_t1 -.->|"Sonraki operasyonel çevrim: t ← t + 1"| R_t
+
+    %% ============================================================
+    %% 4. STİL
+    %% ============================================================
+    style GOVENV fill:#f4f6f8,stroke:#1a252f,stroke-width:3px,stroke-dasharray:8 8,color:#1a252f

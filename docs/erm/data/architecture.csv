@@ -1,0 +1,18 @@
+index,region,PD-KSRM,ERM,workstation,basis
+1,knowledge_loop,Purpose,Purpose,Define a defensible classification and the cost of rework.,editorial example
+2,knowledge_loop,Inquiry,Research,Compare possible explanations after a fixture change.,editorial example
+3,knowledge_loop,Evidence,Evidence,"Keep readings, reference identities and relevant configurations.",editorial example
+4,knowledge_loop,Knowledge Synthesis,Knowledge Synthesis,Assess whether the apparent pattern survives comparison.,editorial example
+5,knowledge_loop,Knowledge Corpus,Engineering Knowledge Corpus,"Retain findings, exceptions and reasons for revision.",editorial example
+6,knowledge_loop,Theory,Engineering Theory,Explain how setup could affect the classification in this range.,editorial example
+7,knowledge_loop,Formalization,Engineering Formalization,State a checkable rule and the conditions for its use.,editorial example
+8,model_zone,Agent Model,Organization Model,"Allocate review, execution, access and accountability.",editorial example
+9,model_zone,Knowledge System Model,Engineering System Model,"Model the stations, reference store and external interface.",editorial example
+10,model_zone,Outcome Model,Deliverable Model,Specify the required record and acceptance conditions.,editorial example
+11,model_zone,Design Model,Engineering Design,Choose a display and a path for assisted verification.,editorial example
+12,operational_zone,Enactment,Implementation,Install the selected change and identify its version.,editorial example
+13,operational_zone,Operation,Operation,Follow an actual job at the station.,editorial example
+14,operational_zone,Observation,Observation,Acquire a reading and the conditions under which it arose.,editorial example
+15,operational_zone,Feedback,Feedback,Return the matched report to the responsible team.,editorial example
+16,operational_zone,Learning,Learning,Retain the revised practice after review.,editorial example
+17,operational_zone,Capability Evolution,Capability Evolution,Establish what the service can sustain across shifts.,editorial example
