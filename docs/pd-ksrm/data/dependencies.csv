@@ -1,0 +1,16 @@
+id,source,target,left,right,check,limit,section,meaning
+E01,Reality,Purpose,Operation,Purpose,"Identify deadline, required inputs and available time for this delivery.",A deadline alone leaves completeness unspecified.,5.1,grounding and consequence
+E02,Purpose,Observation,Purpose,Observation,Use both commitments to select a report and a separately maintained list.,The dashboard is the only source checked.,5.2,direction and evaluation
+E03,Observation,Representation,Observation,Evidence,"Bind each observation to a job, run, snapshot and observation time.",Export drops the run identifier.,5.3,selective contact with Reality
+E04,Representation,Meaning,Evidence,Knowledge Synthesis,Read the timestamp using the definition of the displayed field.,A refresh time is read as run time.,5.4,structured externalization
+E05,Meaning,Knowledge,Knowledge Synthesis,Knowledge Corpus,Check alert history and compare today’s report with the applicable list before recording the conclusion.,The list concerns another delivery.,5.5,contextual interpretation
+E06,Knowledge,Intent,Knowledge Corpus,Design Model,Use the stale warning finding to target avoidable reruns while retaining completeness.,A general aim hides the particular change sought.,5.6,warranted understanding for use
+E07,Intent,Reason,Design Model,Inquiry,Compare display repair and a manual check against time and access constraints.,The comparison assumes that all shifts have access.,5.7,the change sought here
+E08,Reason,Decision,Inquiry,Agent Model,Record who selected the check and which reasons informed the choice.,A proposal is mistaken for a commitment.,5.8,inference and evaluation
+E09,Decision,Action,Agent Model,Enactment,Link the chosen change to the actual edit. Check the editor’s permission separately.,The decision is recorded but the edit is missing.,5.9,the course selected
+E10,Action,Result,Enactment,Outcome Model,Compare the intended duty with the effective text produced by the edit.,A later rerun is attributed to the edit on timing alone.,5.10,intentional intervention
+E11,Result,Feedback,Outcome Model,Feedback,Match the returned review to the version the edit produced. Inspect the actual text alongside the target.,A message concerns an earlier version.,5.11,immediate consequence
+E12,Feedback,Learning,Feedback,Learning,Trace interpreted review comments to a revision that persists at a later check.,Receipt or a temporary edit is treated as retention.,5.12,returned information
+E13,Learning,Capability,Learning,Capability Evolution,Trace how retained practice could support repeated checks under specified access conditions.,Recall is used as the sole evidence of reliable use.,5.13,persistent revision
+E14,Capability,System,Capability Evolution,Operation,Determine how staffing and handoffs keep a verification route available for the same job.,Separate shifts meet different parts on different jobs.,5.14,durable capacity
+E15,System,Reality,Operation,Operation,"Establish actual access and constraints at the next job, including external changes.",The planned roster substitutes for the conditions encountered.,5.15,integration and continuity

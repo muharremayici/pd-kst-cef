@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "example": {
+    "title": "Nexora SAGE",
+    "layer": "implementation",
+    "repository": "https://github.com/muharremayici/nexora-sage",
+    "url": "https://github.com/muharremayici/nexora-sage/tree/9aecd7827682bbcc82230c085b1f29c4fc6ae772",
+    "version": "software v1.4.0 · 9aecd78",
+    "description": "The author developed both PD-KST and this program. Work on the software began before the theory. The recorded build check concerns this software snapshot. The wider arrangement of people, AI, tools and target repository has a declared mapping. The record leaves full runtime behavior open. This illustration supplies no independent validation. Other programs can occupy the same position.",
+    "specification": "v1.0",
+    "parent": "family"
+  },
+  "edition": "v1.3-ed.2",
+  "theory": "v1.10.29",
+  "web": "https://muharremayici.github.io/pd-kst-cef",
+  "github": "https://github.com/muharremayici/pd-kst-cef",
+  "companion": "PD-KSRM_v1_3_ed2_EN",
+  "scope": "The displayed engineering and software branch is one realization. Each row describes a responsibility, without asserting successful operation.",
+  "layers": [
+    {
+      "id": "theory",
+      "name": "PD-KST / CEF",
+      "scope": "Theory and its functional core",
+      "version": "v1.10.29",
+      "access": "Published",
+      "description": "What distinguishes a choice, its execution and the consequences from which a service can learn? CEF names the roles and dependencies inside the theory.",
+      "kind": "root",
+      "parent": null,
+      "url": "https://github.com/muharremayici/pd-kst-cef/releases/tag/v1.10.29"
+    },
+    {
+      "id": "reference",
+      "name": "PD-KSRM",
+      "scope": "Reference architecture",
+      "version": "v1.0 · reading v1.3-ed.2",
+      "access": "Published · editorial companion",
+      "description": "Where do the responsibilities sit? The Knowledge Loop, Model Zone and Operational Zone cover 17 elements. The working paper supplies the current reading. The approved model contract remains v1.0.",
+      "kind": "reference",
+      "parent": "theory",
+      "url": null
+    },
+    {
+      "id": "engineering",
+      "name": "ERM",
+      "scope": "Engineering Reference Model",
+      "version": "v1.0",
+      "access": "Overview only",
+      "description": "How does engineering carry these obligations? The governed capability evolution view addresses governance and adoption within the wider model. It is one scoped view.",
+      "kind": "domain",
+      "parent": "reference",
+      "url": null
+    },
+    {
+      "id": "software",
+      "name": "SEDM",
+      "scope": "Software Engineering Domain Model",
+      "version": "v1.0",
+      "access": "Overview only",
+      "description": "How do software teams specialize those responsibilities? This branch introduces software artifacts, engineering constraints, evidence and validation. Other domains can follow other branches.",
+      "kind": "domain",
+      "parent": "engineering",
+      "url": null
+    },
+    {
+      "id": "family",
+      "name": "Software Product Architecture",
+      "scope": "Product family",
+      "version": "v1.0",
+      "access": "Optional · overview only",
+      "description": "Which design choices recur across products? The generic path permits zero or more intermediate specializations. This particular system specification names the product architecture as its parent.",
+      "kind": "intermediate",
+      "parent": "software",
+      "url": null
+    },
+    {
+      "id": "system",
+      "name": "System specification",
+      "scope": "Bounded system",
+      "version": "Per system",
+      "access": "Design scope",
+      "description": "Who can act, under which constraints, across which interfaces? A specification names the actual parent, providers and evidence required for acceptance. Without a family layer, the domain can be the immediate parent.",
+      "kind": "system",
+      "parent": "family",
+      "url": null
+    },
+    {
+      "id": "implementation",
+      "name": "Implementation and runtime",
+      "scope": "Programs and other providers",
+      "version": "Per implementation",
+      "access": "Evidence scope",
+      "description": "Which provider carried out a duty, and with what result? Distinguish the design, a build check and records of actual work. The same specification can have several implementations.",
+      "kind": "evidence",
+      "parent": "system",
+      "url": null
+    }
+  ],
+  "roles": [
+    {
+      "id": "reality",
+      "name": "Reality",
+      "section": "5.1",
+      "meaning": "grounding and consequence",
+      "edge": {
+        "id": "E01",
+        "source": "Reality",
+        "target": "Purpose",
+        "left": "Operation",
+        "right": "Purpose",
+        "check": "Identify deadline, required inputs and available time for this delivery.",
+        "limit": "A deadline alone leaves completeness unspecified.",
+        "section": "5.1",
+        "meaning": "grounding and consequence"
+      },
+      "theory_page": 7,
+      "engineering": "Actual bounded operating conditions, constraints and consequences",
+      "software": "Codebase/runtime state, users, infrastructure, dependencies, production conditions, incidents, constraints",
+      "family": "Actual users, production environment, market/mission conditions, platform/dependency state, constraints",
+      "system": "Define the service boundary, actual access conditions and operating commitments.",
+      "implementation": "Compare actual access conditions with the configuration in force."
+    },
+    {
+      "id": "purpose",
+      "name": "Purpose",
+      "section": "5.2",
+      "meaning": "direction and evaluation",
+      "edge": {
+        "id": "E02",
+        "source": "Purpose",
+        "target": "Observation",
+        "left": "Purpose",
+        "right": "Observation",
+        "check": "Use both commitments to select a report and a separately maintained list.",
+        "limit": "The dashboard is the only source checked.",
+        "section": "5.2",
+        "meaning": "direction and evaluation"
+      },
+      "theory_page": 7,
+      "engineering": "The orientation against which work is directed and evaluated",
+      "software": "Software purpose, product/engineering objective, requirement intent, reliability/safety objective",
+      "family": "Product mission, stakeholder/user outcome, business/public/safety objective",
+      "system": "Name the service owner and both commitments for each delivery.",
+      "implementation": "Find the operative commitments for the delivery."
+    },
+    {
+      "id": "observation",
+      "name": "Observation",
+      "section": "5.3",
+      "meaning": "selective contact with Reality",
+      "edge": {
+        "id": "E03",
+        "source": "Observation",
+        "target": "Representation",
+        "left": "Observation",
+        "right": "Evidence",
+        "check": "Bind each observation to a job, run, snapshot and observation time.",
+        "limit": "Export drops the run identifier.",
+        "section": "5.3",
+        "meaning": "selective contact with Reality"
+      },
+      "theory_page": 7,
+      "engineering": "Acquisition of relevant signals and evidence",
+      "software": "Repository inspection, telemetry, tests, monitoring, user/incident signals, measurements",
+      "family": "Research, telemetry, experiments, support/incident signals, operational measurement",
+      "system": "Identify who may inspect which run, list and snapshot.",
+      "implementation": "Inspect the original lookup, subject and time."
+    },
+    {
+      "id": "representation",
+      "name": "Representation",
+      "section": "5.4",
+      "meaning": "structured externalization",
+      "edge": {
+        "id": "E04",
+        "source": "Representation",
+        "target": "Meaning",
+        "left": "Evidence",
+        "right": "Knowledge Synthesis",
+        "check": "Read the timestamp using the definition of the displayed field.",
+        "limit": "A refresh time is read as run time.",
+        "section": "5.4",
+        "meaning": "structured externalization"
+      },
+      "theory_page": 7,
+      "engineering": "Structured records, models, drawings or other encodings",
+      "software": "Source/AST/schema/model, requirements, architecture model, issue/test record, metrics",
+      "family": "Requirements, roadmap, models, metrics, specifications, personas, architecture artifacts",
+      "system": "Specify how job, warning, run and snapshot identifiers survive export.",
+      "implementation": "Compare exported identifiers with their source."
+    },
+    {
+      "id": "meaning",
+      "name": "Meaning",
+      "section": "5.5",
+      "meaning": "contextual interpretation",
+      "edge": {
+        "id": "E05",
+        "source": "Meaning",
+        "target": "Knowledge",
+        "left": "Knowledge Synthesis",
+        "right": "Knowledge Corpus",
+        "check": "Check alert history and compare today’s report with the applicable list before recording the conclusion.",
+        "limit": "The list concerns another delivery.",
+        "section": "5.5",
+        "meaning": "contextual interpretation"
+      },
+      "theory_page": 8,
+      "engineering": "Interpretation of what the represented evidence signifies",
+      "software": "Interpreted defect, architectural implication, domain interpretation, diagnostic meaning",
+      "family": "Interpreted user/product/market/system evidence",
+      "system": "Document the field definition that distinguishes refresh time from run time.",
+      "implementation": "Check the field interpretation used by the operator."
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "section": "5.6",
+      "meaning": "warranted understanding for use",
+      "edge": {
+        "id": "E06",
+        "source": "Knowledge",
+        "target": "Intent",
+        "left": "Knowledge Corpus",
+        "right": "Design Model",
+        "check": "Use the stale warning finding to target avoidable reruns while retaining completeness.",
+        "limit": "A general aim hides the particular change sought.",
+        "section": "5.6",
+        "meaning": "warranted understanding for use"
+      },
+      "theory_page": 8,
+      "engineering": "Defensible, usable understanding under stated conditions",
+      "software": "Accepted engineering knowledge, validated constraints, documented evidence, proven/qualified claims",
+      "family": "Accepted product/engineering/domain knowledge and qualified evidence",
+      "system": "State who may accept a completeness judgment and on what evidence.",
+      "implementation": "Inspect the accepted conclusion and the applicable independent list."
+    },
+    {
+      "id": "intent",
+      "name": "Intent",
+      "section": "5.7",
+      "meaning": "the change sought here",
+      "edge": {
+        "id": "E07",
+        "source": "Intent",
+        "target": "Reason",
+        "left": "Design Model",
+        "right": "Inquiry",
+        "check": "Compare display repair and a manual check against time and access constraints.",
+        "limit": "The comparison assumes that all shifts have access.",
+        "section": "5.7",
+        "meaning": "the change sought here"
+      },
+      "theory_page": 8,
+      "engineering": "The specific change sought under current constraints",
+      "software": "A scoped software improvement or repair sought",
+      "family": "The local product change sought within its purpose",
+      "system": "State the local aim of reducing avoidable reruns while preserving completeness.",
+      "implementation": "Locate the change request and its scope."
+    },
+    {
+      "id": "reason",
+      "name": "Reason",
+      "section": "5.8",
+      "meaning": "inference and evaluation",
+      "edge": {
+        "id": "E08",
+        "source": "Reason",
+        "target": "Decision",
+        "left": "Inquiry",
+        "right": "Agent Model",
+        "check": "Record who selected the check and which reasons informed the choice.",
+        "limit": "A proposal is mistaken for a commitment.",
+        "section": "5.8",
+        "meaning": "inference and evaluation"
+      },
+      "theory_page": 8,
+      "engineering": "Inference, alternatives and trade-off evaluation",
+      "software": "Diagnosis, alternatives, trade-off analysis, risk/constraint reasoning",
+      "family": "Trade-off analysis, option evaluation, risk/constraint reasoning",
+      "system": "Assign comparison of display changes and alternative verification routes.",
+      "implementation": "Recover the alternatives evaluated and reasons given."
+    },
+    {
+      "id": "decision",
+      "name": "Decision",
+      "section": "5.9",
+      "meaning": "the course selected",
+      "edge": {
+        "id": "E09",
+        "source": "Decision",
+        "target": "Action",
+        "left": "Agent Model",
+        "right": "Enactment",
+        "check": "Link the chosen change to the actual edit. Check the editor’s permission separately.",
+        "limit": "The decision is recorded but the edit is missing.",
+        "section": "5.9",
+        "meaning": "the course selected"
+      },
+      "theory_page": 8,
+      "engineering": "Selection of an intervention, deferral or inaction",
+      "software": "Select a course for the software work and check applicable authority",
+      "family": "Select a product course and check who may approve it",
+      "system": "Identify who selects a remedy, who may approve it and who can defer.",
+      "implementation": "Inspect the selection and any separate authorization record."
+    },
+    {
+      "id": "action",
+      "name": "Action",
+      "section": "5.10",
+      "meaning": "intentional intervention",
+      "edge": {
+        "id": "E10",
+        "source": "Action",
+        "target": "Result",
+        "left": "Enactment",
+        "right": "Outcome Model",
+        "check": "Compare the intended duty with the effective text produced by the edit.",
+        "limit": "A later rerun is attributed to the edit on timing alone.",
+        "section": "5.10",
+        "meaning": "intentional intervention"
+      },
+      "theory_page": 8,
+      "engineering": "An intentional engineering intervention by people or tools",
+      "software": "An edit, deployment, migration or process change actually carried out",
+      "family": "A change to the product, its release or its operation",
+      "system": "Name the editor and interface for applying a rule change.",
+      "implementation": "Recover the edit or check actually performed."
+    },
+    {
+      "id": "result",
+      "name": "Result",
+      "section": "5.11",
+      "meaning": "immediate consequence",
+      "edge": {
+        "id": "E11",
+        "source": "Result",
+        "target": "Feedback",
+        "left": "Outcome Model",
+        "right": "Feedback",
+        "check": "Match the returned review to the version the edit produced. Inspect the actual text alongside the target.",
+        "limit": "A message concerns an earlier version.",
+        "section": "5.11",
+        "meaning": "immediate consequence"
+      },
+      "theory_page": 9,
+      "engineering": "The direct output, state or immediate effect",
+      "software": "Produced artifact/state/effect caused by Action",
+      "family": "Produced artifact/state/effect of product Action",
+      "system": "Define how to establish which revision actually took effect.",
+      "implementation": "Compare the controlled text before and after the edit."
+    },
+    {
+      "id": "feedback",
+      "name": "Feedback",
+      "section": "5.12",
+      "meaning": "returned information",
+      "edge": {
+        "id": "E12",
+        "source": "Feedback",
+        "target": "Learning",
+        "left": "Feedback",
+        "right": "Learning",
+        "check": "Trace interpreted review comments to a revision that persists at a later check.",
+        "limit": "Receipt or a temporary edit is treated as retention.",
+        "section": "5.12",
+        "meaning": "returned information"
+      },
+      "theory_page": 9,
+      "engineering": "Returned, relevant information about result, process or environment",
+      "software": "Returned evidence about result, process or operational environment",
+      "family": "Returned evidence about outcomes, operation, process or environment",
+      "system": "Identify how a response returns to the service and to which job it refers.",
+      "implementation": "Bind a received review to the effective version."
+    },
+    {
+      "id": "learning",
+      "name": "Learning",
+      "section": "5.13",
+      "meaning": "persistent revision",
+      "edge": {
+        "id": "E13",
+        "source": "Learning",
+        "target": "Capability",
+        "left": "Learning",
+        "right": "Capability Evolution",
+        "check": "Trace how retained practice could support repeated checks under specified access conditions.",
+        "limit": "Recall is used as the sole evidence of reliable use.",
+        "section": "5.13",
+        "meaning": "persistent revision"
+      },
+      "theory_page": 9,
+      "engineering": "Persistent revision of knowledge, rules, models or practices",
+      "software": "Persistent revision of knowledge, rules, models, standards or practices",
+      "family": "Persistent revision of knowledge, assumptions, rules, models, tests or product doctrine",
+      "system": "Specify the amended practice, recipient and retention interval.",
+      "implementation": "Find a persistent change after the agreed interval."
+    },
+    {
+      "id": "capability",
+      "name": "Capability",
+      "section": "5.14",
+      "meaning": "durable capacity",
+      "edge": {
+        "id": "E14",
+        "source": "Capability",
+        "target": "System",
+        "left": "Capability Evolution",
+        "right": "Operation",
+        "check": "Determine how staffing and handoffs keep a verification route available for the same job.",
+        "limit": "Separate shifts meet different parts on different jobs.",
+        "section": "5.14",
+        "meaning": "durable capacity"
+      },
+      "theory_page": 9,
+      "engineering": "Durable capacity carried by a system or its providers",
+      "software": "A durable ability to perform engineering work under known conditions",
+      "family": "Durable product/organization/system ability",
+      "system": "Define comparable jobs and which permitted routes must work in time.",
+      "implementation": "Inspect repeated eligible opportunities across shifts."
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "section": "5.15",
+      "meaning": "integration and continuity",
+      "edge": {
+        "id": "E15",
+        "source": "System",
+        "target": "Reality",
+        "left": "Operation",
+        "right": "Operation",
+        "check": "Establish actual access and constraints at the next job, including external changes.",
+        "limit": "The planned roster substitutes for the conditions encountered.",
+        "section": "5.15",
+        "meaning": "integration and continuity"
+      },
+      "theory_page": 9,
+      "engineering": "Coordinate engineering responsibilities and preserve continuity across handoffs",
+      "software": "Coordinate software providers, artifacts and processes over time",
+      "family": "Keep product responsibilities and continuity across releases",
+      "system": "Connect both commitments to one job and preserve responsibility at handoff.",
+      "implementation": "Check the same job across providers and its next operating conditions."
+    }
+  ],
+  "elements": [
+    {
+      "element": "Purpose",
+      "region": "knowledge_loop",
+      "cef_roles": [
+        "purpose"
+      ],
+      "authority": "strong_direct"
+    },
+    {
+      "element": "Inquiry",
+      "region": "knowledge_loop",
+      "cef_roles": [
+        "purpose",
+        "observation",
+        "reason"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Evidence",
+      "region": "knowledge_loop",
+      "cef_roles": [
+        "observation",
+        "representation"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Knowledge Synthesis",
+      "region": "knowledge_loop",
+      "cef_roles": [
+        "meaning",
+        "knowledge",
+        "reason"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Knowledge Corpus",
+      "region": "knowledge_loop",
+      "cef_roles": [
+        "representation",
+        "knowledge"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Theory",
+      "region": "knowledge_loop",
+      "cef_roles": [
+        "representation",
+        "knowledge",
+        "meaning"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Formalization",
+      "region": "knowledge_loop",
+      "cef_roles": [
+        "representation",
+        "knowledge"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Agent Model",
+      "region": "model_zone",
+      "cef_roles": [
+        "system",
+        "purpose",
+        "intent",
+        "decision",
+        "action"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Knowledge System Model",
+      "region": "model_zone",
+      "cef_roles": [
+        "representation",
+        "knowledge",
+        "system"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Outcome Model",
+      "region": "model_zone",
+      "cef_roles": [
+        "purpose",
+        "representation",
+        "result"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Design Model",
+      "region": "model_zone",
+      "cef_roles": [
+        "representation",
+        "intent",
+        "reason"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Enactment",
+      "region": "operational_zone",
+      "cef_roles": [
+        "action"
+      ],
+      "authority": "strong_realization"
+    },
+    {
+      "element": "Operation",
+      "region": "operational_zone",
+      "cef_roles": [
+        "action",
+        "system",
+        "reality"
+      ],
+      "authority": "candidate_many_to_many"
+    },
+    {
+      "element": "Observation",
+      "region": "operational_zone",
+      "cef_roles": [
+        "observation"
+      ],
+      "authority": "strong_direct"
+    },
+    {
+      "element": "Feedback",
+      "region": "operational_zone",
+      "cef_roles": [
+        "feedback"
+      ],
+      "authority": "strong_direct"
+    },
+    {
+      "element": "Learning",
+      "region": "operational_zone",
+      "cef_roles": [
+        "learning"
+      ],
+      "authority": "strong_direct"
+    },
+    {
+      "element": "Capability Evolution",
+      "region": "operational_zone",
+      "cef_roles": [
+        "learning",
+        "capability",
+        "system"
+      ],
+      "authority": "candidate_many_to_many"
+    }
+  ],
+  "other_relations": [
+    {
+      "id": "R01",
+      "source": "feedback",
+      "target": "observation",
+      "class": "recursive_candidate",
+      "authority": "evidence_supported_open",
+      "semantics": "feedback may trigger additional observation"
+    },
+    {
+      "id": "R02",
+      "source": "learning",
+      "target": "representation",
+      "class": "recursive_candidate",
+      "authority": "evidence_supported_open",
+      "semantics": "learning may revise representational conventions/models"
+    },
+    {
+      "id": "R03",
+      "source": "capability",
+      "target": "observation",
+      "class": "recursive_candidate",
+      "authority": "evidence_supported_open",
+      "semantics": "new capability may change what/how the system can observe"
+    },
+    {
+      "id": "R04",
+      "source": "knowledge",
+      "target": "purpose",
+      "class": "recursive_candidate",
+      "authority": "evidence_supported_open",
+      "semantics": "knowledge may refine/reconsider purpose"
+    },
+    {
+      "id": "R05",
+      "source": "result",
+      "target": "intent",
+      "class": "recursive_candidate",
+      "authority": "evidence_supported_open",
+      "semantics": "results may revise intent"
+    },
+    {
+      "id": "C01",
+      "source": "shared_reality",
+      "target": "reality",
+      "class": "contextual",
+      "authority": "governed_context_distinction",
+      "semantics": "bounded operational Reality is situated within the upper common referential/consequential envelope"
+    }
+  ],
+  "reading_basis": [
+    {
+      "layer": "reference",
+      "version": "v1.0",
+      "sha256": "026dca73c54094cf2c917647d38f3ba33dfdeb51c17346230b0da664aeb99ff8"
+    },
+    {
+      "layer": "reference",
+      "version": "mapping v1.0",
+      "sha256": "e9b9a926429273e7f2b21aad4713477cf702b48ee94d670296994008595e6631"
+    },
+    {
+      "layer": "engineering",
+      "version": "v1.0",
+      "sha256": "ee7adc4012ae36ae49346b8b7aad663dfb82fbb5a07b36d442a0597825774b38"
+    },
+    {
+      "layer": "engineering",
+      "version": "editorial v1.2",
+      "sha256": "345733eda9316d473e2dd68843b7514cd9030850f305707bbd4a45235bed68dc"
+    },
+    {
+      "layer": "software",
+      "version": "v1.0",
+      "sha256": "ffe143c2a740d0a160120ee0d3e78b68efe4a437818d78c18a458709dc7c560b"
+    },
+    {
+      "layer": "software",
+      "version": "editorial v1.1",
+      "sha256": "279ed56b2f3c0e2916449a043ba79f1472f1fabbea364fbb5c3c1f52908c2746"
+    },
+    {
+      "layer": "family",
+      "version": "v1.0",
+      "sha256": "2cb742157d50112aed987c7bd6f9cfd36d6952b591b80d8cda18558dbf4357f1"
+    },
+    {
+      "layer": "family",
+      "version": "editorial v1.1",
+      "sha256": "0e2e92e8d472e117cd863b6c290d467eb80842c77ee256a7f7c340a4d6b47ecb"
+    },
+    {
+      "layer": "implementation",
+      "version": "illustration · system specification v1.0",
+      "sha256": "73208a16bcf3e3d5c508f4019873896fbe01718dee258d40a6f1f883e649a7b4"
+    },
+    {
+      "layer": "implementation",
+      "version": "illustration · evidence v1.1",
+      "sha256": "73288913867d0dcf0786935cd7cb1edc2eedf00dc2df2496ea40401871cd2889"
+    }
+  ]
+}

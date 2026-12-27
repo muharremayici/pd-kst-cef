@@ -1,0 +1,82 @@
+{
+  "scope": "Historical checker, pinned files, seven retained cases and four extra probes. Only the bounded teaching check is distributed here.",
+  "pins": {
+    "PD-KSRM_Canonical_Reference_Model_EDITORIAL_v1_0.md": "026dca73c54094cf2c917647d38f3ba33dfdeb51c17346230b0da664aeb99ff8",
+    "cef_role_registry_v1_0.json": "ae3378184d56f146d986bfef627967c06aa3911a2d1354c079bbd27ca9a9ae98",
+    "cef_edge_registry_v1_0.json": "b123d86ed149dcf1b513841dfbaf578b494c16607af43ea33afafa0b3191a32b",
+    "pdksrm_specialization.schema.json": "928ce8644c0e9e745651d9b269c54944f6e53a7cddc44106544c10bb05019cd0",
+    "validate_pdksrm_specialization.py": "5f334d752fc68742beb76271b2f3b531478685384a0081303b148e8041f904b2",
+    "conformance_fixture_manifest.json": "eb33b30bceeb3fc03d69c132def5f1fe554330e0c79805e1be2396d0b23f53ed",
+    "sedm_editorial_valid.json": "113e5dc5bb46af22e2a8d85a6c8592e35daed0c5fcc509293a922cabf08f2b97",
+    "software_product_editorial_valid.json": "86c3bfab79934ecaeac259bbe8a1d4d26c9fbd31ab658e509bd4f8c2921391fb"
+  },
+  "results": {
+    "fixtures": [
+      [
+        "sedm_editorial_valid.json",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "software_product_editorial_valid.json",
+        "PASS",
+        "PASS"
+      ],
+      [
+        "missing_inherited_role_invalid.json",
+        "FAIL",
+        "ERROR: orphan inherited roles: reality\nFAIL"
+      ],
+      [
+        "redefined_action_invalid.json",
+        "FAIL",
+        "ERROR: action: breaking semantic status redefined\nFAIL"
+      ],
+      [
+        "orphan_local_element_invalid.json",
+        "FAIL",
+        "ERROR: orphan local elements without upstream trace: Untraced Magic Layer\nFAIL"
+      ],
+      [
+        "missing_version_pin_invalid.json",
+        "FAIL",
+        "ERROR: schema: 'cef_edge_registry_sha256' is a required property\nERROR: CEF edge registry hash pin mismatch\nFAIL"
+      ],
+      [
+        "semantic_diff_breaking_new.json",
+        "FAIL_WITH_BASELINE",
+        "SEMANTIC_DIFF\nCHANGE: action semantic_status contextually_refined -> redefined\nCHANGE: action realizations changed\nBREAKING: action became redefined\nERROR: action: breaking semantic status redefined\nERROR: semantic diff contains breaking changes\nFAIL"
+      ]
+    ],
+    "additional": [
+      [
+        "diffs",
+        "PASS",
+        [
+          "conflicting or missing dependency"
+        ]
+      ],
+      [
+        "no_provider",
+        "PASS",
+        [
+          "unprovisioned role"
+        ]
+      ],
+      [
+        "orphan",
+        "PASS",
+        [
+          "unknown reference"
+        ]
+      ],
+      [
+        "no_lineage",
+        "PASS",
+        [
+          "unrecognized lineage in this fixture set"
+        ]
+      ]
+    ]
+  }
+}

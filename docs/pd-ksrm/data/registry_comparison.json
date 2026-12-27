@@ -1,0 +1,47 @@
+{
+  "status": "Reading files shipped with the working paper compared with the earlier checker inputs. No migration of the checker.",
+  "old": [
+    {
+      "name": "cef_role_registry_v1_0.json",
+      "sha256": "ae3378184d56f146d986bfef627967c06aa3911a2d1354c079bbd27ca9a9ae98"
+    },
+    {
+      "name": "cef_edge_registry_v1_0.json",
+      "sha256": "b123d86ed149dcf1b513841dfbaf578b494c16607af43ea33afafa0b3191a32b"
+    }
+  ],
+  "reading": [
+    {
+      "name": "cef_role_registry_v1_1_CORRECTION_CANDIDATE.json",
+      "url": "https://github.com/muharremayici/pd-kst-cef/blob/v1.10.29/reader/evidence/sources/amendments/cef_role_registry_v1_1_CORRECTION_CANDIDATE.json",
+      "sha256": "0684e2df0fef25c071b58563e9d9e922f7e7d2b2f368629f0c56021e82787e5e"
+    },
+    {
+      "name": "cef_edge_registry_v1_2_CORRECTION_CANDIDATE.json",
+      "url": "https://github.com/muharremayici/pd-kst-cef/blob/v1.10.29/reader/evidence/sources/amendments/cef_edge_registry_v1_2_CORRECTION_CANDIDATE.json",
+      "sha256": "e6d0592f648e4b9693cb6b46baf8c42c117713c7490bbb0d5c4c8c19d7497f53"
+    }
+  ],
+  "deltas": [
+    {
+      "id": "decision",
+      "historical": "authorized commitment among alternatives",
+      "reading": "selection or commitment among alternatives; authorization assessed separately where applicable"
+    },
+    {
+      "id": "action",
+      "historical": "authorized intervention/change",
+      "reading": "intentional execution or intervention; governance and authorization compliance assessed separately"
+    },
+    {
+      "id": "E09",
+      "historical": "Decision authorizes/commits Action",
+      "reading": "Decision commits to a course of action or inaction. Where authorization is required, assess it separately."
+    },
+    {
+      "id": "E11",
+      "historical": "Result is returned/selected as Feedback",
+      "reading": "Selected information about Result is returned as Feedback"
+    }
+  ]
+}

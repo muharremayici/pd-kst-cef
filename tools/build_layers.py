@@ -1,0 +1,157 @@
+"""Regenerate the two public views of the layer catalogue. Python 3.9+, standard library."""
+from pathlib import Path
+from html import escape as h
+import json,re,sys
+
+base=Path(__file__).resolve().parents[1]
+folder=base/'docs/layers'
+d=json.loads((folder/'catalog.json').read_text(encoding='utf-8'))
+ex=d.get('example')
+L,R,M=d['layers'],d['roles'],d['elements']
+gh,web=d['github'],d['web']
+pdf=d['companion']+'.pdf'
+tfile='PD-KST_Theory_'+d['theory'].replace('.','_')+'.pdf'
+theory=base/'reader/manuscript'/tfile.replace('.pdf','.md')
+registry=base/'docs/pd-ksrm/data/pdksrm_architectural_mapping_registry_v1_0.json'
+def require(ok,why):
+ if not ok: raise ValueError(why)
+if ex: require(ex['layer']=='implementation' and ex['parent']=='family','example scope')
+require(len(L)==len({x['id'] for x in L}) and L[0]['parent'] is None,'layer identities')
+known=set()
+for l in L:
+ require(not known or l['parent'] in known,'missing or circular parent')
+ known.add(l['id'])
+require(len(R)==15 and [r['name'] for r in R]==re.findall(r'^## 5\.\d+ (\w+) — ',theory.read_text(encoding='utf-8'),re.M),'role order')
+require(M==json.loads(registry.read_text(encoding='utf-8'))['pdksrm_elements'],'mapping differs from its source')
+require(len(M)==17 and sum(len(m['cef_roles']) for m in M)==40,'mapping counts')
+am=base/'reader/evidence/sources/amendments'
+e=json.loads(next(am.glob('cef_edge_registry_v1_2*.json')).read_text(encoding='utf-8'))
+require(d['other_relations']==e['candidate_relations'],'context or returns changed')
+for i,r in enumerate(R):
+ a=r['edge']
+ require(r['id']==r['name'].lower() and r['section']==f'5.{i+1}','role identity')
+ require((a['id'],a['source'].lower(),a['target'].lower())==tuple(e['canonical_spine'][i][k] for k in ('id','source','target')),'edge identity')
+ for k,j in [('source','left'),('target','right')]:
+  require(any(a[j]==m['element'] and a[k].lower() in m['cef_roles'] for m in M),'example endpoint')
+require((folder.parent/'pd-ksrm'/pdf).is_file() and (folder.parent/tfile).is_file(),'missing manuscript')
+def write(path,body):
+ body=body.rstrip()+'\n'
+ if '--check' in sys.argv:
+  require(path.is_file() and path.read_text(encoding='utf-8')==body,'stale output '+str(path))
+ else:
+  path.write_bytes(body.encode('utf-8'))
+def link(label,href,kind=''):
+ return f'<a class="{kind}" href="{h(href,quote=True)}">{h(label)}</a>'
+def names(r):
+ return [m for m in M if r['id'] in m['cef_roles']]
+def artwork():
+ parts=[];md=[]
+ for i,l in enumerate(L):
+  term=l['name'];p=next((x['name'] for x in L if x['id']==l['parent']),'')
+  href=l['url']
+  if l['id']=='reference':href='../pd-ksrm/index.html'
+  if l['id']=='theory':href='../paper.html'
+  name=link(term,href) if href else h(term)
+  label='Realizes obligations of ' if l['kind']=='evidence' else 'Specializes '
+  if l['kind']=='reference':label='Realizes '
+  title=h(label+p if i else 'Explanatory foundation')
+  example_link=('<p>'+link('Program example · '+ex['title'],'#program-example')+'</p>') if ex and l['id']==ex['layer'] else ''
+  parts.append(f'''<li class="level {l['kind']}"><span class="ord">{i+1:02d}</span>
+   <div><small>{h(l['scope'])}</small><h3>{name}</h3><span>{h(l['version'])}</span></div>
+   <div><b>{title}</b><p>{h(l['description'])}</p>{example_link}</div><strong>{h(l['access'])}</strong></li>''')
+  target='docs/pd-ksrm/README.md' if l['id']=='reference' else l['url']
+  name=f'[{term}]({target})' if target else term
+  if ex and l['id']==ex['layer']:name+=f" · [Example — {ex['title']}]({ex['repository']})"
+  md.append(f"| {name} | {l['version']} | {title} | {l['access']} |")
+ return '\n'.join(parts),'\n'.join(md)
+def cards():
+ jumps=[];views=[];md=[]
+ labels={'strong_direct':'direct','strong_realization':'realization','candidate_many_to_many':'candidate'}
+ for i,r in enumerate(R,1):
+  a=r['edge'];n=r['name'];s=f"{i:02d}";id='role-'+r['id']
+  tw='../index.html#role-map?role='+str(i)
+  jumps.append(f'<a href="#{id}"><small>{s}</small> {h(n)}</a>')
+  names0=names(r)
+  els=', '.join(y['element'] for y in names0)
+  elemhtml=''.join('<li>'+h(y['element'])+' <small>'+labels[y['authority']]+'</small></li>' for y in names0)
+  rows=''.join('<dt>'+h(x['name'])+'</dt><dd>'+h(r[x['id']])+'</dd>' for x in L if x['id'] in ('engineering','software','family','system','implementation'))
+  md.append(f"| [{n}]({web}/layers/#{id}) | {els} | {r['engineering']} | {r['software']} | {r['family']} | {r['system']} | {r['implementation']} |")
+  peer=link('Theory §'+r['section'],'../'+tfile+'#page='+str(r['theory_page']))
+  views.append(f'''<article class="trace" id="{id}" tabindex="-1">
+  <div class="rolehead"><div><small>CEF · {s} / 15</small><h3>{h(n)}</h3><p>{h(r['meaning'])}</p></div>
+  <div>{peer} · {link('CEF map',tw)} · {link('All roles','#trace')}</div></div>
+  <div class="maprow"><div><b>PD-KSRM associations</b><ul class="tags">{elemhtml}</ul>
+  <p>{link('Mapping registry','../pd-ksrm/index.html#p20')}</p></div>
+  <dl>{rows}</dl></div>
+  <div class="next"><small>{a['id']} · {h(a['source'])} → {h(a['target'])}</small>
+  <p><b>{h(a['left'])} → {h(a['right'])}</b> · {h(a['check'])}</p><p>Possible error — {h(a['limit'])}</p>
+  {link('Follow '+a['target'],'#role-'+a['target'].lower())} · {link('Worked dependency','../pd-ksrm/index.html#p'+('21' if i<=8 else '22'))}</div></article>''')
+ return ''.join(jumps),'\n'.join(views),'\n'.join(md)
+parts,md=artwork()
+jumps,views,mdroles=cards()
+guide='PD-KST explains how a system uses knowledge to pursue an aim. CEF identifies the functions and their dependencies. The reference architecture makes its responsibilities explicit. A domain can specialize them through zero or more intermediate models before a system specification identifies actual providers. Implementation and operational records show what those providers did.'
+note='The role examples below are editorial readings of ERM v1.2, SEDM and product architecture v1.1, interpreted with the current paper. The final two entries show design questions and possible checks for the fictional reporting service. Separate entries in the catalogue identify the reading versions and the approved contracts. This map makes no claim that the downstream texts have completed alignment or that a provider executed a duty.'
+example_html=f'''<div class="example" id="program-example"><small>One program example · Implementation layer</small><h3>{h(ex['title'])}</h3>
+<p>{h(ex['description'])}</p><p>In this example, the system specification {h(ex['specification'])} names the software product architecture as its parent.</p>
+<div class="booklinks">{link('GitHub · '+ex['title'],ex['repository'])}{link('Reviewed snapshot · '+ex['version'],ex['url'])}{link('Evidence limits in §14','../pd-ksrm/index.html#p15')}</div></div>
+''' if ex else ''
+example_md=f'''### One program example at the implementation layer
+
+[{ex['title']} on GitHub]({ex['repository']}) · [Reviewed snapshot · {ex['version']}]({ex['url']}) · {ex['description']} The associated system specification {ex['specification']} names Software Product Architecture as its immediate parent.
+
+''' if ex else ''
+article=f'''<section class="intro" id="layers"><small>PD-KST · Architecture guide</small><h1>From theory to <em>practice</em></h1>
+<p>{guide}</p><div class="buttons">{link('Trace a role','#trace','primary')}{link('Read PD-KSRM','../pd-ksrm/index.html')}{link('Theory '+d['theory'],L[0]['url'])}</div></section>
+<section class="band"><small>01 / Structure</small><h2>One engineering branch</h2>
+<p>{h(d['scope'])} Access labels describe what this collection includes. Separate model versions preserve the history of each layer.</p>
+<ol class="levels">{parts}</ol>
+{example_html}
+<aside><b>What runs across these layers?</b> Research and evidence inform the theory. Boundary analysis tests which system is in view. Conformance asks what a specialization preserves. Governance and evidence checks apply wherever the claim requires them. These activities do not add steps to the chain.</aside></section>
+<section class="band" id="trace"><small>02 / A role across layers</small><h2>Choose a function</h2><p>Select a role to follow it into a design and inspect its outgoing dependency. Multiple elements may support the same role. A candidate association is an editorial proposal. Evidence strength requires a separate check. Read the last two entries as design and inspection examples for a fictional reporting service.</p>
+<div class="jump">{jumps}</div>
+<details><summary>Sources and limits</summary><p>{note}</p><p>{link('Source catalogue','catalog.json')} · {link('Checks and sources','../pd-ksrm/index.html#sources')}</p></details>
+<p class="hint">For a concrete contrast, compare {link('Learning','#role-learning')} with {link('Capability','#role-capability')}. The service may retain a rule after access disappears.</p>{views}</section>
+<div class="buttons">{link('Return to the map','#layers')}{link('Open the companion','../pd-ksrm/index.html','primary')}</div>'''
+template=(base/'tools/layers.template.html').read_text(encoding='utf-8')
+write(folder/'index.html',template.replace('<!-- CONTENT -->',article))
+write(base/'LAYERS.md',f"""# From theory to practice
+
+[Open the layer map]({web}/layers/) · [PD-KSRM companion](docs/pd-ksrm/README.md) · [Theory {d['theory']}]({L[0]['url']})
+
+{guide}
+
+## One engineering branch
+
+| Layer | Version | Relationship | Access in this collection |
+|---|---|---|---|
+{md}
+
+The governed capability evolution view covers part of ERM. A product family is optional. This path illustrates one such choice. Research, boundary analysis, conformance and governance cut across the chain.
+
+{example_md}
+## Trace the fifteen functions
+
+{note}
+
+| CEF | PD-KSRM | Engineering | Software | Product family | System specification | Implementation evidence |
+|---|---|---|---|---|---|---|
+{mdroles}
+
+## Maintain this map
+
+Edit [catalog.json](docs/layers/catalog.json) and run `python3 tools/build_layers.py`. Verify generated outputs with `python3 tools/build_layers.py --check`. Keep the scope of any view, each parent version and the status of each text distinct. Only add an access link when its target exists. The catalogue controls these navigation views. Each cited manuscript governs its own content.
+""")
+def marked(p,body):
+ start='<!-- LAYERS:BEGIN -->';stop='<!-- LAYERS:END -->'
+ t=p.read_text(encoding='utf-8')
+ require(t.count(start)==t.count(stop)==1,'navigation markers')
+ write(p,t.split(start)[0]+start+'\n'+body+'\n'+stop+t.split(stop)[1])
+example_readme=f"\n\n**Program example** · [{ex['title']}]({ex['repository']}) · [Reviewed software snapshot]({ex['url']}) · [What the evidence covers]({web}/pd-ksrm/#p15)" if ex else ""
+marked(base/'README.md',f"""## Follow the architecture
+
+[All layers and 15 roles](LAYERS.md) · [Interactive guide]({web}/layers/) · [PD-KSRM {d['edition']}](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/{pdf})
+
+PD-KST and its CEF core supply the theory. PD-KSRM organizes the architectural responsibilities. One engineering branch continues through ERM and SEDM to a system specification and its providers. Each document keeps its own scope and version. The original [theory release]({L[0]['url']}) stays fixed.{example_readme}""")
+marked(base/'docs/index.html',f''' <p><b>From theory to practice.</b> Explore the {link('layer map','layers/index.html','link')} or read the {link("PD-KSRM companion "+d["edition"],'pd-ksrm/index.html','link')} to see where each duty sits in the design.</p>''')
+marked(base/'docs/paper.html',f'''<p class="paperfoot">Related architecture · {link('PD-KSRM '+d['edition'],'pd-ksrm/index.html','link')} · {link('All layers','layers/index.html','link')}</p>''')
+print('Layer catalogue verified · 15 roles · 15 dependencies · 17 elements · 40 associations')

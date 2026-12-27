@@ -1,0 +1,167 @@
+[
+  {
+    "id": "E01",
+    "source": "Reality",
+    "target": "Purpose",
+    "left": "Operation",
+    "right": "Purpose",
+    "check": "Identify deadline, required inputs and available time for this delivery.",
+    "limit": "A deadline alone leaves completeness unspecified.",
+    "section": "5.1",
+    "meaning": "grounding and consequence"
+  },
+  {
+    "id": "E02",
+    "source": "Purpose",
+    "target": "Observation",
+    "left": "Purpose",
+    "right": "Observation",
+    "check": "Use both commitments to select a report and a separately maintained list.",
+    "limit": "The dashboard is the only source checked.",
+    "section": "5.2",
+    "meaning": "direction and evaluation"
+  },
+  {
+    "id": "E03",
+    "source": "Observation",
+    "target": "Representation",
+    "left": "Observation",
+    "right": "Evidence",
+    "check": "Bind each observation to a job, run, snapshot and observation time.",
+    "limit": "Export drops the run identifier.",
+    "section": "5.3",
+    "meaning": "selective contact with Reality"
+  },
+  {
+    "id": "E04",
+    "source": "Representation",
+    "target": "Meaning",
+    "left": "Evidence",
+    "right": "Knowledge Synthesis",
+    "check": "Read the timestamp using the definition of the displayed field.",
+    "limit": "A refresh time is read as run time.",
+    "section": "5.4",
+    "meaning": "structured externalization"
+  },
+  {
+    "id": "E05",
+    "source": "Meaning",
+    "target": "Knowledge",
+    "left": "Knowledge Synthesis",
+    "right": "Knowledge Corpus",
+    "check": "Check alert history and compare today’s report with the applicable list before recording the conclusion.",
+    "limit": "The list concerns another delivery.",
+    "section": "5.5",
+    "meaning": "contextual interpretation"
+  },
+  {
+    "id": "E06",
+    "source": "Knowledge",
+    "target": "Intent",
+    "left": "Knowledge Corpus",
+    "right": "Design Model",
+    "check": "Use the stale warning finding to target avoidable reruns while retaining completeness.",
+    "limit": "A general aim hides the particular change sought.",
+    "section": "5.6",
+    "meaning": "warranted understanding for use"
+  },
+  {
+    "id": "E07",
+    "source": "Intent",
+    "target": "Reason",
+    "left": "Design Model",
+    "right": "Inquiry",
+    "check": "Compare display repair and a manual check against time and access constraints.",
+    "limit": "The comparison assumes that all shifts have access.",
+    "section": "5.7",
+    "meaning": "the change sought here"
+  },
+  {
+    "id": "E08",
+    "source": "Reason",
+    "target": "Decision",
+    "left": "Inquiry",
+    "right": "Agent Model",
+    "check": "Record who selected the check and which reasons informed the choice.",
+    "limit": "A proposal is mistaken for a commitment.",
+    "section": "5.8",
+    "meaning": "inference and evaluation"
+  },
+  {
+    "id": "E09",
+    "source": "Decision",
+    "target": "Action",
+    "left": "Agent Model",
+    "right": "Enactment",
+    "check": "Link the chosen change to the actual edit. Check the editor’s permission separately.",
+    "limit": "The decision is recorded but the edit is missing.",
+    "section": "5.9",
+    "meaning": "the course selected"
+  },
+  {
+    "id": "E10",
+    "source": "Action",
+    "target": "Result",
+    "left": "Enactment",
+    "right": "Outcome Model",
+    "check": "Compare the intended duty with the effective text produced by the edit.",
+    "limit": "A later rerun is attributed to the edit on timing alone.",
+    "section": "5.10",
+    "meaning": "intentional intervention"
+  },
+  {
+    "id": "E11",
+    "source": "Result",
+    "target": "Feedback",
+    "left": "Outcome Model",
+    "right": "Feedback",
+    "check": "Match the returned review to the version the edit produced. Inspect the actual text alongside the target.",
+    "limit": "A message concerns an earlier version.",
+    "section": "5.11",
+    "meaning": "immediate consequence"
+  },
+  {
+    "id": "E12",
+    "source": "Feedback",
+    "target": "Learning",
+    "left": "Feedback",
+    "right": "Learning",
+    "check": "Trace interpreted review comments to a revision that persists at a later check.",
+    "limit": "Receipt or a temporary edit is treated as retention.",
+    "section": "5.12",
+    "meaning": "returned information"
+  },
+  {
+    "id": "E13",
+    "source": "Learning",
+    "target": "Capability",
+    "left": "Learning",
+    "right": "Capability Evolution",
+    "check": "Trace how retained practice could support repeated checks under specified access conditions.",
+    "limit": "Recall is used as the sole evidence of reliable use.",
+    "section": "5.13",
+    "meaning": "persistent revision"
+  },
+  {
+    "id": "E14",
+    "source": "Capability",
+    "target": "System",
+    "left": "Capability Evolution",
+    "right": "Operation",
+    "check": "Determine how staffing and handoffs keep a verification route available for the same job.",
+    "limit": "Separate shifts meet different parts on different jobs.",
+    "section": "5.14",
+    "meaning": "durable capacity"
+  },
+  {
+    "id": "E15",
+    "source": "System",
+    "target": "Reality",
+    "left": "Operation",
+    "right": "Operation",
+    "check": "Establish actual access and constraints at the next job, including external changes.",
+    "limit": "The planned roster substitutes for the conditions encountered.",
+    "section": "5.15",
+    "meaning": "integration and continuity"
+  }
+]

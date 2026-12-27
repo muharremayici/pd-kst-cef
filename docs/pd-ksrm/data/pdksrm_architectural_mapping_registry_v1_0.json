@@ -1,0 +1,24 @@
+{
+  "version":"1.0",
+  "status":"editorial_candidate_many_to_many_mapping",
+  "pdksrm_elements":[
+    {"element":"Purpose","region":"knowledge_loop","cef_roles":["purpose"],"authority":"strong_direct"},
+    {"element":"Inquiry","region":"knowledge_loop","cef_roles":["purpose","observation","reason"],"authority":"candidate_many_to_many"},
+    {"element":"Evidence","region":"knowledge_loop","cef_roles":["observation","representation"],"authority":"candidate_many_to_many"},
+    {"element":"Knowledge Synthesis","region":"knowledge_loop","cef_roles":["meaning","knowledge","reason"],"authority":"candidate_many_to_many"},
+    {"element":"Knowledge Corpus","region":"knowledge_loop","cef_roles":["representation","knowledge"],"authority":"candidate_many_to_many"},
+    {"element":"Theory","region":"knowledge_loop","cef_roles":["representation","knowledge","meaning"],"authority":"candidate_many_to_many"},
+    {"element":"Formalization","region":"knowledge_loop","cef_roles":["representation","knowledge"],"authority":"candidate_many_to_many"},
+    {"element":"Agent Model","region":"model_zone","cef_roles":["system","purpose","intent","decision","action"],"authority":"candidate_many_to_many"},
+    {"element":"Knowledge System Model","region":"model_zone","cef_roles":["representation","knowledge","system"],"authority":"candidate_many_to_many"},
+    {"element":"Outcome Model","region":"model_zone","cef_roles":["purpose","representation","result"],"authority":"candidate_many_to_many"},
+    {"element":"Design Model","region":"model_zone","cef_roles":["representation","intent","reason"],"authority":"candidate_many_to_many"},
+    {"element":"Enactment","region":"operational_zone","cef_roles":["action"],"authority":"strong_realization"},
+    {"element":"Operation","region":"operational_zone","cef_roles":["action","system","reality"],"authority":"candidate_many_to_many"},
+    {"element":"Observation","region":"operational_zone","cef_roles":["observation"],"authority":"strong_direct"},
+    {"element":"Feedback","region":"operational_zone","cef_roles":["feedback"],"authority":"strong_direct"},
+    {"element":"Learning","region":"operational_zone","cef_roles":["learning"],"authority":"strong_direct"},
+    {"element":"Capability Evolution","region":"operational_zone","cef_roles":["learning","capability","system"],"authority":"candidate_many_to_many"}
+  ],
+  "note":"This registry supports traceability. It does not assert one-to-one identity between PD-KSRM architectural elements and CEF canonical roles."
+}

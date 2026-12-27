@@ -153,3 +153,25 @@ dialog::backdrop{background:#0b1528a8}body:has(dialog[open]){overflow:hidden}.dh
 @media(max-width:480px){.record-matrix{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:270px}.record-ctrl{gap:6px}.record-ctrl select{padding-inline:4px}.record-ctrl button{min-width:36px}.legend{font-size:12px}.sourcekey{gap:2px}.breakdown>div{font-size:12px}.record-head b{font-size:13px}.record-head{flex-wrap:wrap;gap:4px}.record-detail dl{gap:8px 16px}.record-detail .mono{font-size:11px}.showall table,#differences table{font-size:12px}.hero .paperline{gap:3px 14px}.hero-copy,.hero-art{min-width:0}.hero .paperline .link{font-size:13px}.hero .statusline{max-width:38ch}}
 @media(max-width:358px){.record-matrix{gap:3px}.record-ctrl,.record-ctrl label{font-size:13px}.record-ctrl button{width:35px}.record-ctrl{gap:4px}.record-head{font-size:13px}.hero h1{font-size:11vw}.paperhead{gap:10px}.breakdown{grid-template-columns:1fr 1fr}}
 @media print{.mast,.stepper,.steppers,.save-link,.js-only,.record-ctrl,#gap,.switch,.hero-actions,.orb-point,.night,footer,#copy{display:none!important}.record-matrix{display:none}.paper-reading{padding:0}.paper-reading h1{font-size:30px}.original p{font-size:13px}.map,.records,.other table,.paper-ref{break-inside:avoid}.wrap{width:100%}.paper-reading .statusline{font-size:11px}}
+
+@supports not (height: 1dvh) {
+ dialog{position:fixed;top:0;bottom:0;margin:auto;max-height:92vh;overflow:auto}
+ .figframe{height:65vh}
+ @media(max-width:680px){.figframe{height:60vh}}
+}
+/* Legacy flex spacing. Keep the existing gaps on newer engines. */
+@supports not (aspect-ratio: 1 / 1) {
+ .brand svg,.brand img{margin-right:9px}
+ .bar .gh svg,.button svg:last-child,.link svg:last-child{margin-left:5px}
+ .button svg:first-child{margin-right:5px}
+ #mobile{margin-left:13px}
+ @media(min-width:901px){
+  #menu a+a{margin-left:15px}
+  .bar .gh{margin-left:16px}
+ }
+ .kicker i,.role-list button span,.aside span,.file>span>svg{margin-right:8px}
+ .kicker span{margin:0 10px}
+ .by span,.steppers button+button{margin-left:9px}
+ .hero-actions a,.paperline a,.textlinks a,.return li,.legend>*,.edge>*,.switches>*,dl>*,footer>*{margin:4px 10px 4px 0}
+ .figures button>svg,.dhead button{margin-left:10px}
+}

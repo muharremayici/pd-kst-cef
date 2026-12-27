@@ -1,0 +1,29 @@
+topic,PD-KST v1.10.29,PD-KSRM v1.3-ed.2,reference contract v1.0,reading or constraint
+Subject and window,3.1,"2, Appendix A, E.3","1, 7",Set the boundary and period before observing outcomes. Retain failures.
+Reality and closure,"3.2, 5.1, 5.15","4.4, D.2",5,Reality is both start and return. Shared Reality is the wider context.
+Four judgments,3.3,"10, E.3","7, 8","Distinguish eligibility, maturity, conformance and policy compliance."
+Architecture,4,"2, 5, 11","1, 2",CEF is the functional core. The reference model realizes it.
+Knowledge Loop,"4, 5","6, C",3,"All seven elements, with editorial associations. No one-to-one requirement."
+Model Zone,"4, 5","7, C",4.1,Four design responsibilities. A target is distinct from an observed result.
+Operational Zone,"4, 5","8, C",4.2,Six responsibilities. Design and enactment can change at different rates.
+Role set,"5, Appendix A","4, 13.3, C, D",5,"Fifteen roles. System is integrative. A role, provider and description differ."
+Intent and choice,5.7 to 5.9,"4.2, D.1",5,A situated aim leaves the choice of remedy open.
+Permission and occurrence,"5.9 to 5.10, 6.3","4.2, 8.4, E.3, F.1","5, 7",Decision and Action remain identifiable if permission is absent. Prior role wording differs.
+Result and information,5.11 to 5.12,"8.2, D.2, F.1",5,For E11 identify information about that result. Other feedback remains possible.
+Retention and capacity,"5.13 to 5.14, 7.2","4.3, 8.3, E.4",5,E13 is conditional. Capacity may also come from other sources.
+Dependencies,6.1,"4, D.1, D.2","5, 7",Fifteen directional links. Inspect their distinct meanings and limits.
+Graph and time,6.2,"9.2, 12.3, D.3","4, 5",A semantic dependency differs from an occurrence. R01 to R05 stay candidates. C01 stays contextual.
+Governance,6.3,"8.4, E.3",7,"Stewardship, permission, accountability and constraints apply across roles."
+Reason for change,7.1,9.1,5,Match event and amendment by finding. A documented reason alone leaves counterfactual dependence open.
+Identity of duty,"6.2, 7.1","9.2, E.2","5, 7",Check the same duty across versions and providers. A shared paragraph is ambiguous.
+Handoff,"7.2, 8.1","8, 9.2, E.2 to E.4","4, 7","Verification precedes the order. Reconstruct alternative routes, exceptions and earlier performance."
+Compact alternative,8.2,"9.3, 15, E.1",7,Run and snapshot need separate comparison. Hold access to evidence fixed.
+Predictions,9,"15, E.4",9,No H1 to H6 result is inferred. A claimed loss needs past ability.
+Evaluation design,"9.2, 10.3",15,9,"Separate architecture comparison, closing instruction Study D and four-arm D versus B."
+Limits,10.1 to 10.3,"14 to 17, F","7, 9","No claim of empirical generality, minimum role count, independent validation or software parity."
+Master invariants,Appendix B,"10.1, E.4","1, 6, 8",Seven specialization invariants and ten formalization checks have different scopes.
+Domain contract,"4, Appendix B","10, 11",6,"Preserve semantics, dependencies, invariants and parent. Add terminology, constraints, evidence, capability and validation."
+Conformance,"3.3, Appendix B","10, E.3","7, 8",All five dimensions are separate from implementation quality.
+Evolution,"9, Appendix B",16.2,9,"Retain change rationale, version, evidence, affected elements and compatibility."
+Tools and limits,Appendices C and D,"10.2, 12, F",10,Historical tools have bounded scope. Added examples expose unsupported inferences.
+Development interests,Author and development disclosures,"14, Appendix B",outside contract,The software predates the theory and illustrates one implementation. No independent support is inferred.

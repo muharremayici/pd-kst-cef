@@ -1,0 +1,43 @@
+%% PD-KSRM Reference Architecture View v2.1
+%% Status: REVIEWED SOURCE CANDIDATE v2.1 — NOT HUMAN-SEALED
+%% Scope: all 17 architectural element names; selected relations, not a complete dependency graph.
+%% *_REGION groups are layout containers; named region anchors are not CEF roles.
+%% Invisible ~~~ links arrange inventory only and are not semantic relations.
+flowchart TB
+    accTitle: PD-KSRM — reference architecture — reviewed candidate v2.1, not sealed
+    accDescr: All 17 architectural element names. Selected architectural associations, not a complete CEF dependency graph.
+    THEORY["PD-KST / CEF<br/>semantic authority"]
+    PDKSRM["PD-KSRM<br/>implementation<br/>independent reference architecture"]
+    subgraph KLOOP_REGION[" "]
+      KLOOP["Knowledge Evolution<br/>Knowledge Loop region"]
+      KLOOP ~~~ KP
+      direction TB
+      KP["Purpose"] --> KI["Inquiry"] --> KE["Evidence"] --> KS["Knowledge Synthesis"] --> KC["Knowledge Corpus"] --> KT["Theory"] --> KF["Formalization"]
+    end
+    subgraph MODEL_REGION[" "]
+      MODEL["Model Zone"]
+      MODEL ~~~ AM
+      MODEL ~~~ KSM
+      MODEL ~~~ OM
+      MODEL ~~~ DM
+      direction TB
+      AM["Agent Model"]
+      KSM["Knowledge System Model"]
+      OM["Outcome Model"]
+      DM["Design Model"]
+    end
+    subgraph OP_REGION[" "]
+      OP["Operational Zone"]
+      OP ~~~ EN
+      direction TB
+      EN["Enactment"] --> OPER["Operation"] --> OBS["Observation"] --> FB["Feedback"] --> LR["Learning"] --> CE["Capability Evolution"]
+    end
+    THEORY -. "canonical semantics / invariants" .-> PDKSRM
+    THEORY -. "governs knowledge semantics" .-> KLOOP
+    PDKSRM -. "architectural region" .-> KLOOP
+    PDKSRM -. "architectural region" .-> MODEL
+    PDKSRM -. "architectural region" .-> OP
+    KF -. "formalization informs reference architecture" .-> PDKSRM
+    MODEL -->|"defines / frames"| OP
+    CE -. "refines future models" .-> MODEL
+    PDKSRM --> DOMAIN["Domain Specification"]

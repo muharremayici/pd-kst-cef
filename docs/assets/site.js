@@ -115,7 +115,7 @@ function graph(manual=false){
   }
  }
  const note=document.createElement('small');note.textContent='✓ Both targets were found within the selected budget. Line numbers include the CSV header.';
- $('#differences').replaceChildren(table,note);
+ const output=$('#differences');output.textContent='';output.append(table,note);
  if(manual)remember('retrieval');
 }
 bind('[data-rank]',b=>{rank=b.dataset.rank;graph(true)});
@@ -181,7 +181,7 @@ bind('[data-fig]',b=>{
 bind('#zoom',()=>zoom(!frame.classList.contains('zoom')));
 function message(title,explain,url){
  const d=$('#message');d.querySelector('strong').textContent=title;
- const area=d.querySelector('.dialog-body');area.replaceChildren();
+ const area=d.querySelector('.dialog-body');area.textContent='';
  for(const [tag,txt] of [['p',explain],['pre',url],['p','Local preview. No request or message has been sent.']]){
  const el=document.createElement(tag);el.textContent=txt;area.append(el)}
  d.showModal()

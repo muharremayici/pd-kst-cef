@@ -1,0 +1,101 @@
+{
+  "status": "Fictional allocations for a structural test only",
+  "lineage": [
+    "PD-KST",
+    "PD-KSRM",
+    "Reporting service design"
+  ],
+  "providers": {
+    "Reality": "service operating environment and obligations",
+    "Purpose": "service coordinator",
+    "Observation": "operator and engineer",
+    "Representation": "log service",
+    "Meaning": "field custodian and engineer",
+    "Knowledge": "review team",
+    "Intent": "coordinator",
+    "Reason": "engineer and shift lead",
+    "Decision": "rule owner",
+    "Action": "procedure editor",
+    "Result": "controlled procedure and affected service",
+    "Feedback": "shift lead",
+    "Learning": "practice owner and team",
+    "Capability": "operators with accessible verification routes",
+    "System": "service across shifts"
+  },
+  "links": [
+    {
+      "id": "E01",
+      "state": "declared"
+    },
+    {
+      "id": "E02",
+      "state": "declared"
+    },
+    {
+      "id": "E03",
+      "state": "declared"
+    },
+    {
+      "id": "E04",
+      "state": "declared"
+    },
+    {
+      "id": "E05",
+      "state": "declared"
+    },
+    {
+      "id": "E06",
+      "state": "declared"
+    },
+    {
+      "id": "E07",
+      "state": "declared"
+    },
+    {
+      "id": "E08",
+      "state": "declared"
+    },
+    {
+      "id": "E09",
+      "state": "declared"
+    },
+    {
+      "id": "E10",
+      "state": "declared"
+    },
+    {
+      "id": "E11",
+      "state": "declared"
+    },
+    {
+      "id": "E12",
+      "state": "declared"
+    },
+    {
+      "id": "E13",
+      "state": "declared"
+    },
+    {
+      "id": "E14",
+      "state": "declared"
+    },
+    {
+      "id": "E15",
+      "state": "declared"
+    }
+  ],
+  "traces": [
+    {
+      "local": "shift roster",
+      "target": "Agent Model"
+    },
+    {
+      "local": "acceptance criteria",
+      "target": "Outcome Model"
+    },
+    {
+      "local": "verification report",
+      "target": "Evidence"
+    }
+  ]
+}
