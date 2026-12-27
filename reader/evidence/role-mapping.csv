@@ -1,0 +1,19 @@
+﻿ad,Reality,Purpose,Observation,Representation,Meaning,Knowledge,Intent,Reason,Decision,Action,Result,Feedback,Learning,Capability,System
+Zachman,P,P,W,S,S,PS,P,WP,W,N,W,N,N,WP,P
+VSM,S,S,S,P,P,PS,S,PS,S,S,S,S,P,S,S
+UAF,S,S,P,S,S,S,S,PS,S,P,PS,WP,W,S,S
+TOGAF,P,S,P,S,S,S,S,S,S,S,P,S,P,S,S
+OODA,S,P,S,P,S,PS,P,S,S,S,P,S,P,P,PS
+SPEM,W,P,W,S,P,S,P,WP,P,S,S,W,W,P,P
+OMG MOF,W,W,N,S,P,S,W,W,N,W,W,N,N,W,P
+MDA,W,P,W,S,P,S,P,P,P,S,S,W,N,P,S
+NAF,S,S,P,S,S,S,S,PS,S,P,PS,P,WP,S,S
+ISO 42010,P,P,W,S,S,P,P,W,W,N,W,W,N,N,P
+ISO 15288,P,S,S,P,P,S,P,P,S,S,S,S,P,P,S
+FEAF,S,S,P,S,S,S,S,PS,S,P,S,P,WP,PS,S
+Essence SEMAT,P,S,P,S,S,S,S,PS,PS,S,S,P,P,S,S
+Double-Loop Learning,P,S,P,WP,S,S,S,S,PS,S,S,S,S,S,PS
+DoDAF,S,S,P,S,S,S,S,PS,S,P,PS,WP,W,S,S
+DIKW,W,W,P,S,S,S,N,W,W,W,N,N,W,N,N
+Cynefin,S,P,S,P,S,PS,P,S,S,S,P,S,P,P,P
+ArchiMate,P,P,W,S,S,PS,P,P,WP,W,P,W,N,P,PS

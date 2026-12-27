@@ -1,0 +1,349 @@
+{
+  "access": {
+    "0": [
+      128,
+      0,
+      0
+    ],
+    "1": [
+      128,
+      0,
+      0
+    ],
+    "2": [
+      128,
+      0,
+      0
+    ],
+    "3": [
+      64,
+      64,
+      0
+    ],
+    "4": [
+      64,
+      64,
+      0
+    ],
+    "5": [
+      64,
+      0,
+      64
+    ],
+    "6": [
+      0,
+      0,
+      128
+    ]
+  },
+  "access_order": [
+    "defer",
+    "target_only",
+    "complete"
+  ],
+  "cells": {
+    "00": 32,
+    "01": 32,
+    "10": 32,
+    "11": 32
+  },
+  "interpretation": "Finite controls only. No ranking of deployed tools.",
+  "mirrored_access": {
+    "0_left": {
+      "4": 0,
+      "5": 64,
+      "6": 64
+    },
+    "0_right": {
+      "4": 0,
+      "5": 0,
+      "6": 64
+    },
+    "1_left": {
+      "4": 0,
+      "5": 0,
+      "6": 64
+    },
+    "1_right": {
+      "4": 0,
+      "5": 64,
+      "6": 64
+    }
+  },
+  "missing_link": {
+    "certain_target_supported": 0,
+    "defer_supported": 32
+  },
+  "models": 0,
+  "one_missing_joint": [
+    "31/32",
+    "1"
+  ],
+  "people": 0,
+  "permission": false,
+  "projections": {
+    "close_early": {
+      "bounds": {
+        "change": [
+          "0",
+          "0"
+        ],
+        "joint": [
+          "0",
+          "0"
+        ],
+        "stable": [
+          "1/4",
+          "1/4"
+        ],
+        "success": [
+          "1/4",
+          "1/4"
+        ]
+      },
+      "counts": {
+        "change_confirmed": 0,
+        "change_n": 64,
+        "joint_confirmed": 0,
+        "joint_n": 32,
+        "stable_confirmed": 16,
+        "stable_n": 64,
+        "success_confirmed": 32,
+        "success_n": 128
+      },
+      "double_confirmed": 0,
+      "families": 16
+    },
+    "colour_cue": {
+      "bounds": {
+        "change": [
+          "1/2",
+          "1/2"
+        ],
+        "joint": [
+          "0",
+          "0"
+        ],
+        "stable": [
+          "0",
+          "0"
+        ],
+        "success": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      "counts": {
+        "change_confirmed": 32,
+        "change_n": 64,
+        "joint_confirmed": 0,
+        "joint_n": 32,
+        "stable_confirmed": 0,
+        "stable_n": 64,
+        "success_confirmed": 64,
+        "success_n": 128
+      },
+      "double_confirmed": 16,
+      "families": 16
+    },
+    "compact": {
+      "bounds": {
+        "change": [
+          "1",
+          "1"
+        ],
+        "joint": [
+          "1",
+          "1"
+        ],
+        "stable": [
+          "1",
+          "1"
+        ],
+        "success": [
+          "1",
+          "1"
+        ]
+      },
+      "counts": {
+        "change_confirmed": 64,
+        "change_n": 64,
+        "joint_confirmed": 32,
+        "joint_n": 32,
+        "stable_confirmed": 64,
+        "stable_n": 64,
+        "success_confirmed": 128,
+        "success_n": 128
+      },
+      "double_confirmed": 32,
+      "families": 16
+    },
+    "join": {
+      "bounds": {
+        "change": [
+          "1",
+          "1"
+        ],
+        "joint": [
+          "1",
+          "1"
+        ],
+        "stable": [
+          "1",
+          "1"
+        ],
+        "success": [
+          "1",
+          "1"
+        ]
+      },
+      "counts": {
+        "change_confirmed": 64,
+        "change_n": 64,
+        "joint_confirmed": 32,
+        "joint_n": 32,
+        "stable_confirmed": 64,
+        "stable_n": 64,
+        "success_confirmed": 128,
+        "success_n": 128
+      },
+      "double_confirmed": 32,
+      "families": 16
+    },
+    "no_recheck": {
+      "bounds": {
+        "change": [
+          "0",
+          "0"
+        ],
+        "joint": [
+          "0",
+          "0"
+        ],
+        "stable": [
+          "0",
+          "0"
+        ],
+        "success": [
+          "0",
+          "0"
+        ]
+      },
+      "counts": {
+        "change_confirmed": 0,
+        "change_n": 64,
+        "joint_confirmed": 0,
+        "joint_n": 32,
+        "stable_confirmed": 0,
+        "stable_n": 64,
+        "success_confirmed": 0,
+        "success_n": 128
+      },
+      "double_confirmed": 0,
+      "families": 16
+    },
+    "one_repair": {
+      "bounds": {
+        "change": [
+          "1/2",
+          "1/2"
+        ],
+        "joint": [
+          "1/2",
+          "1/2"
+        ],
+        "stable": [
+          "3/4",
+          "3/4"
+        ],
+        "success": [
+          "3/4",
+          "3/4"
+        ]
+      },
+      "counts": {
+        "change_confirmed": 32,
+        "change_n": 64,
+        "joint_confirmed": 16,
+        "joint_n": 32,
+        "stable_confirmed": 48,
+        "stable_n": 64,
+        "success_confirmed": 96,
+        "success_n": 128
+      },
+      "double_confirmed": 0,
+      "families": 16
+    },
+    "skip_link": {
+      "bounds": {
+        "change": [
+          "0",
+          "0"
+        ],
+        "joint": [
+          "0",
+          "0"
+        ],
+        "stable": [
+          "1/2",
+          "1/2"
+        ],
+        "success": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      "counts": {
+        "change_confirmed": 0,
+        "change_n": 64,
+        "joint_confirmed": 0,
+        "joint_n": 32,
+        "stable_confirmed": 32,
+        "stable_n": 64,
+        "success_confirmed": 64,
+        "success_n": 128
+      },
+      "double_confirmed": 16,
+      "families": 16
+    },
+    "wrong_witness": {
+      "bounds": {
+        "change": [
+          "0",
+          "0"
+        ],
+        "joint": [
+          "0",
+          "0"
+        ],
+        "stable": [
+          "0",
+          "0"
+        ],
+        "success": [
+          "0",
+          "0"
+        ]
+      },
+      "counts": {
+        "change_confirmed": 0,
+        "change_n": 64,
+        "joint_confirmed": 0,
+        "joint_n": 32,
+        "stable_confirmed": 0,
+        "stable_n": 64,
+        "success_confirmed": 0,
+        "success_n": 128
+      },
+      "double_confirmed": 0,
+      "families": 16
+    }
+  },
+  "swapped_net_counts": [
+    32,
+    0,
+    -32
+  ],
+  "synthetic": true,
+  "variants": 128
+}

@@ -1,0 +1,47 @@
+{
+  "original_patterns": 135,
+  "scenarios": {
+    "separate": {
+      "local_pass": 103,
+      "path": 95,
+      "local_pass_without_path": 8,
+      "added": 0,
+      "lost": 0
+    },
+    "rename_consistently": {
+      "local_pass": 103,
+      "path": 95,
+      "local_pass_without_path": 8,
+      "added": 0,
+      "lost": 0
+    },
+    "one_clause_id": {
+      "local_pass": 117,
+      "path": 117,
+      "local_pass_without_path": 0,
+      "added": 22,
+      "lost": 0
+    },
+    "one_finding_id": {
+      "local_pass": 117,
+      "path": 117,
+      "local_pass_without_path": 0,
+      "added": 22,
+      "lost": 0
+    },
+    "one_id_per_side": {
+      "local_pass": 135,
+      "path": 135,
+      "local_pass_without_path": 0,
+      "added": 40,
+      "lost": 0
+    },
+    "swap_later_labels_without_map": {
+      "local_pass": 103,
+      "path": 95,
+      "local_pass_without_path": 8,
+      "added": 22,
+      "lost": 22
+    }
+  }
+}

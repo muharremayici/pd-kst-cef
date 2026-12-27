@@ -1,0 +1,32 @@
+﻿first,second,S3_lines,S8_lines,historical_first_slot,protocol_pair
+Reality,Purpose,,391,0,0
+Reality,Observation,825,,1,1
+Reality,Representation,829,,1,0
+Reality,System,,405,0,0
+Purpose,Observation,,392,0,0
+Purpose,Intent,340 974 1913,,0,1
+Purpose,Decision,,409,0,0
+Purpose,Result,985,,0,0
+Purpose,System,,436,0,0
+Observation,Representation,316 1119 1267,393,0,1
+Observation,Meaning,1123,,0,0
+Observation,Feedback,,421,0,0
+Representation,Meaning,324 1269 1414,394,0,1
+Representation,Knowledge,1271 1572,,0,0
+Meaning,Knowledge,332 1418 1570,395,0,1
+Meaning,Reason,1422,,0,0
+Knowledge,Intent,,396,0,0
+Knowledge,Reason,2039,,0,1
+Knowledge,Learning,1574,,0,0
+Knowledge,Capability,1576,430,0,0
+Intent,Reason,,397,0,0
+Intent,Decision,348 1919,,0,0
+Reason,Decision,2045,398,0,1
+Decision,Action,356 2150,399,0,1
+Decision,Result,2154,,0,0
+Action,Result,360 2243,400,0,1
+Action,Capability,2767,,0,0
+Result,Feedback,366 2344 2544,401,0,1
+Feedback,Learning,372 2548 2648,402,0,1
+Learning,Capability,384 2654 2763,403,0,1
+Capability,System,2877,404,0,1

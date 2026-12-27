@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "status": "correction_candidate_v1_1_exact_revision_review_pending",
+  "canonical_role_count": 15,
+  "roles": [
+    {"id":"reality","name":"Reality","ordinal":1,"primary_function":"operational grounding and consequential domain","integrative":false},
+    {"id":"purpose","name":"Purpose","ordinal":2,"primary_function":"direction, relevance and evaluative orientation","integrative":false},
+    {"id":"observation","name":"Observation","ordinal":3,"primary_function":"selective acquisition of evidence/signals","integrative":false},
+    {"id":"representation","name":"Representation","ordinal":4,"primary_function":"structuring/externalization of observed or intended states","integrative":false},
+    {"id":"meaning","name":"Meaning","ordinal":5,"primary_function":"contextual interpretation","integrative":false},
+    {"id":"knowledge","name":"Knowledge","ordinal":6,"primary_function":"stabilized usable warranted understanding","integrative":false},
+    {"id":"intent","name":"Intent","ordinal":7,"primary_function":"context-specific commitment toward change","integrative":false},
+    {"id":"reason","name":"Reason","ordinal":8,"primary_function":"inference, comparison and constraint-aware evaluation","integrative":false},
+    {"id":"decision","name":"Decision","ordinal":9,"primary_function":"selection or commitment among alternatives; authorization assessed separately where applicable","integrative":false},
+    {"id":"action","name":"Action","ordinal":10,"primary_function":"intentional execution or intervention; governance and authorization compliance assessed separately","integrative":false},
+    {"id":"result","name":"Result","ordinal":11,"primary_function":"produced consequence or immediate effect","integrative":false},
+    {"id":"feedback","name":"Feedback","ordinal":12,"primary_function":"returned information about result/process/environment","integrative":false},
+    {"id":"learning","name":"Learning","ordinal":13,"primary_function":"persistent revision based on interpreted evidence/feedback","integrative":false},
+    {"id":"capability","name":"Capability","ordinal":14,"primary_function":"durable capacity for future purposeful performance","integrative":false},
+    {"id":"system","name":"System","ordinal":15,"primary_function":"organized whole sustaining/coordinating the architecture","integrative":true}
+  ],
+  "external_contexts": [
+    {
+      "id":"shared_reality",
+      "name":"Shared Reality",
+      "type":"upper_referential_consequential_envelope",
+      "canonical_role":false,
+      "prohibited_interpretations":["canonical_role_1","consensus","collective_belief","shared_representation"]
+    }
+  ],
+  "cross_cutting_not_roles":["agency","governance","authority","accountability","safety","ethics","resources","trust","provenance"]
+}

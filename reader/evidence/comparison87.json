@@ -1,0 +1,105 @@
+{
+  "base_position_checks": {
+    "exact_base": [
+      25,
+      9
+    ],
+    "plus1_base": [
+      26,
+      9
+    ],
+    "position": [
+      26,
+      12
+    ],
+    "role_neighbor_base": [
+      32,
+      14
+    ]
+  },
+  "depth": {
+    "base_CEF15": [
+      139,
+      25,
+      32,
+      133
+    ],
+    "base_PKAF4": [
+      152,
+      24,
+      30,
+      143
+    ],
+    "base_text": [
+      189,
+      14,
+      25,
+      171
+    ],
+    "weighted_CEF15": [
+      142,
+      24,
+      30,
+      133
+    ],
+    "weighted_PKAF4": [
+      154,
+      23,
+      31,
+      144
+    ],
+    "weighted_text": [
+      193,
+      13,
+      22,
+      172
+    ]
+  },
+  "eligibility_for_coverage": {
+    "P_or_higher_singles": [
+      "VSM",
+      "TOGAF",
+      "OODA",
+      "ISO 15288",
+      "Essence SEMAT",
+      "Cynefin"
+    ],
+    "strong_learning": [
+      "Double-Loop Learning"
+    ]
+  },
+  "logic": {
+    "(1, 2)": [
+      9,
+      7,
+      0
+    ],
+    "(2, 1)": [
+      9,
+      7,
+      0
+    ],
+    "(2, 2)": [
+      135,
+      103,
+      8
+    ]
+  },
+  "table1": {
+    "by_number_of_faults": {
+      "0": 32,
+      "1": 64,
+      "2": 32
+    },
+    "family_fault_counts": {
+      "[0, 2]": 8,
+      "[1]": 8
+    },
+    "variants": 128
+  },
+  "triples": {
+    "S": 31,
+    "S P PS": 651,
+    "S P PS WP": 732
+  }
+}

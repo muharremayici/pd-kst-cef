@@ -1,0 +1,347 @@
+{
+  "difference_hits": {
+    "-1": 1,
+    "0": 2,
+    "1": 12,
+    "2": 3
+  },
+  "difference_total_range": [
+    -17,
+    -8
+  ],
+  "full": {
+    "CEF15": {
+      "hits": 25,
+      "mean": 3.8611,
+      "total": 139
+    },
+    "PKAF4": {
+      "hits": 24,
+      "mean": 4.2222,
+      "total": 152
+    },
+    "text": {
+      "hits": 14,
+      "mean": 5.25,
+      "total": 189
+    }
+  },
+  "including_partial": {
+    "1": 6,
+    "2": 98,
+    "3": 651
+  },
+  "leave_one_case_out": {
+    "V01": {
+      "CEF15": {
+        "hits": 24,
+        "mean": 3.8529,
+        "total": 131
+      },
+      "PKAF4": {
+        "hits": 23,
+        "mean": 4.2059,
+        "total": 143
+      },
+      "text": {
+        "hits": 12,
+        "mean": 5.3235,
+        "total": 181
+      }
+    },
+    "V02": {
+      "CEF15": {
+        "hits": 25,
+        "mean": 3.7059,
+        "total": 126
+      },
+      "PKAF4": {
+        "hits": 23,
+        "mean": 4.1176,
+        "total": 140
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.1765,
+        "total": 176
+      }
+    },
+    "V03": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.8824,
+        "total": 132
+      },
+      "PKAF4": {
+        "hits": 22,
+        "mean": 4.2647,
+        "total": 145
+      },
+      "text": {
+        "hits": 13,
+        "mean": 5.2941,
+        "total": 180
+      }
+    },
+    "V04": {
+      "CEF15": {
+        "hits": 24,
+        "mean": 3.8235,
+        "total": 130
+      },
+      "PKAF4": {
+        "hits": 23,
+        "mean": 4.1765,
+        "total": 142
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.1765,
+        "total": 176
+      }
+    },
+    "V05": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.9118,
+        "total": 133
+      },
+      "PKAF4": {
+        "hits": 22,
+        "mean": 4.2647,
+        "total": 145
+      },
+      "text": {
+        "hits": 12,
+        "mean": 5.4118,
+        "total": 184
+      }
+    },
+    "V06": {
+      "CEF15": {
+        "hits": 24,
+        "mean": 3.8529,
+        "total": 131
+      },
+      "PKAF4": {
+        "hits": 22,
+        "mean": 4.3529,
+        "total": 148
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.1765,
+        "total": 176
+      }
+    },
+    "V07": {
+      "CEF15": {
+        "hits": 24,
+        "mean": 3.7647,
+        "total": 128
+      },
+      "PKAF4": {
+        "hits": 23,
+        "mean": 4.1471,
+        "total": 141
+      },
+      "text": {
+        "hits": 13,
+        "mean": 5.2353,
+        "total": 178
+      }
+    },
+    "V08": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.9118,
+        "total": 133
+      },
+      "PKAF4": {
+        "hits": 22,
+        "mean": 4.2941,
+        "total": 146
+      },
+      "text": {
+        "hits": 12,
+        "mean": 5.3824,
+        "total": 183
+      }
+    },
+    "V09": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.8824,
+        "total": 132
+      },
+      "PKAF4": {
+        "hits": 24,
+        "mean": 4.1471,
+        "total": 141
+      },
+      "text": {
+        "hits": 12,
+        "mean": 5.3529,
+        "total": 182
+      }
+    },
+    "V10": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.9118,
+        "total": 133
+      },
+      "PKAF4": {
+        "hits": 23,
+        "mean": 4.2353,
+        "total": 144
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.1765,
+        "total": 176
+      }
+    },
+    "V11": {
+      "CEF15": {
+        "hits": 24,
+        "mean": 3.8529,
+        "total": 131
+      },
+      "PKAF4": {
+        "hits": 23,
+        "mean": 4.1765,
+        "total": 142
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.1765,
+        "total": 176
+      }
+    },
+    "V12": {
+      "CEF15": {
+        "hits": 24,
+        "mean": 3.7941,
+        "total": 129
+      },
+      "PKAF4": {
+        "hits": 23,
+        "mean": 4.1765,
+        "total": 142
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.1176,
+        "total": 174
+      }
+    },
+    "V13": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.9412,
+        "total": 134
+      },
+      "PKAF4": {
+        "hits": 22,
+        "mean": 4.2941,
+        "total": 146
+      },
+      "text": {
+        "hits": 13,
+        "mean": 5.2353,
+        "total": 178
+      }
+    },
+    "V14": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.9412,
+        "total": 134
+      },
+      "PKAF4": {
+        "hits": 22,
+        "mean": 4.2647,
+        "total": 145
+      },
+      "text": {
+        "hits": 13,
+        "mean": 5.3235,
+        "total": 181
+      }
+    },
+    "V15": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.9706,
+        "total": 135
+      },
+      "PKAF4": {
+        "hits": 22,
+        "mean": 4.2941,
+        "total": 146
+      },
+      "text": {
+        "hits": 12,
+        "mean": 5.3824,
+        "total": 183
+      }
+    },
+    "V16": {
+      "CEF15": {
+        "hits": 23,
+        "mean": 3.9118,
+        "total": 133
+      },
+      "PKAF4": {
+        "hits": 23,
+        "mean": 4.1471,
+        "total": 141
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.1471,
+        "total": 175
+      }
+    },
+    "V17": {
+      "CEF15": {
+        "hits": 24,
+        "mean": 3.8529,
+        "total": 131
+      },
+      "PKAF4": {
+        "hits": 22,
+        "mean": 4.3235,
+        "total": 147
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.2059,
+        "total": 177
+      }
+    },
+    "V18": {
+      "CEF15": {
+        "hits": 25,
+        "mean": 3.7353,
+        "total": 127
+      },
+      "PKAF4": {
+        "hits": 24,
+        "mean": 4.1176,
+        "total": 140
+      },
+      "text": {
+        "hits": 14,
+        "mean": 5.2059,
+        "total": 177
+      }
+    }
+  },
+  "strong": {
+    "1": 0,
+    "2": 0,
+    "3": 31
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version":"1.0",
+  "status":"correction_candidate_v1_2_exact_revision_review_pending",
+  "edge_classes": {
+    "canonical_dependency":"governed semantic dependency in current canonical spine",
+    "recursive_candidate":"evidence-supported re-entry/refinement relation; not mandatory spine",
+    "integration_candidate":"system-level conditioning/integration relation; exact topology remains open",
+    "contextual":"relation from external/upper context to canonical state/role",
+    "governance_or_constraint":"cross-cutting constraint relation, not a new role"
+  },
+  "canonical_spine": [
+    {"id":"E01","source":"reality","target":"purpose","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Reality conditions/constrains/affords Purpose"},
+    {"id":"E02","source":"purpose","target":"observation","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Purpose directs relevance/observation"},
+    {"id":"E03","source":"observation","target":"representation","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Observation supplies evidence to Representation"},
+    {"id":"E04","source":"representation","target":"meaning","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Representation is interpreted as Meaning"},
+    {"id":"E05","source":"meaning","target":"knowledge","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Meaning contributes to stabilized Knowledge"},
+    {"id":"E06","source":"knowledge","target":"intent","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Knowledge informs contextual Intent"},
+    {"id":"E07","source":"intent","target":"reason","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Intent frames Reason"},
+    {"id":"E08","source":"reason","target":"decision","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Reason supports Decision"},
+    {"id":"E09","source":"decision","target":"action","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Decision commits to a course of action or inaction. Where authorization is required, assess it separately."},
+    {"id":"E10","source":"action","target":"result","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Action produces Result"},
+    {"id":"E11","source":"result","target":"feedback","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Selected information about Result is returned as Feedback"},
+    {"id":"E12","source":"feedback","target":"learning","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Feedback supplies evidence for Learning"},
+    {"id":"E13","source":"learning","target":"capability","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Learning may produce durable Capability change"},
+    {"id":"E14","source":"capability","target":"system","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"Capability is incorporated/sustained within System"},
+    {"id":"E15","source":"system","target":"reality","class":"canonical_dependency","required_for_full_core":true,"temporal_order_required":false,"semantics":"System re-enters/operates within/may affect Reality; loop closure"}
+  ],
+  "candidate_relations": [
+    {"id":"R01","source":"feedback","target":"observation","class":"recursive_candidate","authority":"evidence_supported_open","semantics":"feedback may trigger additional observation"},
+    {"id":"R02","source":"learning","target":"representation","class":"recursive_candidate","authority":"evidence_supported_open","semantics":"learning may revise representational conventions/models"},
+    {"id":"R03","source":"capability","target":"observation","class":"recursive_candidate","authority":"evidence_supported_open","semantics":"new capability may change what/how the system can observe"},
+    {"id":"R04","source":"knowledge","target":"purpose","class":"recursive_candidate","authority":"evidence_supported_open","semantics":"knowledge may refine/reconsider purpose"},
+    {"id":"R05","source":"result","target":"intent","class":"recursive_candidate","authority":"evidence_supported_open","semantics":"results may revise intent"},
+    {"id":"C01","source":"shared_reality","target":"reality","class":"contextual","authority":"governed_context_distinction","semantics":"bounded operational Reality is situated within the upper common referential/consequential envelope"}
+  ]
+}

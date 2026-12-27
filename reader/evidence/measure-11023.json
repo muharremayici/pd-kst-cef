@@ -1,0 +1,43 @@
+{
+  "independent": [
+    {
+      "interaction": 8,
+      "mean": 30.0,
+      "points": {
+        "00": 51,
+        "01": 28,
+        "10": 28,
+        "11": 13
+      }
+    },
+    {
+      "interaction": -24,
+      "mean": 30.0,
+      "points": {
+        "00": 0,
+        "01": 36,
+        "10": 36,
+        "11": 48
+      }
+    }
+  ],
+  "joint_paths": [
+    135,
+    103,
+    8
+  ],
+  "performance_inferred": false,
+  "synthetic": true,
+  "worlds": [
+    {
+      "double": 0.0,
+      "harm": -0.3333333333333333,
+      "mean": 0.25
+    },
+    {
+      "double": 0.0,
+      "harm": 0.3333333333333333,
+      "mean": 0.25
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+body:
+  - type: markdown
+    attributes:
+      value: "Please omit private records and material reserved for unseen tests."
+  - type: textarea
+    id: question
+    attributes:
+      label: What question or competing explanation would you like to discuss?
+      description: Include the version and section if you are referring to a specific claim.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What observation could help resolve the question?
+      description: A small hypothetical example is welcome.

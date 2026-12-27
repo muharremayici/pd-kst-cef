@@ -1,0 +1,104 @@
+{
+  "enumerated": {
+    "combinations": 2401,
+    "upper_looser": {
+      "change": 0,
+      "joint": 0,
+      "stable": 0,
+      "success": 0
+    },
+    "wrong_lower": 0
+  },
+  "support": {
+    "correct_pending": {
+      "change": [
+        "1/2",
+        "1"
+      ],
+      "joint": [
+        "0",
+        "1"
+      ],
+      "stable": [
+        "1/2",
+        "1"
+      ],
+      "success": [
+        "3/4",
+        "1"
+      ]
+    },
+    "missing": {
+      "change": [
+        "1/2",
+        "1"
+      ],
+      "joint": [
+        "0",
+        "1"
+      ],
+      "stable": [
+        "1/2",
+        "1"
+      ],
+      "success": [
+        "3/4",
+        "1"
+      ]
+    },
+    "wrong_no": {
+      "change": [
+        "1/2",
+        "1/2"
+      ],
+      "joint": [
+        "0",
+        "0"
+      ],
+      "stable": [
+        "1/2",
+        "1/2"
+      ],
+      "success": [
+        "3/4",
+        "3/4"
+      ]
+    },
+    "wrong_pending": {
+      "change": [
+        "1/2",
+        "1/2"
+      ],
+      "joint": [
+        "0",
+        "0"
+      ],
+      "stable": [
+        "1/2",
+        "1/2"
+      ],
+      "success": [
+        "3/4",
+        "3/4"
+      ]
+    },
+    "wrong_yes": {
+      "change": [
+        "1/2",
+        "1/2"
+      ],
+      "joint": [
+        "0",
+        "0"
+      ],
+      "stable": [
+        "1/2",
+        "1/2"
+      ],
+      "success": [
+        "3/4",
+        "3/4"
+      ]
+    }
+  }
+}

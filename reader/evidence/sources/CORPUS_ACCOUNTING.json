@@ -1,0 +1,1657 @@
+{
+  "revision": "1.8",
+  "date": "2026-12-18",
+  "scope": "Editorial extract of retrospective tag selections. The raw reports and texts behind the labels are outside this edition.",
+  "edge_key": {
+    "Reality→Purpose": "E01",
+    "Purpose→Observation": "E02",
+    "Observation→Representation": "E03",
+    "Representation→Meaning": "E04",
+    "Meaning→Knowledge": "E05",
+    "Knowledge→Intent": "E06",
+    "Intent→Reason": "E07",
+    "Reason→Decision": "E08",
+    "Decision→Action": "E09",
+    "Action→Result": "E10",
+    "Result→Feedback": "E11",
+    "Feedback→Learning": "E12",
+    "Learning→Capability": "E13",
+    "Capability→System": "E14",
+    "System→Reality": "E15"
+  },
+  "records": [
+    {
+      "id": "DR-001",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Tool / repository forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Action",
+        "Observation",
+        "Capability",
+        "Knowledge",
+        "Decision",
+        "Feedback",
+        "Representation"
+      ],
+      "edges": [
+        "E08",
+        "E14",
+        "E09",
+        "E03",
+        "E06",
+        "E15"
+      ]
+    },
+    {
+      "id": "DR-002",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Tool / repository forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Action",
+        "Observation",
+        "System",
+        "Decision",
+        "Knowledge",
+        "Reason",
+        "Representation"
+      ],
+      "edges": [
+        "E08",
+        "E09",
+        "E03",
+        "E10",
+        "E04",
+        "E11"
+      ]
+    },
+    {
+      "id": "DR-003",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Tool / repository forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "System",
+        "Knowledge",
+        "Action",
+        "Reason",
+        "Decision",
+        "Intent"
+      ],
+      "edges": [
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E05",
+        "E03"
+      ]
+    },
+    {
+      "id": "DR-004",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Tool / repository forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Knowledge",
+        "Intent",
+        "Reason",
+        "Result",
+        "Action"
+      ],
+      "edges": [
+        "E06",
+        "E07",
+        "E08",
+        "E10",
+        "E09",
+        "E03"
+      ]
+    },
+    {
+      "id": "DR-005",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Tool / repository forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Knowledge",
+        "Representation",
+        "Reality",
+        "Action",
+        "Reason",
+        "Learning"
+      ],
+      "edges": [
+        "E15",
+        "E09",
+        "E08",
+        "E07",
+        "E06",
+        "E04"
+      ]
+    },
+    {
+      "id": "DR-006",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Tool / repository forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Knowledge",
+        "Meaning",
+        "Representation",
+        "Result",
+        "System",
+        "Reason",
+        "Action"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E08",
+        "E10",
+        "E09",
+        "E06"
+      ]
+    },
+    {
+      "id": "DR-007",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Tool / repository forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Meaning",
+        "Representation",
+        "Knowledge",
+        "System",
+        "Action",
+        "Reason",
+        "Decision"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E08",
+        "E03",
+        "E09",
+        "E06"
+      ]
+    },
+    {
+      "id": "DR-008",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Tool / repository forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "Meaning",
+        "Action",
+        "Decision",
+        "System",
+        "Knowledge",
+        "Reason"
+      ],
+      "edges": [
+        "E04",
+        "E09",
+        "E05",
+        "E07",
+        "E08",
+        "E06"
+      ]
+    },
+    {
+      "id": "DR-009",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Action",
+        "Knowledge",
+        "Learning",
+        "Reality",
+        "Result"
+      ],
+      "edges": [
+        "E15",
+        "E10",
+        "E08",
+        "E14",
+        "E09",
+        "E13"
+      ]
+    },
+    {
+      "id": "DR-010",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Action",
+        "Decision",
+        "Knowledge",
+        "Learning",
+        "Reason"
+      ],
+      "edges": [
+        "E09",
+        "E08",
+        "E07",
+        "E04",
+        "E15",
+        "E01"
+      ]
+    },
+    {
+      "id": "DR-011",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Learning",
+        "Knowledge",
+        "Decision",
+        "Action",
+        "Meaning",
+        "Reality"
+      ],
+      "edges": [
+        "E09",
+        "E05",
+        "E14",
+        "E13",
+        "E15",
+        "E10"
+      ]
+    },
+    {
+      "id": "DR-012",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Knowledge",
+        "Action",
+        "Representation",
+        "Result",
+        "Decision",
+        "Purpose"
+      ],
+      "edges": [
+        "E10",
+        "E09",
+        "E01",
+        "E08",
+        "E07",
+        "E06"
+      ]
+    },
+    {
+      "id": "DR-013",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "Observation",
+        "System",
+        "Action",
+        "Representation",
+        "Knowledge",
+        "Meaning",
+        "Learning"
+      ],
+      "edges": [
+        "E03",
+        "E05",
+        "E04",
+        "E09",
+        "E10",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-014",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Intent",
+        "Representation",
+        "Reality",
+        "Action",
+        "Knowledge",
+        "Learning"
+      ],
+      "edges": [
+        "E15",
+        "E10",
+        "E06",
+        "E09",
+        "E05",
+        "E04"
+      ]
+    },
+    {
+      "id": "DR-015",
+      "type": "analytical_report",
+      "copies": 2,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Knowledge",
+        "Decision",
+        "Representation",
+        "Result",
+        "Meaning",
+        "Observation"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E03",
+        "E10",
+        "E09",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-016",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Action",
+        "Knowledge",
+        "Result",
+        "Learning",
+        "Decision"
+      ],
+      "edges": [
+        "E10",
+        "E09",
+        "E07",
+        "E08",
+        "E14",
+        "E13"
+      ]
+    },
+    {
+      "id": "DR-017",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Action",
+        "Knowledge",
+        "Reason",
+        "Result",
+        "Capability"
+      ],
+      "edges": [
+        "E10",
+        "E14",
+        "E13",
+        "E05",
+        "E04",
+        "E09"
+      ]
+    },
+    {
+      "id": "DR-018",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "System",
+        "Action",
+        "Knowledge",
+        "Meaning",
+        "Decision",
+        "Learning"
+      ],
+      "edges": [
+        "E05",
+        "E04",
+        "E09",
+        "E10",
+        "E01",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-019",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "Action",
+        "System",
+        "Representation",
+        "Knowledge",
+        "Learning",
+        "Result",
+        "Observation"
+      ],
+      "edges": [
+        "E03",
+        "E10",
+        "E05",
+        "E04",
+        "E09",
+        "E08"
+      ]
+    },
+    {
+      "id": "DR-020",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Action",
+        "Representation",
+        "Learning",
+        "Knowledge",
+        "Reason",
+        "Purpose"
+      ],
+      "edges": [
+        "E10",
+        "E07",
+        "E09",
+        "E08",
+        "E04",
+        "E06"
+      ]
+    },
+    {
+      "id": "DR-021",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Knowledge",
+        "Learning",
+        "Action",
+        "Meaning",
+        "Decision"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E09",
+        "E06",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-022",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Action",
+        "Representation",
+        "Intent",
+        "Knowledge",
+        "Learning",
+        "Reason"
+      ],
+      "edges": [
+        "E06",
+        "E10",
+        "E07",
+        "E09",
+        "E08",
+        "E04"
+      ]
+    },
+    {
+      "id": "DR-023",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Action",
+        "Intent",
+        "Representation",
+        "Decision",
+        "Knowledge",
+        "Reality"
+      ],
+      "edges": [
+        "E09",
+        "E07",
+        "E06",
+        "E08",
+        "E01",
+        "E15"
+      ]
+    },
+    {
+      "id": "DR-024",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "Learning",
+        "System",
+        "Knowledge",
+        "Action",
+        "Meaning",
+        "Decision",
+        "Purpose"
+      ],
+      "edges": [
+        "E10",
+        "E04",
+        "E09",
+        "E01",
+        "E05",
+        "E02"
+      ]
+    },
+    {
+      "id": "DR-025",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering philosophy / long-lived systems",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Action",
+        "Learning",
+        "Knowledge",
+        "Decision",
+        "Reason"
+      ],
+      "edges": [
+        "E07",
+        "E09",
+        "E08",
+        "E04",
+        "E06",
+        "E05"
+      ]
+    },
+    {
+      "id": "DR-026",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Knowledge",
+        "Learning",
+        "Action",
+        "Meaning",
+        "Reason"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E09",
+        "E07",
+        "E08"
+      ]
+    },
+    {
+      "id": "DR-027",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Reason",
+        "System",
+        "Action",
+        "Representation",
+        "Knowledge",
+        "Meaning",
+        "Learning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E07",
+        "E09",
+        "E08"
+      ]
+    },
+    {
+      "id": "DR-028",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Meaning",
+        "System",
+        "Representation",
+        "Knowledge",
+        "Reason",
+        "Capability",
+        "Action"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E14",
+        "E13",
+        "E10",
+        "E03"
+      ]
+    },
+    {
+      "id": "DR-029",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Reason",
+        "Action",
+        "System",
+        "Representation",
+        "Meaning",
+        "Knowledge",
+        "Decision"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E08",
+        "E09",
+        "E10",
+        "E03"
+      ]
+    },
+    {
+      "id": "DR-030",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "System",
+        "Reason",
+        "Knowledge",
+        "Action",
+        "Meaning",
+        "Learning"
+      ],
+      "edges": [
+        "E05",
+        "E04",
+        "E14",
+        "E13",
+        "E03",
+        "E10"
+      ]
+    },
+    {
+      "id": "DR-031",
+      "type": "research_plan",
+      "copies": 1,
+      "in_s9": false,
+      "subject": "Ken Thompson",
+      "reason": "Planning document. The analysis is DR-032. No score or post hoc coding assigned."
+    },
+    {
+      "id": "DR-032",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "System",
+        "Reason",
+        "Action",
+        "Meaning",
+        "Knowledge",
+        "Learning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E09",
+        "E08",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-033",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "Meaning",
+        "System",
+        "Learning",
+        "Knowledge",
+        "Reason",
+        "Reality"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E15",
+        "E10",
+        "E09",
+        "E08"
+      ]
+    },
+    {
+      "id": "DR-034",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Action",
+        "Representation",
+        "Reason",
+        "Learning",
+        "Knowledge",
+        "Meaning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E09",
+        "E08",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-035",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Reason",
+        "System",
+        "Action",
+        "Meaning",
+        "Representation",
+        "Result",
+        "Decision"
+      ],
+      "edges": [
+        "E04",
+        "E10",
+        "E09",
+        "E08",
+        "E05",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-036",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "System",
+        "Meaning",
+        "Action",
+        "Knowledge",
+        "Reason",
+        "Learning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E15",
+        "E09",
+        "E08"
+      ]
+    },
+    {
+      "id": "DR-037",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Action",
+        "Meaning",
+        "Representation",
+        "System",
+        "Reason",
+        "Knowledge",
+        "Result"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E08",
+        "E03",
+        "E09"
+      ]
+    },
+    {
+      "id": "DR-038",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Meaning",
+        "Action",
+        "Reason",
+        "Representation",
+        "Knowledge",
+        "System",
+        "Learning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E08",
+        "E09",
+        "E10",
+        "E03"
+      ]
+    },
+    {
+      "id": "DR-039",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Meaning",
+        "Action",
+        "Representation",
+        "Reason",
+        "Knowledge",
+        "Learning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E08",
+        "E09",
+        "E14"
+      ]
+    },
+    {
+      "id": "DR-040",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Action",
+        "Knowledge",
+        "Meaning",
+        "Reason",
+        "Learning"
+      ],
+      "edges": [
+        "E05",
+        "E04",
+        "E14",
+        "E13",
+        "E10",
+        "E03"
+      ]
+    },
+    {
+      "id": "DR-041",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "Meaning",
+        "System",
+        "Action",
+        "Knowledge",
+        "Reason",
+        "Learning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E15",
+        "E09",
+        "E08"
+      ]
+    },
+    {
+      "id": "DR-042",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Reason",
+        "Representation",
+        "Knowledge",
+        "Action",
+        "Meaning",
+        "Learning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E09",
+        "E08",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-043",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "Meaning",
+        "System",
+        "Knowledge",
+        "Reason",
+        "Action",
+        "Learning"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E07",
+        "E10",
+        "E09",
+        "E06"
+      ]
+    },
+    {
+      "id": "DR-044",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "Learning",
+        "Meaning",
+        "Knowledge",
+        "Feedback",
+        "System",
+        "Capability"
+      ],
+      "edges": [
+        "E05",
+        "E04",
+        "E12",
+        "E03",
+        "E14",
+        "E13"
+      ]
+    },
+    {
+      "id": "DR-045",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "System",
+        "Reason",
+        "Action",
+        "Knowledge",
+        "Meaning",
+        "Learning"
+      ],
+      "edges": [
+        "E05",
+        "E04",
+        "E09",
+        "E08",
+        "E10",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-046",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Reason",
+        "Representation",
+        "Meaning",
+        "Action",
+        "Knowledge",
+        "Learning",
+        "System"
+      ],
+      "edges": [
+        "E04",
+        "E07",
+        "E05",
+        "E08",
+        "E09",
+        "E06"
+      ]
+    },
+    {
+      "id": "DR-047",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Reason",
+        "Representation",
+        "Action",
+        "Learning",
+        "Knowledge",
+        "Capability"
+      ],
+      "edges": [
+        "E14",
+        "E13",
+        "E04",
+        "E05",
+        "E10",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-048",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Learning",
+        "Knowledge",
+        "System",
+        "Representation",
+        "Action",
+        "Reason",
+        "Purpose"
+      ],
+      "edges": [
+        "E05",
+        "E04",
+        "E09",
+        "E08",
+        "E14",
+        "E13"
+      ]
+    },
+    {
+      "id": "DR-049",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Reason",
+        "Action",
+        "Representation",
+        "Meaning",
+        "Knowledge",
+        "Result"
+      ],
+      "edges": [
+        "E04",
+        "E05",
+        "E10",
+        "E14",
+        "E09",
+        "E13"
+      ]
+    },
+    {
+      "id": "DR-050",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "Learning",
+        "System",
+        "Reason",
+        "Knowledge",
+        "Capability",
+        "Meaning"
+      ],
+      "edges": [
+        "E05",
+        "E04",
+        "E14",
+        "E13",
+        "E10",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-051",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering thought forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Learning",
+        "Representation",
+        "System",
+        "Knowledge",
+        "Capability",
+        "Action",
+        "Reason"
+      ],
+      "edges": [
+        "E14",
+        "E13",
+        "E05",
+        "E04",
+        "E10",
+        "E09"
+      ]
+    },
+    {
+      "id": "DR-052",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering organization forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Action",
+        "Knowledge",
+        "Learning",
+        "Decision",
+        "Meaning"
+      ],
+      "edges": [
+        "E09",
+        "E05",
+        "E08",
+        "E04",
+        "E14",
+        "E13"
+      ]
+    },
+    {
+      "id": "DR-053",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering organization forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Knowledge",
+        "Action",
+        "Decision",
+        "Learning",
+        "Intent"
+      ],
+      "edges": [
+        "E09",
+        "E05",
+        "E06",
+        "E04",
+        "E12",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-054",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering organization forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Action",
+        "Knowledge",
+        "Learning",
+        "Result",
+        "Decision"
+      ],
+      "edges": [
+        "E10",
+        "E09",
+        "E05",
+        "E04",
+        "E07",
+        "E14"
+      ]
+    },
+    {
+      "id": "DR-055",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering organization forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Action",
+        "Representation",
+        "Learning",
+        "Knowledge",
+        "Purpose",
+        "Result"
+      ],
+      "edges": [
+        "E10",
+        "E04",
+        "E09",
+        "E08",
+        "E05",
+        "E03"
+      ]
+    },
+    {
+      "id": "DR-056",
+      "type": "analytical_report",
+      "copies": 2,
+      "in_s9": true,
+      "family": "Engineering organization forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Learning",
+        "Knowledge",
+        "Capability",
+        "Decision",
+        "Representation",
+        "Action"
+      ],
+      "edges": [
+        "E14",
+        "E13",
+        "E09",
+        "E08",
+        "E10",
+        "E03"
+      ]
+    },
+    {
+      "id": "DR-057",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering organization forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Learning",
+        "Knowledge",
+        "Intent",
+        "Representation",
+        "Capability",
+        "Action"
+      ],
+      "edges": [
+        "E06",
+        "E14",
+        "E13",
+        "E09",
+        "E12",
+        "E08"
+      ]
+    },
+    {
+      "id": "DR-058",
+      "type": "analytical_report",
+      "copies": 2,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Knowledge",
+        "System",
+        "Result",
+        "Action",
+        "Meaning",
+        "Representation",
+        "Learning"
+      ],
+      "edges": [
+        "E10",
+        "E05",
+        "E04",
+        "E03",
+        "E08",
+        "E09"
+      ]
+    },
+    {
+      "id": "DR-059",
+      "type": "analytical_report",
+      "copies": 2,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Knowledge",
+        "Representation",
+        "Result",
+        "Meaning",
+        "Reason",
+        "Action"
+      ],
+      "edges": [
+        "E05",
+        "E04",
+        "E03",
+        "E10",
+        "E08",
+        "E09"
+      ]
+    },
+    {
+      "id": "DR-060",
+      "type": "analytical_report",
+      "copies": 2,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Representation",
+        "Knowledge",
+        "Result",
+        "Action",
+        "Purpose",
+        "Learning"
+      ],
+      "edges": [
+        "E10",
+        "E05",
+        "E04",
+        "E03",
+        "E02",
+        "E14"
+      ]
+    },
+    {
+      "id": "DR-061",
+      "type": "analytical_report",
+      "copies": 2,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Result",
+        "Action",
+        "Knowledge",
+        "Representation",
+        "Meaning",
+        "Intent"
+      ],
+      "edges": [
+        "E10",
+        "E04",
+        "E05",
+        "E06",
+        "E09",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-062",
+      "type": "analytical_report",
+      "copies": 2,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Knowledge",
+        "Result",
+        "Learning",
+        "Meaning",
+        "Observation",
+        "Action"
+      ],
+      "edges": [
+        "E05",
+        "E03",
+        "E04",
+        "E10",
+        "E08",
+        "E15"
+      ]
+    },
+    {
+      "id": "DR-063",
+      "type": "analytical_report",
+      "copies": 2,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Knowledge",
+        "Result",
+        "Decision",
+        "Reality",
+        "Learning",
+        "Action"
+      ],
+      "edges": [
+        "E09",
+        "E08",
+        "E15",
+        "E10",
+        "E07",
+        "E06"
+      ]
+    },
+    {
+      "id": "DR-064",
+      "type": "analytical_report",
+      "copies": 3,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Knowledge",
+        "Result",
+        "Representation",
+        "Action",
+        "Decision",
+        "Learning"
+      ],
+      "edges": [
+        "E10",
+        "E09",
+        "E03",
+        "E04",
+        "E05",
+        "E15"
+      ]
+    },
+    {
+      "id": "DR-065",
+      "type": "analytical_report",
+      "copies": 1,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "System",
+        "Knowledge",
+        "Representation",
+        "Result",
+        "Learning",
+        "Decision",
+        "Reason"
+      ],
+      "edges": [
+        "E08",
+        "E09",
+        "E06",
+        "E04",
+        "E10",
+        "E07"
+      ]
+    },
+    {
+      "id": "DR-066",
+      "type": "analytical_report",
+      "copies": 3,
+      "in_s9": true,
+      "family": "Engineering failure forensics",
+      "principle_tag_count": 4,
+      "roles": [
+        "Representation",
+        "System",
+        "Knowledge",
+        "Action",
+        "Result",
+        "Decision",
+        "Reality"
+      ],
+      "edges": [
+        "E09",
+        "E10",
+        "E04",
+        "E05",
+        "E15",
+        "E08"
+      ]
+    }
+  ]
+}
