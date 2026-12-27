@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: Please cite the working paper using the preferred citation below. Include the version and section
+  when discussing a specific claim.
+title: Purpose-Driven Knowledge System Theory
+authors:
+- family-names: AYICI
+  given-names: Muharrem
+  affiliation: Independent Researcher
+version: 1.10.29
+abstract: A team may remember the rule for checking a warning yet lack access to the record it needs.
+  Purpose-Driven Knowledge System Theory links a system’s commitments to its decisions and the evidence
+  and resources needed to sustain a change in practice. We use CEF, its map of fifteen roles and their
+  dependencies, to trace a hypothetical incident across two shifts. For teams that retain the rule, we
+  predict that restricted access raises error risk more on tasks that need the record than on those that
+  do not. Ordinary resource dependence could produce this pattern. A review can prompt a change to one
+  clause while the next shift applies another. We examined 135 possible records with two findings and
+  two clauses. In 103, a relevant finding helped justify a change and staff used a clause with a documented
+  reason. In eight of those 103, no relevant finding informed any clause they used. In a separate exercise,
+  direct lookup and a search for matching links gave identical decisions on complete records. Whether
+  the wider map improves the choice of remedy remains open.
+keywords:
+- systems theory
+- knowledge-to-action
+- functional architecture
+- Boundary Analysis
+- organizational learning
+repository-code: "https://github.com/muharremayici/pd-kst-cef"
+preferred-citation:
+  type: report
+  authors:
+  - family-names: AYICI
+    given-names: Muharrem
+    affiliation: Independent Researcher
+  title: Purpose-Driven Knowledge System Theory
+  year: 2026
+  version: 1.10.29
+  url: "https://github.com/muharremayici/pd-kst-cef/releases/tag/v1.10.29"
+  notes: Working paper v1.10.29, 27 December 2026. Peer review and independent empirical validation are
+    pending.
