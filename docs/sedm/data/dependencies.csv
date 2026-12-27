@@ -1,0 +1,16 @@
+id,source,target,ERM left,ERM right,SEDM left,SEDM right,example question
+E01,Reality,Purpose,Operation,Purpose,Operation,Software Purpose,Which actual operating constraints shape the aim?
+E02,Purpose,Observation,Purpose,Observation,Software Purpose,Observation,Why read this station’s receipt rather than an overall count?
+E03,Observation,Representation,Observation,Evidence,Observation,Software Evidence,Was the input recorded for the job that produced it?
+E04,Representation,Meaning,Evidence,Knowledge Synthesis,Software Evidence,Software Knowledge Synthesis,Which version of the identifier scheme gives the pair meaning?
+E05,Meaning,Knowledge,Knowledge Synthesis,Engineering Knowledge Corpus,Software Knowledge Synthesis,Software Engineering Knowledge Corpus,Which comparison supports the diagnosis and its limits?
+E06,Knowledge,Intent,Engineering Knowledge Corpus,Engineering Design,Software Engineering Knowledge Corpus,Architecture / Design Model,Which accepted finding motivated this specific change?
+E07,Intent,Reason,Engineering Design,Research,Architecture / Design Model,Software Inquiry / Research,Which options address the same shift and deadline?
+E08,Reason,Decision,Research,Organization Model,Software Inquiry / Research,Software Organization Model,Which comparison informed the pilot choice?
+E09,Decision,Action,Organization Model,Implementation,Software Organization Model,Release / Deployment,Did an operator enable the selected route for that station?
+E10,Action,Result,Implementation,Deliverable Model,Release / Deployment,Software Artifact Model,Which effective setting resulted from the intervention?
+E11,Result,Feedback,Deliverable Model,Feedback,Software Artifact Model,Feedback,Did the reviewer receive evidence of that same setting?
+E12,Feedback,Learning,Feedback,Learning,Feedback,Learning,Which part of that evidence informed the lasting amendment?
+E13,Learning,Capability,Learning,Capability Evolution,Learning,Capability Evolution,Can an eligible shift now satisfy the revised duty repeatedly?
+E14,Capability,System,Capability Evolution,Operation,Capability Evolution,Operation,Who maintains access and keeps the route available?
+E15,System,Reality,Operation,Operation,Operation,Operation,Which station state does the coordinated service encounter next?

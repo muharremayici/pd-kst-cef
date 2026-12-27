@@ -1,0 +1,325 @@
+{
+  "scope": "Synthetic run records for one electronic path. B7 built successfully in every history. Approval of a human route, authenticity, physical observations and other providers are outside this finite example. A time is a minute from midnight. When run_known is false, a historical execution cannot be established. The first column describes documentary support only.",
+  "columns": [
+    "common finding",
+    "B7 selected and enabled",
+    "matching receipt used by that route",
+    "matching use permitted"
+  ],
+  "format": "Replace whole base fields as given. The receipts list contains zero or one override for the default receipt. An empty object means the unmodified receipt. Missing observations in an explicitly incomplete history stay open.",
+  "base": {
+    "request": {
+      "event": "A",
+      "revision": 4,
+      "duty": "P",
+      "job": "J",
+      "system": 13,
+      "build": "B7",
+      "fixture": "F7",
+      "reference": "R2",
+      "start": 545,
+      "classified": 550
+    },
+    "about": [
+      [
+        "a",
+        "A"
+      ],
+      [
+        "b",
+        "B"
+      ]
+    ],
+    "grounds": [
+      [
+        "a",
+        4,
+        "P"
+      ],
+      [
+        "b",
+        4,
+        "Q"
+      ]
+    ],
+    "history_complete": true,
+    "built": "B7",
+    "run_known": true,
+    "running": {
+      "build": "B7",
+      "enabled": true
+    },
+    "receipts": [
+      {}
+    ],
+    "work_complete": true
+  },
+  "receipt": {
+    "system": 13,
+    "revision": 4,
+    "duty": "P",
+    "job": "J",
+    "fixture": "F7",
+    "reference": "R2",
+    "checked": 548,
+    "used": 549,
+    "permitted": true
+  },
+  "tests": [
+    {
+      "case": "01-assisted",
+      "replace": {},
+      "expected": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "case": "02-wrong-ground",
+      "replace": {
+        "grounds": [
+          [
+            "b",
+            4,
+            "P"
+          ],
+          [
+            "b",
+            4,
+            "Q"
+          ]
+        ]
+      },
+      "expected": [
+        "no",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "case": "03-meeting-only",
+      "replace": {
+        "history_complete": false,
+        "grounds": [
+          [
+            "b",
+            4,
+            "Q"
+          ]
+        ]
+      },
+      "expected": [
+        "open",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "case": "04-inactive",
+      "replace": {
+        "running": {
+          "build": "B6",
+          "enabled": true
+        }
+      },
+      "expected": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "05-disabled",
+      "replace": {
+        "running": {
+          "build": "B7",
+          "enabled": false
+        }
+      },
+      "expected": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "06-run-unknown",
+      "replace": {
+        "run_known": false,
+        "running": null,
+        "receipts": [],
+        "work_complete": false
+      },
+      "expected": [
+        "yes",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    {
+      "case": "07-other-job",
+      "replace": {
+        "receipts": [
+          {
+            "job": "K"
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "08-old-revision",
+      "replace": {
+        "receipts": [
+          {
+            "revision": 3
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "09-other-duty",
+      "replace": {
+        "receipts": [
+          {
+            "duty": "Q"
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "10-fixture",
+      "replace": {
+        "receipts": [
+          {
+            "fixture": "F8"
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "11-reference",
+      "replace": {
+        "receipts": [
+          {
+            "reference": "R9"
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "12-late",
+      "replace": {
+        "receipts": [
+          {
+            "used": 550
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "13-order",
+      "replace": {
+        "receipts": [
+          {
+            "checked": 549,
+            "used": 548
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "14-old-system",
+      "replace": {
+        "receipts": [
+          {
+            "system": 12
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "case": "15-prohibited",
+      "replace": {
+        "receipts": [
+          {
+            "permitted": false
+          }
+        ]
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "case": "16-missing-trace",
+      "replace": {
+        "receipts": [],
+        "work_complete": false
+      },
+      "expected": [
+        "yes",
+        "yes",
+        "open",
+        "open"
+      ]
+    }
+  ]
+}

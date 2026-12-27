@@ -1,0 +1,20 @@
+region,PD-KSRM,ERM,SEDM,example
+knowledge_loop,Purpose,Purpose,Software Purpose,Make a classification answerable to the right job.
+knowledge_loop,Inquiry,Research,Software Inquiry / Research,Investigate how the wrong fixture could be accepted.
+knowledge_loop,Evidence,Evidence,Software Evidence,"Retain input pairs, times and comparable runs."
+knowledge_loop,Knowledge Synthesis,Knowledge Synthesis,Software Knowledge Synthesis,Compare a stale display with an incorrect lookup.
+knowledge_loop,Knowledge Corpus,Engineering Knowledge Corpus,Software Engineering Knowledge Corpus,Keep the finding with its limits and alternatives.
+knowledge_loop,Theory,Engineering Theory,Software Engineering Theory / Doctrine,State when reuse of a receipt is unsafe for this example.
+knowledge_loop,Formalization,Engineering Formalization,Software Formalization,Express the accepted condition as a checkable rule.
+model_zone,Agent Model,Organization Model,Software Organization Model,Identify who may configure the route and who reviews it.
+model_zone,Knowledge System Model,Engineering System Model,Software System Model,"Locate the station, receipt store and consuming service."
+model_zone,Outcome Model,Deliverable Model,Software Artifact Model,"Distinguish source, package, configuration and receipt."
+model_zone,Design Model,Engineering Design,Architecture / Design Model,Design the interface and the response to missing evidence.
+operational_zone,Enactment,Implementation,Change / Implementation,Implement the comparison and its failure response.
+operational_zone,Enactment,Implementation,Build / Integration,Compose the executable and record the tested build.
+operational_zone,Enactment,Implementation,Release / Deployment,Identify which target received it and which setting was active.
+operational_zone,Operation,Operation,Operation,Run the classification job under that setting.
+operational_zone,Observation,Observation,Observation,"Capture the job, result, input origin and configuration."
+operational_zone,Feedback,Feedback,Feedback,Return the matched observation to the responsible group.
+operational_zone,Learning,Learning,Learning,Retain a justified correction to the check or its use.
+operational_zone,Capability Evolution,Capability Evolution,Capability Evolution,Maintain a viable route for future eligible jobs.

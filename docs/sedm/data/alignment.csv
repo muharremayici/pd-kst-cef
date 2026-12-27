@@ -1,0 +1,25 @@
+SEDM v1.0 section,subject,companion v1.2-ed.1,ERM v1.3-ed.1,PD-KST v1.10.29
+1,Parent contract,2,1–2,4
+2,Optional intermediate models,"2, 14",15,4
+3,Unit under study,"2, 4",4,3.1
+4,Operational state and evidence,4,4,3.2
+5,Role identity and closure,"3, Appendix A","3, Appendix B",5–6
+6,Examples and distribution,"3, 5",3,5
+7,Functions versus mechanisms,"4, 6","3, 6",5
+8,Knowledge and use,5,"5, 7",5.2–5.8
+9,Model region,6,6,4–5
+10,Operational region,7,"6, 10",5–6
+11,Evidence strength,"8, 11","7, 14",7–8
+12,Authority and participation,9,8,"3.3, 6.3"
+13,Separate decisions,9,11,3.3
+14,Reviewable holds,9,9,5.9–5.10
+15,Adoption to retirement,10,11–13,5.13–5.15
+16,Downstream inheritance,14,15–16,4
+17,System obligations,14,15–16,3.3–4
+18,Implementation evidence,"14, 15",15,3.3
+19,Five conformance dimensions,16,16,"3.3, 6"
+20,Version changes,16,"12, 16",4
+21,Non-goals,"1, 16",2,3–4
+22,Refinements,15,15,4–5
+23,Counterexamples,16,"16, 18",5–6
+24,Historical status,Appendix C,Appendix D,4

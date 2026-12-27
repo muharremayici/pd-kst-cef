@@ -33,6 +33,26 @@ with (ef/'data/dependencies.csv').open(encoding='utf-8',newline='') as f:
 require([tuple(r['edge'][k] for k in ('id','source','target','left','right')) for r in R]==[tuple(r[k] for k in ('id','source','target','parent_left','parent_right')) for r in deps],'engineering dependency mapping')
 etext=(ef/'index.html').read_text(encoding='utf-8')
 require(all(('id="role-'+r['id']+'"') in etext and ('../layers/index.html#role-'+r['id']+'"') in etext for r in R),'ERM role anchors')
+sd=d['software']
+sc=next(l for l in L if l['id']=='software')
+sv=sd['edition']
+sf=folder.parent/'sedm'
+sp={r['version']:r['sha256'] for r in d['reading_basis'] if r['layer']=='software'}
+require(sp['editorial '+sv]==hashlib.sha256((sf/(sd['stem']+'.md')).read_bytes()).hexdigest(),'software reading')
+require(sp['v1.0']==hashlib.sha256((sf/'contracts/SEDM_FULL_SPECIFICATION_v1_0.md').read_bytes()).hexdigest(),'software contract')
+require(sc['url']=='../sedm/index.html' and sc['access']==sd['status'] and sv in sc['version'],'software entry')
+def table(name):
+ with (sf/'data'/name).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
+sr=table('roles.csv')
+require([(r['id'],r['name'],r['software'],r['section']) for r in R]==[(r['role_id'],r['role'],r['software'],r['theory_section']) for r in sr],'software role mapping')
+se=table('dependencies.csv')
+require([tuple(r[k] for k in ('id','source','target','engineering_left','engineering_right')) for r in deps]==[tuple(r[k] for k in ('id','source','target','ERM left','ERM right')) for r in se],'software dependency mapping')
+sa=table('architecture.csv')
+with (ef/'data/architecture.csv').open(encoding='utf-8',newline='') as f:ea=list(csv.DictReader(f))
+triples=lambda t:{(r['PD-KSRM'],r['ERM'],r['region'])for r in t}
+require(triples(ea)==triples(sa) and len({r['SEDM']for r in sa})==len(sa)==19,'software responsibilities')
+stext=(sf/'index.html').read_text(encoding='utf-8')
+require(all(('id="role-'+r['id']+'"') in stext and ('../layers/index.html#role-'+r['id']+'"') in stext for r in R),'software anchors')
 if ex: require(ex['layer']=='implementation' and ex['parent']=='family','example scope')
 require(len(L)==len({x['id'] for x in L}) and L[0]['parent'] is None,'layer identities')
 known=set()
@@ -77,7 +97,7 @@ def artwork():
   parts.append(f'''<li class="level {l['kind']}"><span class="ord">{i+1:02d}</span>
    <div><small>{h(l['scope'])}</small><h3>{name}</h3><span>{h(l['version'])}</span></div>
    <div><b>{title}</b><p>{h(l['description'])}</p>{example_link}</div><strong>{h(l['access'])}</strong></li>''')
-  target='docs/erm/README.md' if l['id']=='engineering' else 'docs/pd-ksrm/README.md' if l['id']=='reference' else l['url']
+  target='docs/sedm/README.md' if l['id']=='software' else 'docs/erm/README.md' if l['id']=='engineering' else 'docs/pd-ksrm/README.md' if l['id']=='reference' else l['url']
   name=f'[{term}]({target})' if target else term
   if ex and l['id']==ex['layer']:name+=f" · [Example — {ex['title']}]({ex['repository']})"
   md.append(f"| {name} | {l['version']} | {title} | {l['access']} |")
@@ -93,11 +113,11 @@ def cards():
   els=', '.join(y['element'] for y in names0)
   elemhtml=''.join('<li>'+h(y['element'])+' <small>'+labels[y['authority']]+'</small></li>' for y in names0)
   rows=''.join('<dt>'+h(x['name'])+'</dt><dd>'+h(r[x['id']])+'</dd>' for x in L if x['id'] in ('engineering','software','family','system','implementation'))
-  md.append(f"| [{n}]({web}/layers/#{id}) | {els} | [{r['engineering']}](docs/erm/README.md#{id}) | {r['software']} | {r['family']} | {r['system']} | {r['implementation']} |")
+  md.append(f"| [{n}]({web}/layers/#{id}) | {els} | [{r['engineering']}](docs/erm/README.md#{id}) | [{r['software']}](docs/sedm/README.md#{id}) | {r['family']} | {r['system']} | {r['implementation']} |")
   peer=link('Theory §'+r['section'],'../'+tfile+'#page='+str(r['theory_page']))
   views.append(f'''<article class="trace" id="{id}" tabindex="-1">
   <div class="rolehead"><div><small>CEF · {s} / 15</small><h3>{h(n)}</h3><p>{h(r['meaning'])}</p></div>
-  <div>{peer} · {link('ERM',ec['url']+'#'+id)} · {link('CEF map',tw)} · {link('All roles','#trace')}</div></div>
+  <div>{peer} · {link('ERM',ec['url']+'#'+id)} · {link('SEDM',sc['url']+'#'+id)} · {link('CEF map',tw)} · {link('All roles','#trace')}</div></div>
   <div class="maprow"><div><b>PD-KSRM associations</b><ul class="tags">{elemhtml}</ul>
   <p>{link('Mapping registry','../pd-ksrm/index.html#p20')}</p></div>
   <dl>{rows}</dl></div>
@@ -108,7 +128,7 @@ def cards():
 parts,md=artwork()
 jumps,views,mdroles=cards()
 guide='PD-KST explains how a system uses knowledge to pursue an aim. CEF identifies the functions and their dependencies. The reference architecture makes its responsibilities explicit. A domain can specialize them through zero or more intermediate models before a system specification identifies actual providers. Implementation and operational records show what those providers did.'
-note=f"The role examples below are editorial readings of ERM {ed} ({eng['status'].lower()}), SEDM and product architecture v1.1, interpreted with the current paper. The final two entries show design questions and possible checks for the fictional reporting service. Separate entries in the catalogue identify the reading versions and the approved contracts. This map makes no claim that the downstream texts have completed alignment or that a provider executed a duty."
+note=f"The role examples below are editorial readings of ERM {ed} ({eng['status'].lower()}), SEDM {sv} ({sd['status'].lower()}) and product architecture v1.1, interpreted with the current paper. The final two entries show design questions and possible checks for the fictional reporting service. Separate entries in the catalogue identify the reading versions and the approved contracts. This map makes no claim that the downstream texts have completed alignment or that a provider executed a duty."
 example_html=f'''<div class="example" id="program-example"><small>One program example · Implementation layer</small><h3>{h(ex['title'])}</h3>
 <p>{h(ex['description'])}</p><p>In this example, the system specification {h(ex['specification'])} names the software product architecture as its parent.</p>
 <div class="booklinks">{link('GitHub · '+ex['title'],ex['repository'])}{link('Reviewed snapshot · '+ex['version'],ex['url'])}{link('Evidence limits in §14','../pd-ksrm/index.html#p15')}</div></div>
@@ -119,7 +139,7 @@ example_md=f'''### One program example at the implementation layer
 
 ''' if ex else ''
 article=f'''<section class="intro" id="layers"><small>PD-KST · Architecture guide</small><h1>From theory to <em>practice</em></h1>
-<p>{guide}</p><div class="buttons">{link('Trace a role','#trace','primary')}{link('Read PD-KSRM','../pd-ksrm/index.html')}{link('Read ERM',ec['url'])}{link('Theory '+d['theory'],L[0]['url'])}</div></section>
+<p>{guide}</p><div class="buttons">{link('Trace a role','#trace','primary')}{link('Read PD-KSRM','../pd-ksrm/index.html')}{link('Read ERM',ec['url'])}{link('Read SEDM',sc['url'])}{link('Theory '+d['theory'],L[0]['url'])}</div></section>
 <section class="band"><small>01 / Structure</small><h2>One engineering branch</h2>
 <p>{h(d['scope'])} Access labels describe what this collection includes. Separate model versions preserve the history of each layer.</p>
 <ol class="levels">{parts}</ol>
@@ -134,7 +154,7 @@ template=(base/'tools/layers.template.html').read_text(encoding='utf-8')
 write(folder/'index.html',template.replace('<!-- CONTENT -->',article))
 write(base/'LAYERS.md',f"""# From theory to practice
 
-[Open the layer map]({web}/layers/) · [PD-KSRM companion](docs/pd-ksrm/README.md) · [ERM {ed}](docs/erm/README.md) · [Theory {d['theory']}]({L[0]['url']})
+[Open the layer map]({web}/layers/) · [PD-KSRM companion](docs/pd-ksrm/README.md) · [ERM {ed}](docs/erm/README.md) · [SEDM {sv}](docs/sedm/README.md) · [Theory {d['theory']}]({L[0]['url']})
 
 {guide}
 
@@ -167,9 +187,9 @@ def marked(p,body):
 example_readme=f"\n\n**Program example** · [{ex['title']}]({ex['repository']}) · [Reviewed software snapshot]({ex['url']}) · [What the evidence covers]({web}/pd-ksrm/#p15)" if ex else ""
 marked(base/'README.md',f"""## Follow the architecture
 
-[All layers and 15 roles](LAYERS.md) · [Interactive guide]({web}/layers/) · [PD-KSRM {d['edition']}](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/{pdf}) · [ERM {ed} · {eng['status']}](docs/erm/README.md)
+[All layers and 15 roles](LAYERS.md) · [Interactive guide]({web}/layers/) · [PD-KSRM {d['edition']}](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/{pdf}) · [ERM {ed} · {eng['status']}](docs/erm/README.md) · [SEDM {sv} · {sd['status']}](docs/sedm/README.md)
 
 PD-KST and its CEF core supply the theory. PD-KSRM organizes the architectural responsibilities. One engineering branch continues through ERM and SEDM to a system specification and its providers. Each document keeps its own scope and version. The original [theory release]({L[0]['url']}) stays fixed.{example_readme}""")
-marked(base/'docs/index.html',f''' <p><b>From theory to practice.</b> Explore the {link('layer map','layers/index.html','link')} or read the {link("PD-KSRM companion "+d["edition"],'pd-ksrm/index.html','link')} and {link('ERM '+ed,'erm/index.html','link')} to see where each duty sits in the design.</p>''')
-marked(base/'docs/paper.html',f'''<p class="paperfoot">Related architecture · {link('PD-KSRM '+d['edition'],'pd-ksrm/index.html','link')} · {link('ERM '+ed,'erm/index.html','link')} · {link('All layers','layers/index.html','link')}</p>''')
-print('Layer catalogue verified · 15 roles · 15 dependencies · 17 elements · 40 associations · ERM '+ed)
+marked(base/'docs/index.html',f''' <p><b>From theory to practice.</b> Explore the {link('layer map','layers/index.html','link')} or read the {link("PD-KSRM companion "+d["edition"],'pd-ksrm/index.html','link')}, {link('ERM '+ed,'erm/index.html','link')} and {link('SEDM '+sv,'sedm/index.html','link')} to see where each duty sits in the design.</p>''')
+marked(base/'docs/paper.html',f'''<p class="paperfoot">Related architecture · {link('PD-KSRM '+d['edition'],'pd-ksrm/index.html','link')} · {link('ERM '+ed,'erm/index.html','link')} · {link('SEDM '+sv,'sedm/index.html','link')} · {link('All layers','layers/index.html','link')}</p>''')
+print('Layer catalogue verified · 15 roles · 15 dependencies · 17 elements · 40 associations · ERM '+ed+' · SEDM '+sv)

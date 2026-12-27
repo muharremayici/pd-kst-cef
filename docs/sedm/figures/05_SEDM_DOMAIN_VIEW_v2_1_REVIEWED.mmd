@@ -1,0 +1,46 @@
+%% SEDM Domain View v2.1
+%% Status: REVIEWED SOURCE CANDIDATE v2.1 — NOT HUMAN-SEALED
+%% *_REGION groups are layout containers; named region anchors are not CEF roles.
+%% Invisible ~~~ links arrange inventory only and are not semantic relations.
+flowchart TB
+    accTitle: SEDM — domain architecture — reviewed candidate v2.1, not sealed
+    accDescr: Software-domain overview. Mechanisms do not replace CEF roles. No mandatory chronological pipeline.
+    ERM["ERM"] --> SEDM["SEDM<br/>Software Engineering Domain Model<br/>Domain semantics and constraints"]
+
+    subgraph KNOW_REGION[" "]
+      KNOW["Software Knowledge Architecture"]
+      KNOW ~~~ SP
+      direction TB
+      SP["Software Purpose"] --> SI["Inquiry / Research"] --> SE["Evidence"] --> SS["Knowledge Synthesis"] --> SC["Software Engineering Knowledge Corpus"] --> ST["Theory / Doctrine"] --> SF["Formalization"]
+    end
+
+    subgraph MODEL_REGION[" "]
+      MODEL["Software Model Architecture"]
+      MODEL ~~~ SOM
+      MODEL ~~~ SSM
+      MODEL ~~~ SAM
+      MODEL ~~~ ADM
+      direction TB
+      SOM["Software Organization Model"]
+      SSM["Software System Model"]
+      SAM["Software Artifact Model"]
+      ADM["Architecture / Design Model"]
+    end
+
+    subgraph OPER_REGION[" "]
+      OPER["Software Operational Architecture"]
+      OPER ~~~ CH
+      direction TB
+      CH["Change / Implementation"] --> BI["Build / Integration"] --> RD["Release / Deployment"] --> OP["Operation"] --> OB["Observation"] --> FB["Feedback"] --> LE["Learning"] --> CE["Capability Evolution"]
+    end
+
+    SEDM -. "knowledge" .-> KNOW
+    SEDM -. "models" .-> MODEL
+    SEDM -. "operations" .-> OPER
+    MODEL -->|"frames"| OPER
+    CE -. "refines future models / practices" .-> MODEL
+
+    SEDM --> PA["0..n Optional Intermediate Specialization<br/>Software Product Architecture is one example"]
+    SEDM -. "direct specialization allowed" .-> SYS["Concrete Software System Specification"]
+    PA --> SYS
+    SYS --> IMP["Implementation / Runtime"]

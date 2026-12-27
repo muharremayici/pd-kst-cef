@@ -54,12 +54,12 @@
       "id": "software",
       "name": "SEDM",
       "scope": "Software Engineering Domain Model",
-      "version": "v1.0",
-      "access": "Overview only",
+      "version": "v1.0 · reading v1.2-ed.1",
+      "access": "Published",
       "description": "How do software teams specialize those responsibilities? This branch introduces software artifacts, engineering constraints, evidence and validation. Other domains can follow other branches.",
       "kind": "domain",
       "parent": "engineering",
-      "url": null
+      "url": "../sedm/index.html"
     },
     {
       "id": "family",
@@ -681,8 +681,8 @@
     },
     {
       "layer": "software",
-      "version": "editorial v1.1",
-      "sha256": "279ed56b2f3c0e2916449a043ba79f1472f1fabbea364fbb5c3c1f52908c2746"
+      "version": "editorial v1.2-ed.1",
+      "sha256": "85bec81a65c81043f267b214d22e8db7aefc993711da7bf7eeb5846220814993"
     },
     {
       "layer": "family",
@@ -710,5 +710,10 @@
     "stem": "ERM_v1_3_ed1_EN",
     "status": "Published",
     "public_model_sha256": "af976033c2cec2af999271de2e10d3f7b873b7617f5bfe2427da6b31e01edbc9"
+  },
+  "software": {
+    "edition": "v1.2-ed.1",
+    "stem": "SEDM_v1_2_ed1_EN",
+    "status": "Published"
   }
 }

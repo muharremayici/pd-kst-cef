@@ -1,0 +1,16 @@
+role,software,example,theory_section,role_id
+Reality,"Codebase/runtime state, users, infrastructure, dependencies, production conditions, incidents, constraints","The fixture in place, the running build and the active setting.",5.1,reality
+Purpose,"Software purpose, product/engineering objective, requirement intent, reliability/safety objective",Keep each classification attributable to the correct setup.,5.2,purpose
+Observation,"Repository inspection, telemetry, tests, monitoring, user/incident signals, measurements",Read the station identifier and the receipt for the job.,5.3,observation
+Representation,"Source/AST/schema/model, requirements, architecture model, issue/test record, metrics","Store the pair, time, job and instruction revision.",5.4,representation
+Meaning,"Interpreted defect, architectural implication, domain interpretation, diagnostic meaning",Determine which physical setup the two identifiers denote.,5.5,meaning
+Knowledge,"Accepted engineering knowledge, validated constraints, documented evidence, proven/qualified claims",Accept a bounded explanation after checking rival accounts.,5.6,knowledge
+Intent,A scoped software improvement or repair sought,Make revision 4 usable for jobs on the incoming shift.,5.7,intent
+Reason,"Diagnosis, alternatives, trade-off analysis, risk/constraint reasoning","Compare an automatic check, an assisted route and a hold.",5.8,reason
+Decision,Select a course for the software work and check applicable authority,Select an assisted check for the pilot.,5.9,decision
+Action,"An edit, deployment, migration or process change actually carried out",Enable the receipt comparison for the selected station.,5.10,action
+Result,Produced artifact/state/effect caused by Action,The station now runs with the selected setting.,5.11,result
+Feedback,"Returned evidence about result, process or operational environment",A matched trace of that state returns to the review group.,5.12,feedback
+Learning,"Persistent revision of knowledge, rules, models, standards or practices",The team retains a revised rule for verifying active settings.,5.13,learning
+Capability,A durable ability to perform engineering work under known conditions,The service can repeat the check on comparable jobs in time.,5.14,capability
+System,"Coordinate software providers, artifacts and processes over time","Coordinate release, access, verification and handover.",5.15,system
