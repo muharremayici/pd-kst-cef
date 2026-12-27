@@ -157,7 +157,9 @@ for key,label,source_folder in [('software','SEDM',sf),('family','Software Produ
  digest=hashlib.sha256(path.read_bytes()).hexdigest()
  require(digest==record['sha256'] and (path.name,digest) in historical,'PD-KSRM source mismatch '+key)
  title=label+' '+record['version']
- source_links.append(link(title,'../'+path.relative_to(folder.parent).as_posix()))
+ ref=record['source_commit']
+ require(re.fullmatch('[a-f0-9]{40}',ref),'source commit '+key)
+ source_links.append(link(title,gh+'/blob/'+ref+'/'+record['path']))
  source_md.append('['+title+']('+record['path']+')')
 access_note='Both texts match the checksums in the original PD-KSRM source list. Their headings predate approval.'
 def names(r):

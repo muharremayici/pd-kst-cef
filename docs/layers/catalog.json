@@ -673,7 +673,8 @@
       "layer": "software",
       "version": "v1.0",
       "sha256": "ffe143c2a740d0a160120ee0d3e78b68efe4a437818d78c18a458709dc7c560b",
-      "path": "docs/sedm/contracts/SEDM_FULL_SPECIFICATION_v1_0.md"
+      "path": "docs/sedm/contracts/SEDM_FULL_SPECIFICATION_v1_0.md",
+      "source_commit": "2c36d348282d9cd692bd7e0388a324defea9b5d7"
     },
     {
       "layer": "software",
@@ -684,7 +685,8 @@
       "layer": "family",
       "version": "v1.0",
       "sha256": "2cb742157d50112aed987c7bd6f9cfd36d6952b591b80d8cda18558dbf4357f1",
-      "path": "docs/product-architecture/contracts/SOFTWARE_PRODUCT_ARCHITECTURE_FULL_SPECIFICATION_v1_0.md"
+      "path": "docs/product-architecture/contracts/SOFTWARE_PRODUCT_ARCHITECTURE_FULL_SPECIFICATION_v1_0.md",
+      "source_commit": "2c36d348282d9cd692bd7e0388a324defea9b5d7"
     },
     {
       "layer": "family",
