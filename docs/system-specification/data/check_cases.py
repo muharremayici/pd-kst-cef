@@ -16,15 +16,17 @@ def assess(r):
         identity = 'open'
     else:
         identity = 'pass'
-    pairs=[('opening','check',False),('check','use',False),('use','classification',True)]
-    timing='pass'
-    for left,right,strict in pairs:
-        a,c = r[left],r[right]
-        if a is None or c is None:
-            timing='open'
-        elif a>c or (strict and a==c):
-            timing='fail'
-            break
+    # AC-2 on the shared clock. A missing intermediate timestamp
+    # cannot undo a contradiction between two known instants.
+    times = (r['opening'], r['check'], r['use'], r['classification'])
+    timing = 'open' if None in times else 'pass'
+    for i, earlier in enumerate(times):
+        if earlier is None:
+            continue
+        for j in range(i + 1, len(times)):
+            later = times[j]
+            if later is not None and (earlier > later or (j == 3 and earlier == later)):
+                timing = 'fail'
     authority={'yes':'pass','no':'fail',None:'open'}[r['grant']]
     if type(r['occurred']) != bool or (not r['occurred'] and r['use'] is not None):
         raise ValueError('invalid occurrence')

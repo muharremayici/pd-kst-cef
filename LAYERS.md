@@ -18,6 +18,10 @@ PD-KST explains how a system uses knowledge to pursue an aim. CEF identifies the
 
 The governed capability evolution view covers part of ERM. A product family is optional. This path illustrates one such choice. Research, boundary analysis, conformance and governance cut across the chain.
 
+**Full specifications** · [SEDM v1.0](docs/sedm/contracts/SEDM_FULL_SPECIFICATION_v1_0.md) · [Software Product Architecture v1.0](docs/product-architecture/contracts/SOFTWARE_PRODUCT_ARCHITECTURE_FULL_SPECIFICATION_v1_0.md)
+
+Both texts match the checksums in the original PD-KSRM source list. Their headings predate approval.
+
 ### One program example at the implementation layer
 
 [Nexora SAGE on GitHub](https://github.com/muharremayici/nexora-sage) · [Reviewed snapshot · software v1.4.0 · 9aecd78](https://github.com/muharremayici/nexora-sage/tree/9aecd7827682bbcc82230c085b1f29c4fc6ae772) · The author developed both PD-KST and this program. Work on the software began before the theory. The recorded build check concerns this software snapshot. The wider arrangement of people, AI, tools and target repository has a declared mapping. The record leaves full runtime behavior open. This illustration supplies no independent validation. Other programs can occupy the same position. The associated system specification v1.0 names Software Product Architecture as its immediate parent.

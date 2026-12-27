@@ -145,6 +145,21 @@ def write(path,body):
   path.write_bytes(body.encode('utf-8'))
 def link(label,href,kind=''):
  return f'<a class="{kind}" href="{h(href,quote=True)}">{h(label)}</a>'
+# Show current access without changing the historical PD-KSRM source table.
+with (folder.parent/'pd-ksrm/data/sources.csv').open(encoding='utf-8',newline='') as f:
+ historical={(r['source'],r['sha256']) for r in csv.DictReader(f)}
+source_links=[]
+source_md=[]
+for key,label,source_folder in [('software','SEDM',sf),('family','Software Product Architecture',pf)]:
+ record,=[r for r in d['reading_basis'] if r['layer']==key and r['version']=='v1.0']
+ path=base/record['path']
+ require(path.parent==source_folder/'contracts' and path.is_file(),'contract path '+key)
+ digest=hashlib.sha256(path.read_bytes()).hexdigest()
+ require(digest==record['sha256'] and (path.name,digest) in historical,'PD-KSRM source mismatch '+key)
+ title=label+' '+record['version']
+ source_links.append(link(title,'../'+path.relative_to(folder.parent).as_posix()))
+ source_md.append('['+title+']('+record['path']+')')
+access_note='Both texts match the checksums in the original PD-KSRM source list. Their headings predate approval.'
 def names(r):
  return [m for m in M if r['id'] in m['cef_roles']]
 def artwork():
@@ -208,7 +223,9 @@ article=f'''<section class="intro" id="layers"><small>PD-KST · Architecture gui
 <p>{guide}</p><div class="buttons">{link('Trace a role','#trace','primary')}{link('Read PD-KSRM','../pd-ksrm/index.html')}{link('Read ERM',ec['url'])}{link('Read SEDM',sc['url'])}{link('Product architecture',pc['url'])}{link('System specification',cs['url'])}{link('Implementation and runtime',ic['url'])}{link('Theory '+d['theory'],L[0]['url'])}</div></section>
 <section class="band"><small>01 / Structure</small><h2>One engineering branch</h2>
 <p>{h(d['scope'])} Access labels describe what this collection includes. Separate model versions preserve the history of each layer.</p>
-<div class="paths"><b>Two paths to a system specification</b><p>Direct · SEDM → System specification</p><p>Family · SEDM → Software Product Architecture → System specification</p>{link('Compare both routes',pc['url']+'#p3')}</div>
+<div class="paths"><b>Two paths to a system specification</b><p>Direct · SEDM → System specification</p><p>Family · SEDM → Software Product Architecture → System specification</p>{link('Compare both routes',pc['url']+'#p3')}
+<p id="source-texts"><b>Full specifications</b> · {' · '.join(source_links)}</p>
+<p>{h(access_note)}</p></div>
 <ol class="levels">{parts}</ol>
 {example_html}
 <aside><b>What runs across these layers?</b> Research and evidence inform the theory. Boundary analysis tests which system is in view. Conformance asks what a specialization preserves. Governance and evidence checks apply wherever the claim requires them. These activities do not add steps to the chain.</aside></section>
@@ -232,6 +249,10 @@ write(base/'LAYERS.md',f"""# From theory to practice
 {md}
 
 The governed capability evolution view covers part of ERM. A product family is optional. This path illustrates one such choice. Research, boundary analysis, conformance and governance cut across the chain.
+
+**Full specifications** · {' · '.join(source_md)}
+
+{access_note}
 
 {example_md}
 ## Trace the fifteen functions
