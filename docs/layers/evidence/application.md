@@ -1,6 +1,6 @@
 # Which finding changed the decision?
 
-PD-KST / CEF · Application note 01 · v1.1 · 27 December 2026
+PD-KST / CEF · Application note 01 · v1.1.1 · 27 December 2026
 
 A package manager completed an installation. The compiler then stopped at an import in an export feature. Both observations are true. They answer different questions about the same application. Which one warrants changing the setup instruction, and which one warrants changing the dependency declaration?
 
@@ -12,7 +12,7 @@ This is a first-party account of maintenance in a private TypeScript application
 |---|---|---|---|
 | M1 · Choose a reproducible installation path | The declared manager, lock and automation agreed despite inconsistent instructions. | The next authorized local installation used that manager and a frozen lock. Installation completed. | A different package root or a conflicting automation requirement. |
 | M2 · Declare a dependency used by application code | The feature imported a package directly. The root omitted it. The locked graph supplied it indirectly through an optional route. The compiler could not resolve the import. | A local candidate declared the existing version at the root and updated the lock. The type check and build passed. | A clean baseline that already passed, recurrence under the changed declaration or failure of reversal to recover the original error. |
-| M3 · Apply the ownership check to a tool | A different known failure concerned a configuration import. A record created from M2 was consulted before trying the change. | The same ownership check selected the development dependency group. The linter reached the files. A separate zero-warning requirement still failed. Reversal restored the import error. | No dated link to the rule before the choice, or the same import error after the change. |
+| M3 · Apply the ownership check to a tool | A different known failure concerned a configuration import. A record created from M2 was consulted before trying the change. | The same ownership check selected the development dependency group. The linter reached the files. A separate zero-warning requirement still failed. A separately rebuilt control copy reproduced the import error. M3 did not test a rollback in the running environment. | No dated link to the rule before the choice, or the same import error after the change. |
 
 The decision about installation preceded the local compiler result. That result cannot have supplied the reason for M1. For M2, the matching finding concerns a particular import and its missing owner. A scope warning from a separate analysis tool cannot take its place. M3 needs its own observation of a tool import. The recorded rule connects two distinct incidents. The second import had already been identified when the reuse check was set up.
 
