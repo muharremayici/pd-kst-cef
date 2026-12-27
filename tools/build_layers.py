@@ -97,6 +97,27 @@ require([int(r['G section']) for r in local_table('alignment.csv')]==list(range(
 require([r['criterion'] for r in local_table('acceptance.csv')]==['AC-1','AC-2','AC-3','AC-4'],'acceptance criteria')
 stext=(fs/'index.html').read_text(encoding='utf-8')
 require(all(('id="role-'+r['id']+'"') in stext and ('../layers/index.html#role-'+r['id']+'"') in stext and ('../product-architecture/index.html#role-'+r['id']+'"') in stext for r in R),'system anchors')
+ir=d['runtime']
+ic=next(l for l in L if l['id']=='implementation')
+vi=ir['edition']
+fi=folder.parent/'implementation-runtime'
+ib={r['version']:r['sha256'] for r in d['reading_basis'] if r['layer']=='implementation'}
+for title,path in [('editorial '+vi,ir['stem']+'.md'),('evidence reading v1.1','contracts/Evidence_contract_v1_1_reading.md'),('binding reading v1.1','contracts/Binding_contract_v1_1_reading.md')]:
+ require(ib[title]==hashlib.sha256((fi/path).read_bytes()).hexdigest(),'implementation source '+title)
+require(ic['url']=='../implementation-runtime/index.html' and ic['access']==ir['status'] and vi in ic['version'] and ic['parent']=='system','implementation entry')
+def ir_table(name):
+ with (fi/'data'/name).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
+irrows=ir_table('roles.csv')
+require([(r['id'],r['name'],r['implementation'],r['section'])for r in R]==[(r['role_id'],r['role'],r['implementation'],r['theory_section'])for r in irrows],'implementation role mapping')
+def same_fields(parent,child,keys):
+ return [[r[k]for k in keys]for r in parent]==[[r[k]for k in keys]for r in child]
+require(same_fields(se,ir_table('dependencies.csv'),['id','source','target','from','to','standing']),'inherited dependency limits')
+require([int(r['section'])for r in ir_table('alignment.csv')]==list(range(1,12)),'evidence sections')
+for f in ('acceptance.csv','architecture.csv'):
+ parent=local_table(f)
+ require(same_fields(parent,ir_table(f),list(parent[0])),'station handoff '+f)
+itext=(fi/'index.html').read_text(encoding='utf-8')
+require(all(('id="role-'+r['id']+'"') in itext and ('../layers/index.html#role-'+r['id']+'"') in itext and ('../system-specification/index.html#role-'+r['id']+'"') in itext for r in R),'implementation anchors')
 if ex: require(ex['layer']=='implementation' and ex['parent']=='family','example scope')
 require(len(L)==len({x['id'] for x in L}) and L[0]['parent'] is None,'layer identities')
 known=set()
@@ -142,7 +163,7 @@ def artwork():
   parts.append(f'''<li class="level {l['kind']}"><span class="ord">{i+1:02d}</span>
    <div><small>{h(l['scope'])}</small><h3>{name}</h3><span>{h(l['version'])}</span></div>
    <div><b>{title}</b><p>{h(l['description'])}</p>{example_link}</div><strong>{h(l['access'])}</strong></li>''')
-  target='docs/system-specification/README.md' if l['id']=='system' else 'docs/product-architecture/README.md' if l['id']=='family' else 'docs/sedm/README.md' if l['id']=='software' else 'docs/erm/README.md' if l['id']=='engineering' else 'docs/pd-ksrm/README.md' if l['id']=='reference' else l['url']
+  target='docs/implementation-runtime/README.md' if l['id']=='implementation' else 'docs/system-specification/README.md' if l['id']=='system' else 'docs/product-architecture/README.md' if l['id']=='family' else 'docs/sedm/README.md' if l['id']=='software' else 'docs/erm/README.md' if l['id']=='engineering' else 'docs/pd-ksrm/README.md' if l['id']=='reference' else l['url']
   name=f'[{term}]({target})' if target else term
   if ex and l['id']==ex['layer']:name+=f" · [Example — {ex['title']}]({ex['repository']})"
   md.append(f"| {name} | {l['version']} | {title} | {l['access']} |")
@@ -158,11 +179,11 @@ def cards():
   els=', '.join(y['element'] for y in names0)
   elemhtml=''.join('<li>'+h(y['element'])+' <small>'+labels[y['authority']]+'</small></li>' for y in names0)
   rows=''.join('<dt>'+h(x['name'])+'</dt><dd>'+h(r[x['id']])+'</dd>' for x in L if x['id'] in ('engineering','software','family','system','implementation'))
-  md.append(f"| [{n}]({web}/layers/#{id}) | {els} | [{r['engineering']}](docs/erm/README.md#{id}) | [{r['software']}](docs/sedm/README.md#{id}) | [{r['family']}](docs/product-architecture/README.md#{id}) | [{r['system']}](docs/system-specification/README.md#{id}) | {r['implementation']} |")
+  md.append(f"| [{n}]({web}/layers/#{id}) | {els} | [{r['engineering']}](docs/erm/README.md#{id}) | [{r['software']}](docs/sedm/README.md#{id}) | [{r['family']}](docs/product-architecture/README.md#{id}) | [{r['system']}](docs/system-specification/README.md#{id}) | [{r['implementation']}](docs/implementation-runtime/README.md#{id}) |")
   peer=link('Theory §'+r['section'],'../'+tfile+'#page='+str(r['theory_page']))
   views.append(f'''<article class="trace" id="{id}" tabindex="-1">
   <div class="rolehead"><div><small>CEF · {s} / 15</small><h3>{h(n)}</h3><p>{h(r['meaning'])}</p></div>
-  <div>{peer} · {link('ERM',ec['url']+'#'+id)} · {link('SEDM',sc['url']+'#'+id)} · {link('Product',pc['url']+'#'+id)} · {link('System spec',cs['url']+'#'+id)} · {link('CEF map',tw)} · {link('All roles','#trace')}</div></div>
+  <div>{peer} · {link('ERM',ec['url']+'#'+id)} · {link('SEDM',sc['url']+'#'+id)} · {link('Product',pc['url']+'#'+id)} · {link('System spec',cs['url']+'#'+id)} · {link('Runtime',ic['url']+'#'+id)} · {link('CEF map',tw)} · {link('All roles','#trace')}</div></div>
   <div class="maprow"><div><b>PD-KSRM associations</b><ul class="tags">{elemhtml}</ul>
   <p>{link('Mapping registry','../pd-ksrm/index.html#p20')}</p></div>
   <dl>{rows}</dl></div>
@@ -173,7 +194,7 @@ def cards():
 parts,md=artwork()
 jumps,views,mdroles=cards()
 guide='PD-KST explains how a system uses knowledge to pursue an aim. CEF identifies the functions and their dependencies. The reference architecture makes its responsibilities explicit. A domain can specialize them through zero or more intermediate models before a system specification identifies actual providers. Implementation and operational records show what those providers did.'
-note=f"The role examples below are editorial readings of ERM {ed} ({eng['status'].lower()}), SEDM {sv} ({sd['status'].lower()}) and Software Product Architecture {pv} ({pa['status'].lower()}), interpreted with the current paper. The last two columns concern the reporting service. The System spec link applies the same role to a different case at Bench A. The generic contract retains its candidate status. Separate entries in the catalogue identify the reading versions and the approved contracts. This map makes no claim that the downstream texts have completed alignment or that a provider executed a duty."
+note=f"The role examples below are editorial readings of ERM {ed} ({eng['status'].lower()}), SEDM {sv} ({sd['status'].lower()}) and Software Product Architecture {pv} ({pa['status'].lower()}), interpreted with the current paper. The last two columns concern the reporting service. The System spec and Runtime links follow the same role in the Bench A case. Both evidence contracts are editorial readings. The generic contract retains its candidate status. Separate entries in the catalogue identify the reading versions and the approved contracts. This map makes no claim that the downstream texts have completed alignment or that a provider executed a duty."
 example_html=f'''<div class="example" id="program-example"><small>One program example · Implementation layer</small><h3>{h(ex['title'])}</h3>
 <p>{h(ex['description'])}</p><p>In this example, the system specification {h(ex['specification'])} names the software product architecture as its parent.</p>
 <div class="booklinks">{link('GitHub · '+ex['title'],ex['repository'])}{link('Reviewed snapshot · '+ex['version'],ex['url'])}{link('Evidence limits in §14','../pd-ksrm/index.html#p15')}</div></div>
@@ -184,7 +205,7 @@ example_md=f'''### One program example at the implementation layer
 
 ''' if ex else ''
 article=f'''<section class="intro" id="layers"><small>PD-KST · Architecture guide</small><h1>From theory to <em>practice</em></h1>
-<p>{guide}</p><div class="buttons">{link('Trace a role','#trace','primary')}{link('Read PD-KSRM','../pd-ksrm/index.html')}{link('Read ERM',ec['url'])}{link('Read SEDM',sc['url'])}{link('Product architecture',pc['url'])}{link('System specification',cs['url'])}{link('Theory '+d['theory'],L[0]['url'])}</div></section>
+<p>{guide}</p><div class="buttons">{link('Trace a role','#trace','primary')}{link('Read PD-KSRM','../pd-ksrm/index.html')}{link('Read ERM',ec['url'])}{link('Read SEDM',sc['url'])}{link('Product architecture',pc['url'])}{link('System specification',cs['url'])}{link('Implementation and runtime',ic['url'])}{link('Theory '+d['theory'],L[0]['url'])}</div></section>
 <section class="band"><small>01 / Structure</small><h2>One engineering branch</h2>
 <p>{h(d['scope'])} Access labels describe what this collection includes. Separate model versions preserve the history of each layer.</p>
 <div class="paths"><b>Two paths to a system specification</b><p>Direct · SEDM → System specification</p><p>Family · SEDM → Software Product Architecture → System specification</p>{link('Compare both routes',pc['url']+'#p3')}</div>
@@ -200,7 +221,7 @@ template=(base/'tools/layers.template.html').read_text(encoding='utf-8')
 write(folder/'index.html',template.replace('<!-- CONTENT -->',article))
 write(base/'LAYERS.md',f"""# From theory to practice
 
-[Open the layer map]({web}/layers/) · [PD-KSRM companion](docs/pd-ksrm/README.md) · [ERM {ed}](docs/erm/README.md) · [SEDM {sv}](docs/sedm/README.md) · [Product architecture {pv}](docs/product-architecture/README.md) · [System specification {vs}](docs/system-specification/README.md) · [Theory {d['theory']}]({L[0]['url']})
+[Open the layer map]({web}/layers/) · [PD-KSRM companion](docs/pd-ksrm/README.md) · [ERM {ed}](docs/erm/README.md) · [SEDM {sv}](docs/sedm/README.md) · [Product architecture {pv}](docs/product-architecture/README.md) · [System specification {vs}](docs/system-specification/README.md) · [Implementation and runtime {vi}](docs/implementation-runtime/README.md) · [Theory {d['theory']}]({L[0]['url']})
 
 {guide}
 
@@ -233,9 +254,9 @@ def marked(p,body):
 example_readme=f"\n\n**Program example** · [{ex['title']}]({ex['repository']}) · [Reviewed software snapshot]({ex['url']}) · [What the evidence covers]({web}/pd-ksrm/#p15)" if ex else ""
 marked(base/'README.md',f"""## Follow the architecture
 
-[All layers and 15 roles](LAYERS.md) · [Interactive guide]({web}/layers/) · [PD-KSRM {d['edition']}](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/{pdf}) · [ERM {ed} · {eng['status']}](docs/erm/README.md) · [SEDM {sv} · {sd['status']}](docs/sedm/README.md) · [Product architecture {pv} · {pa['status']}](docs/product-architecture/README.md) · [System specification {vs} · {ss['status']}](docs/system-specification/README.md)
+[All layers and 15 roles](LAYERS.md) · [Interactive guide]({web}/layers/) · [PD-KSRM {d['edition']}](docs/pd-ksrm/README.md) · [Companion PDF](docs/pd-ksrm/{pdf}) · [ERM {ed} · {eng['status']}](docs/erm/README.md) · [SEDM {sv} · {sd['status']}](docs/sedm/README.md) · [Product architecture {pv} · {pa['status']}](docs/product-architecture/README.md) · [System specification {vs} · {ss['status']}](docs/system-specification/README.md) · [Implementation and runtime {vi} · {ir['status']}](docs/implementation-runtime/README.md)
 
-PD-KST and its CEF core supply the theory. PD-KSRM organizes the architectural responsibilities. One engineering branch continues through ERM and SEDM. A system specification may inherit SEDM directly or use a product architecture. Each document keeps its own scope and version. The original [theory release]({L[0]['url']}) stays fixed.{example_readme}""")
-marked(base/'docs/index.html',f''' <p><b>From theory to practice.</b> Explore the {link('layer map','layers/index.html','link')} or read the {link("PD-KSRM companion "+d["edition"],'pd-ksrm/index.html','link')}, {link('ERM '+ed,'erm/index.html','link')}, {link('SEDM '+sv,'sedm/index.html','link')}, the optional {link('product architecture','product-architecture/index.html','link')} and the {link('system specification','system-specification/index.html','link')} to see where each duty sits in the design.</p>''')
-marked(base/'docs/paper.html',f'''<p class="paperfoot">Related architecture · {link('PD-KSRM '+d['edition'],'pd-ksrm/index.html','link')} · {link('ERM '+ed,'erm/index.html','link')} · {link('SEDM '+sv,'sedm/index.html','link')} · {link('Product architecture','product-architecture/index.html','link')} · {link('System specification','system-specification/index.html','link')} · {link('All layers','layers/index.html','link')}</p>''')
-print('Layer catalogue verified · 15 roles · 15 dependencies · 17 elements · 40 associations · ERM '+ed+' · SEDM '+sv+' · Product architecture '+pv+' · System specification '+vs)
+PD-KST and its CEF core supply the theory. PD-KSRM organizes the architectural responsibilities. One engineering branch continues through ERM and SEDM. A system specification may inherit SEDM directly or use a product architecture. Each document keeps its own scope and version. The final layer asks which providers supplied evidence of actual work. The original [theory release]({L[0]['url']}) stays fixed.{example_readme}""")
+marked(base/'docs/index.html',f''' <p><b>From theory to practice.</b> Explore the {link('layer map','layers/index.html','link')} or read the {link("PD-KSRM companion "+d["edition"],'pd-ksrm/index.html','link')}, {link('ERM '+ed,'erm/index.html','link')}, {link('SEDM '+sv,'sedm/index.html','link')}, the optional {link('product architecture','product-architecture/index.html','link')}, the {link('system specification','system-specification/index.html','link')} and {link('implementation evidence','implementation-runtime/index.html','link')} to see how a duty is assigned and checked.</p>''')
+marked(base/'docs/paper.html',f'''<p class="paperfoot">Related architecture · {link('PD-KSRM '+d['edition'],'pd-ksrm/index.html','link')} · {link('ERM '+ed,'erm/index.html','link')} · {link('SEDM '+sv,'sedm/index.html','link')} · {link('Product architecture','product-architecture/index.html','link')} · {link('System specification','system-specification/index.html','link')} · {link('Implementation and runtime','implementation-runtime/index.html','link')} · {link('All layers','layers/index.html','link')}</p>''')
+print('Layer catalogue verified · 15 roles · 15 dependencies · 17 elements · 40 associations · ERM '+ed+' · SEDM '+sv+' · Product architecture '+pv+' · System specification '+vs+' · Implementation and runtime '+vi)

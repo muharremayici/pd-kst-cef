@@ -1,0 +1,5 @@
+criterion,evidence,interfaces,elements,providers,test,required record,inspection
+AC-1,EV-1,IF-1 IF-2,AE-1 AE-2,A R,O1 alone matches the original opening and reply.,"Orders, request, provider issue and joint comparison",C04 supplies a unique match as an assumption.
+AC-2,EV-2,IF-1 IF-2,AE-1 AE-2,A R,"Opening at or before check at or before use, use strictly before classification.","Source times, shared clock basis, actual use and classification",C04 supplies comparable times in the permitted order.
+AC-3,EV-3,IF-3,AE-3 AE-1,L A,L has granted this route for this order and use.,"Choice, grant scope, interval, revocation history and action",C04 fixes prohibited use. A response cannot change that history.
+AC-4,EV-4,IF-4,AE-1 AE-3,A L,"If there is doubt or conflict, hold before use and obtain a linked review receipt. Escalate prior breaches.","Hold or incident, recipient, time, order and disposition",H01–H16 inspect the later response and an inactive control.

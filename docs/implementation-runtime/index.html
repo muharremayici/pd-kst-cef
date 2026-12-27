@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation and Runtime · PD-KST</title><meta name="author" content="Muharrem AYICI"><meta name="description" content="Follow an incident report through a station, compare the outcomes and inspect a program example.">
+<link rel="canonical" href="https://muharremayici.github.io/pd-kst-cef/implementation-runtime/"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../layers/style.css"><style>@media(max-width:405px){header nav{font-size:13px;display:grid;grid-template-columns:repeat(3,1fr);row-gap:2px}}.paths{padding:18px 22px;background:#e8f4f2;margin:24px 0;border-left:4px solid #09615b}.paths p{margin:5px 0}.paths a{display:inline-block;margin-top:8px}header nav{flex-wrap:wrap}@media(max-width:500px){header nav{display:grid;grid-template-columns:repeat(3,1fr);row-gap:2px}} </style><style>#exercise details{padding:16px;background:#eff4f4;margin:12px auto}#exercise summary{cursor:pointer;font-weight:bold}#exercise p{max-width:76ch} #exercise details[open]{border-left:4px solid #12645c} #exercise summary small{color:#075e56}
+#p4 td:first-child{min-width:9.5em}
+tr:target>td{background:#fff1c8!important}tr:target>td:first-child{box-shadow:inset 4px 0 #af6615}
+.page .via{font:14px/1.5 DM,Arial,sans-serif;color:#075e56;margin-top:8px;display:block}
+#p1 .title{font:normal clamp(31px,4vw,47px)/1.16 Lora,serif;color:#193450}
+#p1 h2{font-size:clamp(23px,3vw,30px);margin-top:15px}
+#p3 img{max-width:820px;margin:auto;display:block}
+#sources li{padding:.2em 0}#sources ul{padding-left:1.25em}
+@media(max-width:780px){#governed .duo{grid-template-columns:1fr;gap:5px}}
+@media(max-width:405px){header nav{font-size:13px}}#matrix{background:#f0f5f7;padding:15px clamp(10px,3vw,26px);border:0;margin:20px auto;color:#18354c}#matrix legend{padding:5px 12px;color:#0d6155;font-weight:bold;background:#e4f0ed}#matrix>label{display:inline-block;padding:6px 9px;margin:2px 6px 2px 0;cursor:pointer;font-size:15px}#matrix input:checked+label{background:#18354c;color:white;border-radius:4px}#matrix input{position:absolute;height:1px;width:1px;opacity:0}#matrix>label{border:1px solid #7998a3;border-radius:4px;padding:8px 10px;margin-bottom:5px}#matrix input:focus+label{outline:2px solid #b76300;outline-offset:1px}@media(max-width:620px){#matrix>label{display:block;width:100%;margin-right:0;text-align:center}}#matrix input:focus-visible+label{outline:2px solid #c17c2a}#matrix .sq{display:grid;grid-template-columns:repeat(3,1fr);margin:16px auto 10px;max-width:570px;gap:4px;text-align:center;align-items:stretch}#matrix .sq span{align-content:center;line-height:1.2;padding:10px 0;font-size:clamp(12px,2.4vw,16px);display:flex;align-items:center;justify-content:center;min-height:44px;background:white}#matrix .sq span.th{font-weight:bold;background:#dce7ed}#matrix .sq span.warn{color:#7b4900;background:#fff2be}#matrix .sq span.y{color:white;background:#09615b}#matrix .sq span.bad{color:#773309;background:#f9ddc9}#matrix .res{display:none}#local:checked~.local,#plus:checked~.plus,#both:checked~.both,#part:checked~.part{display:block}#matrix .res p{font-size:16px}</style></head>
+<body><a class="skipnav" href="#main">Skip to content</a><header><a href="../index.html"><img src="../assets/mark.svg" alt="">PD-KST</a><nav aria-label="Primary">
+<a href="../paper.html">Theory</a><a href="../layers/index.html">Layers</a><a href="../pd-ksrm/index.html">PD-KSRM</a><a href="../erm/index.html">ERM</a><a href="../sedm/index.html">SEDM</a><a href="../product-architecture/index.html">Product</a><a href="../system-specification/index.html">System spec</a><a href="../implementation-runtime/index.html">Runtime</a><a href="https://github.com/muharremayici/pd-kst-cef">GitHub</a></nav></header>
+<main id="main"><section class="intro" id="runtime"><small>Provider evidence · v1.1-ed.1 · Published</small>
+<h1>Implementation <em>and Runtime</em></h1>
+<p>The route was prohibited. The operator used it anyway. Follow the report to the station lead and decide what the acknowledgment can establish.</p>
+<p class="ref">Muharrem AYICI · 27 December 2026</p>
+<div class="buttons"><a class="primary" href="#contents">Read online</a><a class="" href="IR_v1_1_ed1_EN.pdf">PDF · 21 pages</a><a href="#exercise">Compare records</a><a href="#p3">Two judgments</a><a href="#sources">Data and sources</a></div></section>
+<section class="band" id="contents"><small>Reader’s guide</small><h2>What evidence would settle the question?</h2>
+<p>Start with the <a href="#p3">incident and its response</a> or <a href="#p4">choose a function</a>. Compare <a href="#p13">four histories</a>, then examine the <a href="#p15">attribution question</a>. <a href="#p16">Nexora SAGE</a> is a separate program example.</p>
+<div class="toc"><a href="#p1"><small>01</small> Scope and abstract</a><a href="#p2"><small>02</small> Position</a><a href="#p3"><small>03</small> Two judgments</a><a href="#p4"><small>04</small> Fifteen roles</a><a href="#p5"><small>05</small> Inputs</a><a href="#p6"><small>06</small> Scope and level</a><a href="#p7"><small>07</small> Coverage</a><a href="#p8"><small>08</small> Receipts</a><a href="#p9"><small>09</small> Time and origin</a><a href="#p10"><small>10</small> Applicability</a><a href="#p11"><small>11</small> Exceptions</a><a href="#p12"><small>12</small> Results</a><a href="#p13"><small>13</small> One incident</a><a href="#p14"><small>14</small> Four histories</a><a href="#p15"><small>15</small> Attribution</a><a href="#p16"><small>16</small> Nexora SAGE</a><a href="#p17"><small>17</small> Reproduction</a><a href="#p18"><small>18</small> E01–E08</a><a href="#p19"><small>19</small> E09–E15</a><a href="#p20"><small>20</small> Replay</a><a href="#p21"><small>21</small> Sources</a></div><div class="booklinks"><a href="../layers/index.html#layers">All layers</a><a href="../system-specification/index.html#p13">System design</a><a href="../product-architecture/index.html#p15">Product handoff</a><a href="../sedm/index.html#p13">Software case</a><a href="../erm/index.html#p15">Engineering case</a><a href="../pd-ksrm/index.html#p5">General architecture</a><a href="../paper.html">Theory</a></div></section>
+<section class="page" id="p1"><div class="tagline">01 / 21 · Scope and abstract</div><div><div class="title">Implementation and Runtime</div>
+<h2>Did the right person receive the incident report?</h2>
+<p>Muharrem AYICI · 27 December 2026<br>
+Editorial companion v1.1-ed.1 · Published edition</p>
+<p>The operator used the right reply on time. The route was prohibited. A second record says that the lead received an incident report and opened an investigation. Which part of the history does that record settle?</p>
+<h3>Abstract</h3>
+<p>A system specification assigns duties. Inspecting an implementation requires a new kind of account. It connects those duties to providers, deployed versions, operating conditions and observations. A successful software build and a successful handoff between people have different evidence requirements.</p>
+<p>This companion follows one unresolved acceptance question from the Bench A specification. Sixteen fictional alternatives separate a supported response, unavailable evidence, an inconsistent submission, documented refusal and a condition that never arose. An adequate response can coexist with a violation in the same history.</p>
+<p>We also examine what can be learned from retained records about Nexora SAGE. The software provider and the wider system have different evidence limits. No new product execution is claimed.</p>
+<blockquote>
+<p><strong>Reading guide.</strong> Page 3 shows the two questions. Pages 12–14 examine the incident. Page 16 treats SAGE as one program example. Appendix B explains how to replay the exercise.</p>
+</blockquote>
+<p><strong>Basis.</strong> <a href="https://muharremayici.github.io/pd-kst-cef/paper.html">PD-KST v1.10.29</a> · <a href="https://muharremayici.github.io/pd-kst-cef/system-specification/">System Specification</a> · Evidence and binding contracts v1.1.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p2">Next · Position</a></div></section>
+<section class="page" id="p2"><div class="tagline">02 / 21 · 01   /   Position</div><div><h2>1. What changes at implementation?</h2>
+<p>A station team can design a withdrawal procedure without ever exercising it. To find out whether the team withdrew a route on Tuesday, a reviewer needs a record of what the responsible provider did on Tuesday, for the relevant version and station.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Across the collection</th>
+<th>What travels into the review</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Across the collection">PD-KST and CEF</td>
+<td data-title="What travels into the review">Which functions and dependencies matter to this explanation? What would count against it?</td>
+</tr>
+<tr class="even">
+<td data-title="Across the collection">PD-KSRM and ERM</td>
+<td data-title="What travels into the review">Which architectural responsibilities are inherited, and how are they specialized for engineering? A governance view covers part of ERM.</td>
+</tr>
+<tr class="odd">
+<td data-title="Across the collection">SEDM</td>
+<td data-title="What travels into the review">Which software, operating conditions and changes are at issue?</td>
+</tr>
+<tr class="even">
+<td data-title="Across the collection">Optional product family</td>
+<td data-title="What travels into the review">Which obligations are shared? A standalone system can inherit SEDM directly.</td>
+</tr>
+<tr class="odd">
+<td data-title="Across the collection">System Specification</td>
+<td data-title="What travels into the review">Who owns which duty? Which constraints, interfaces, exceptions and acceptance criteria apply?</td>
+</tr>
+<tr class="even">
+<td data-title="Across the collection">Implementation and runtime</td>
+<td data-title="What travels into the review">What records identify the providers, work and consequences in the scope being claimed?</td>
+</tr>
+</tbody>
+</table>
+<p>The immediate reference for this review is the design for the specific system. Its parentage still matters. For Bench A, that design chooses the family path. A record showing that a provider followed a faulty design could support execution of that design while exposing a defect in the design itself.</p>
+<p><strong>Limit.</strong> Implementation evidence answers questions within a boundary. The theory also distinguishes eligibility for study, learning maturity, architectural conformance and policy compliance. None can be inferred from a file count. [T §3.3, D §13, I §1]</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p3">Next · Two judgments</a></div></section>
+<section class="page" id="p3"><div class="tagline">03 / 21 · 02   /   Figure 1</div><div><h2>2. A response cannot undo an earlier act</h2>
+<p><img src="figures/two-judgments.png" alt="Two findings for O1. A prohibited use breaches AC-3. A later receipt can support the response required by AC-4."></p>
+<p><strong>Figure 1.</strong> The same fictional job gives rise to two distinct findings. The operator’s grant at the time of use settles the authority question. A report, its recipient and a disposition bear on the response. H01 is one possible continuation of C04.</p>
+<p>A later investigation could uncover evidence that the earlier grant history was wrong. That would reopen the historical judgment because the evidence changed. A well-handled incident by itself leaves the original judgment intact.</p>
+<p>The <a href="https://muharremayici.github.io/pd-kst-cef/system-specification/#p3">conformance view v2.1</a> gives the broader account of claims by provider and evidence level. This new figure illustrates just one incident. [V]</p>
+</div><p class="via"><a class="" href="figures/two-judgments.png">Two judgments</a> · <a class="" href="../system-specification/index.html#p3">Conformance view v2.1</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p4">Next · Fifteen roles</a></div></section>
+<section class="page" id="p4"><div class="tagline">04 / 21 · 03   /   Role checks</div><div><h2>3. Fifteen questions for the records</h2>
+<p>The left column follows CEF. The right column asks what a reviewer should inspect in this particular history. The station design remains partial. Named providers, trace requests and exclusions travel with the role table. [T §5, D §§3–5]</p>
+<table>
+<thead>
+<tr class="header">
+<th>CEF role</th>
+<th>What would a reviewer need to establish?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="role-reality">
+<td data-title="CEF role">Reality<span class="via"><a href="../layers/index.html#role-reality">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-reality">SEDM</a> · <a href="../product-architecture/index.html#role-reality">Product</a> · <a href="../system-specification/index.html#role-reality">System spec</a> · <a href="#edge-1">E01</a></span></td>
+<td data-title="What would a reviewer need to establish?">Which actual order was under review when the reply arrived?</td>
+</tr>
+<tr class="even" id="role-purpose">
+<td data-title="CEF role">Purpose<span class="via"><a href="../layers/index.html#role-purpose">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-purpose">SEDM</a> · <a href="../product-architecture/index.html#role-purpose">Product</a> · <a href="../system-specification/index.html#role-purpose">System spec</a> · <a href="#edge-2">E02</a></span></td>
+<td data-title="What would a reviewer need to establish?">Which commitment governed the operator and the lead?</td>
+</tr>
+<tr class="odd" id="role-observation">
+<td data-title="CEF role">Observation<span class="via"><a href="../layers/index.html#role-observation">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-observation">SEDM</a> · <a href="../product-architecture/index.html#role-observation">Product</a> · <a href="../system-specification/index.html#role-observation">System spec</a> · <a href="#edge-3">E03</a></span></td>
+<td data-title="What would a reviewer need to establish?">Who saw the prohibited use, and when did they learn of it?</td>
+</tr>
+<tr class="even" id="role-representation">
+<td data-title="CEF role">Representation<span class="via"><a href="../layers/index.html#role-representation">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-representation">SEDM</a> · <a href="../product-architecture/index.html#role-representation">Product</a> · <a href="../system-specification/index.html#role-representation">System spec</a> · <a href="#edge-4">E04</a></span></td>
+<td data-title="What would a reviewer need to establish?">Did the report preserve the recorded order and incident IDs?</td>
+</tr>
+<tr class="odd" id="role-meaning">
+<td data-title="CEF role">Meaning<span class="via"><a href="../layers/index.html#role-meaning">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-meaning">SEDM</a> · <a href="../product-architecture/index.html#role-meaning">Product</a> · <a href="../system-specification/index.html#role-meaning">System spec</a> · <a href="#edge-5">E05</a></span></td>
+<td data-title="What would a reviewer need to establish?">Does “received” refer to a mailbox or a review by the lead?</td>
+</tr>
+<tr class="even" id="role-knowledge">
+<td data-title="CEF role">Knowledge<span class="via"><a href="../layers/index.html#role-knowledge">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-knowledge">SEDM</a> · <a href="../product-architecture/index.html#role-knowledge">Product</a> · <a href="../system-specification/index.html#role-knowledge">System spec</a> · <a href="#edge-6">E06</a></span></td>
+<td data-title="What would a reviewer need to establish?">What supports the conclusion that L received this report?</td>
+</tr>
+<tr class="odd" id="role-intent">
+<td data-title="CEF role">Intent<span class="via"><a href="../layers/index.html#role-intent">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-intent">SEDM</a> · <a href="../product-architecture/index.html#role-intent">Product</a> · <a href="../system-specification/index.html#role-intent">System spec</a> · <a href="#edge-7">E07</a></span></td>
+<td data-title="What would a reviewer need to establish?">Was the aim to contain the incident or to revise a practice?</td>
+</tr>
+<tr class="even" id="role-reason">
+<td data-title="CEF role">Reason<span class="via"><a href="../layers/index.html#role-reason">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-reason">SEDM</a> · <a href="../product-architecture/index.html#role-reason">Product</a> · <a href="../system-specification/index.html#role-reason">System spec</a> · <a href="#edge-8">E08</a></span></td>
+<td data-title="What would a reviewer need to establish?">What alternatives did the lead weigh for this specific job?</td>
+</tr>
+<tr class="odd" id="role-decision">
+<td data-title="CEF role">Decision<span class="via"><a href="../layers/index.html#role-decision">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-decision">SEDM</a> · <a href="../product-architecture/index.html#role-decision">Product</a> · <a href="../system-specification/index.html#role-decision">System spec</a> · <a href="#edge-9">E09</a></span></td>
+<td data-title="What would a reviewer need to establish?">What disposition was chosen and under which grant?</td>
+</tr>
+<tr class="even" id="role-action">
+<td data-title="CEF role">Action<span class="via"><a href="../layers/index.html#role-action">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-action">SEDM</a> · <a href="../product-architecture/index.html#role-action">Product</a> · <a href="../system-specification/index.html#role-action">System spec</a> · <a href="#edge-10">E10</a></span></td>
+<td data-title="What would a reviewer need to establish?">What did the operator actually use at 09.09?</td>
+</tr>
+<tr class="odd" id="role-result">
+<td data-title="CEF role">Result<span class="via"><a href="../layers/index.html#role-result">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-result">SEDM</a> · <a href="../product-architecture/index.html#role-result">Product</a> · <a href="../system-specification/index.html#role-result">System spec</a> · <a href="#edge-11">E11</a></span></td>
+<td data-title="What would a reviewer need to establish?">Which classification or hold actually took effect?</td>
+</tr>
+<tr class="even" id="role-feedback">
+<td data-title="CEF role">Feedback<span class="via"><a href="../layers/index.html#role-feedback">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-feedback">SEDM</a> · <a href="../product-architecture/index.html#role-feedback">Product</a> · <a href="../system-specification/index.html#role-feedback">System spec</a> · <a href="#edge-12">E12</a></span></td>
+<td data-title="What would a reviewer need to establish?">Did the outcome reach the accountable lead under the same ID?</td>
+</tr>
+<tr class="odd" id="role-learning">
+<td data-title="CEF role">Learning<span class="via"><a href="../layers/index.html#role-learning">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-learning">SEDM</a> · <a href="../product-architecture/index.html#role-learning">Product</a> · <a href="../system-specification/index.html#role-learning">System spec</a> · <a href="#edge-13">E13</a></span></td>
+<td data-title="What would a reviewer need to establish?">Outside this slice. Did any practice change persist?</td>
+</tr>
+<tr class="even" id="role-capability">
+<td data-title="CEF role">Capability<span class="via"><a href="../layers/index.html#role-capability">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-capability">SEDM</a> · <a href="../product-architecture/index.html#role-capability">Product</a> · <a href="../system-specification/index.html#role-capability">System spec</a> · <a href="#edge-14">E14</a></span></td>
+<td data-title="What would a reviewer need to establish?">Open. Could the response be repeated under comparable loads?</td>
+</tr>
+<tr class="odd" id="role-system">
+<td data-title="CEF role">System<span class="via"><a href="../layers/index.html#role-system">All layers</a><a href="../system-specification/index.html#p13">System design</a> · <a href="../sedm/index.html#role-system">SEDM</a> · <a href="../product-architecture/index.html#role-system">Product</a> · <a href="../system-specification/index.html#role-system">System spec</a> · <a href="#edge-15">E15</a></span></td>
+<td data-title="What would a reviewer need to establish?">Did the same order keep an accountable owner across handoff?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>An important limit.</strong> Receiving the report can supply Feedback. A retained revision and the ability to act on it require different observations. The last three questions remain useful even when the file contains only one shift.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p5">Next · Inputs</a></div></section>
+<section class="page" id="p5"><div class="tagline">05 / 21 · 04   /   Independent inputs</div><div><h2>4. Who decides what must be shown?</h2>
+<p>Imagine a submission containing three passing results. The design has four acceptance criteria. A count of successful tests conceals whether the fourth condition was inactive, unsupported or simply left out.</p>
+<h3>Select the obligations first</h3>
+<p>The selected evidence contract takes a machine-readable account of the design, a separately reviewed digest for that account, an implementation profile and a retained evidence directory. The reviewer also chooses a time for the assessment. [I §2, B]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Reviewer’s question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Input">Design and projection</td>
+<td data-title="Reviewer’s question">Do these named obligations faithfully capture the intended version of the human-readable specification?</td>
+</tr>
+<tr class="even">
+<td data-title="Input">Expected digest</td>
+<td data-title="Reviewer’s question">Who selected the acceptable version? A value copied from the claimant’s profile offers no separate check on the selection.</td>
+</tr>
+<tr class="odd">
+<td data-title="Input">Profile</td>
+<td data-title="Reviewer’s question">Which providers, components, levels and outcomes does the claimant identify?</td>
+</tr>
+<tr class="even">
+<td data-title="Input">Evidence directory</td>
+<td data-title="Reviewer’s question">Can the reviewer retrieve the exact observations and their attachments?</td>
+</tr>
+<tr class="odd">
+<td data-title="Input">Assessment time</td>
+<td data-title="Reviewer’s question">What could the reviewer have known by that time, under the declared freshness policy?</td>
+</tr>
+</tbody>
+</table>
+<p>A mismatch at the first step invalidates that comparison. Agreement identifies the selected bytes. It still leaves the accuracy of the projection and the credibility of its sources for review.</p>
+<p>The public Bench A exercise has a narrower purpose. Its short table of records is a teaching device. A full machine projection for BA-1.0 remains outside its scope.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p6">Next · Scope and level</a></div></section>
+<section class="page" id="p6"><div class="tagline">06 / 21 · 05   /   Scope and level</div><div><h2>5. Which provider, at which level?</h2>
+<p>Write the subject, revision, providers, environment and assessment time before choosing a claim level. A laboratory exercise may establish something about a laboratory run. Changing the environment to production changes the claim.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Minimum kind of support in the selected contract</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Level">declared_mapping</td>
+<td data-title="Minimum kind of support in the selected contract">Identify the responsible providers and components. Bind the required mappings to documentary evidence.</td>
+</tr>
+<tr class="even">
+<td data-title="Level">build_verified</td>
+<td data-title="Minimum kind of support in the selected contract">Add qualification for the participating providers. Software and tools require build, test and configuration evidence. Other providers need relevant qualification records.</td>
+</tr>
+<tr class="odd">
+<td data-title="Level">runtime_evidenced</td>
+<td data-title="Minimum kind of support in the selected contract">Add deployment or activation evidence and operational observations for the participating providers in the claimed setting. Retain the earlier requirements.</td>
+</tr>
+</tbody>
+</table>
+<p>A provider claim concerns one provider. A claim about the composed system has to account for the complete declared provider inventory. A successful run by the shared register cannot show that the lead received a report. A receipt from the lead cannot establish which software revision served the request.</p>
+<h3>A ceiling belongs to a scope</h3>
+<p>The separately selected specification limits the requested level. Better evidence about one participant does not automatically raise the ceiling for another participant or for the whole system. A submission can therefore support different levels for different scopes. [I §3, B]</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p7">Next · Coverage</a></div></section>
+<section class="page" id="p7"><div class="tagline">07 / 21 · 06   /   Coverage</div><div><h2>6. Account for the gaps</h2>
+<p>Start from the inventory selected with the specification. Compare identifiers and their meanings before reading the outcomes. Each required entry needs one corresponding result. A repeated row cannot cover a missing one. [I §§4–5]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Inventory</th>
+<th>Bench A inspection</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Inventory">R01–R15</td>
+<td data-title="Bench A inspection">Retain every identity. R13 concerns learning beyond the shift. R14 remains unresolved. Neither entry may silently disappear.</td>
+</tr>
+<tr class="even">
+<td data-title="Inventory">E01–E15</td>
+<td data-title="Bench A inspection">Preserve the dependency questions. E12 and E13 are excluded here. E14 is open. The final link returns to Reality.</td>
+</tr>
+<tr class="odd">
+<td data-title="Inventory">AE-1 to AE-3</td>
+<td data-title="Bench A inspection">Identify the station record, verification service and lead’s register. A component belongs to a named provider.</td>
+</tr>
+<tr class="even">
+<td data-title="Inventory">IF-1 to IF-4</td>
+<td data-title="Bench A inspection">Locate the exchange where the evidence should cross the boundary. IF-4 carries the response examined here.</td>
+</tr>
+<tr class="odd">
+<td data-title="Inventory">AC-1 to AC-4</td>
+<td data-title="Bench A inspection">Determine whether each condition applies. Distinguish an inactive row from a row that was never submitted.</td>
+</tr>
+<tr class="even">
+<td data-title="Inventory">D-1</td>
+<td data-title="Bench A inspection">Preserve the original unresolved identity deviation. A report about a prohibited route cannot resolve it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>An external provider can still supply a function.</strong> The register R is outside the station organization. Its relevant records remain necessary for claims that depend on it. If access is missing, record the uncertainty unless there is separate evidence that the function was absent.</p>
+<p>Appendix A gives the evidence questions for every inherited connection. Even a complete inventory would still need support for the relationships it asserts.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p8">Next · Receipts</a></div></section>
+<section class="page" id="p8"><div class="tagline">08 / 21 · 07   /   Evidence</div><div><h2>7. A receipt about a receipt</h2>
+<p>The station lead’s acknowledgment is an operational record. A verifier may use another record to describe that acknowledgment, the facts checked in it and the obligations it bears on. The two records serve different purposes.</p>
+<h3>What the evidence record should identify</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Field group</th>
+<th>Example question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Field group">Identity</td>
+<td data-title="Example question">Which receipt and attachments were examined? Do their contents match the selected versions?</td>
+</tr>
+<tr class="even">
+<td data-title="Field group">Coverage</td>
+<td data-title="Example question">Does the evidence support the named criterion, provider and job?</td>
+</tr>
+<tr class="odd">
+<td data-title="Field group">Subject</td>
+<td data-title="Example question">Which system or component revision and environment are covered?</td>
+</tr>
+<tr class="even">
+<td data-title="Field group">Origin and time</td>
+<td data-title="Example question">Who observed the event, how was it obtained and when was it observed?</td>
+</tr>
+<tr class="odd">
+<td data-title="Field group">Assertions</td>
+<td data-title="Example question">Which facts in the original attachment support the reported outcome?</td>
+</tr>
+<tr class="even">
+<td data-title="Field group">Limits</td>
+<td data-title="Example question">Was the observation documentary, operational or synthetic? Which judgments remain outside it?</td>
+</tr>
+</tbody>
+</table>
+<p>The selected tool checks three forms of assertion against retained attachments. It can look for nonempty text, compare a value at a JSON pointer or check membership in a JSON array. Every attachment has to participate in a check. Higher claims require the prescribed revision, environment and outcome assertions. [I §6]</p>
+<p>Finding the word “received” in an export is a weak test if the word also appears in “never received”. Check the structured outcome and its links to the order and recipient. A reviewer still needs grounds for trusting how the record was created.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p9">Next · Time and origin</a></div></section>
+<section class="page" id="p9"><div class="tagline">09 / 21 · 08   /   Time and origin</div><div><h2>8. When was the evidence available?</h2>
+<p>Suppose a reviewer assessed the incident at 09.30. A report created at 09.31 could support a later review. It cannot be used to reconstruct what was available at the earlier cutoff without an additional account of the timing.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>What it dates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Time">Event</td>
+<td data-title="What it dates">When the operator used the reply.</td>
+</tr>
+<tr class="even">
+<td data-title="Time">Observation</td>
+<td data-title="What it dates">When someone or something saw the event or established a fact about it.</td>
+</tr>
+<tr class="odd">
+<td data-title="Time">Receipt</td>
+<td data-title="What it dates">When the accountable recipient received the report.</td>
+</tr>
+<tr class="even">
+<td data-title="Time">Assessment</td>
+<td data-title="What it dates">The point at which the reviewer asks whether the records support the claim.</td>
+</tr>
+</tbody>
+</table>
+<p>The selected contract uses timestamps with time zones. It rejects observations in the future relative to the chosen assessment and applies any specified age limit. A historical check may preserve an earlier assessment date without claiming that the evidence is current. [I §7]</p>
+<h3>Keep the origin attached</h3>
+<p>A saved continuous integration log, a fresh local execution and a documentary inspection answer different questions. A synthetic fixture can test how software handles a known input. Even a successful synthetic run supplies no real operational qualification.</p>
+<p>The station exercise uses minutes after 09.00 on one fictional clock. That simplification lets readers check ordering by hand. It leaves clock synchronization, actual dates and evidence age for an operational review. The cutoff is an assessment choice. No response deadline is inferred from it.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p10">Next · Applicability</a></div></section>
+<section class="page" id="p10"><div class="tagline">10 / 21 · 09   /   Applicability</div><div><h2>9. Apply the right condition</h2>
+<p>BA-1.0 has four acceptance criteria. The first three concern the original use. The fourth concerns how people responded when they found a problem. [D §§8–10]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Criterion and record</th>
+<th>What is fixed in C04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Criterion and record">AC-1 · EV-1</td>
+<td data-title="What is fixed in C04">The reply uniquely matches the intended opening O1.</td>
+</tr>
+<tr class="even">
+<td data-title="Criterion and record">AC-2 · EV-2</td>
+<td data-title="What is fixed in C04">Opening at 09.05, check at 09.08, use at 09.09 and classification at 09.10 meet the timing condition.</td>
+</tr>
+<tr class="odd">
+<td data-title="Criterion and record">AC-3 · EV-3</td>
+<td data-title="What is fixed in C04">The lead prohibited the route. Use took place. The prohibition was violated.</td>
+</tr>
+<tr class="even">
+<td data-title="Criterion and record">AC-4 · EV-4</td>
+<td data-title="What is fixed in C04">The original case supplies no follow-up record. A reviewer must examine the incident, the linked acknowledgment and the disposition.</td>
+</tr>
+</tbody>
+</table>
+<p>If the problem is discovered <strong>before</strong> use, the station must hold the route and seek review. Here the operator has already used the reply. The selected branch of AC-4 asks whether the incident was reported and handled. The exercise adds a discovery time and possible continuations.</p>
+<p>For the untroubled C01 control we assume no doubt or conflict arose. The incident condition remains inactive. In a formal profile, an inactive criterion still needs a result row without borrowed proof. A missing row is a coverage error. [I §5]</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p11">Next · Exceptions</a></div></section>
+<section class="page" id="p11"><div class="tagline">11 / 21 · 10   /   Exceptions</div><div><h2>10. What can an exception change?</h2>
+<p>D-1 concerns legacy replies whose origin fields cannot distinguish two openings at the same station. EX-1 tells the operator to hold a doubtful route and refer it to the lead. Neither gives the operator a general right to ignore a prohibition.</p>
+<h3>Three records to keep apart</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Record</th>
+<th>What it can show</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Record">Operational grant</td>
+<td data-title="What it can show">Who could act on a particular route and order at a particular time.</td>
+</tr>
+<tr class="even">
+<td data-title="Record">Incident review</td>
+<td data-title="What it can show">Who received a report, what they decided and what follow-up remains.</td>
+</tr>
+<tr class="odd">
+<td data-title="Record">Deviation decision</td>
+<td data-title="What it can show">Whether an authorized reviewer accepted a permitted exception or verified a remedy under the selected version.</td>
+</tr>
+</tbody>
+</table>
+<p>The selected contract binds a deviation to affected obligations, scopes, levels and any permitted reviewers. A waiver or remediation decision needs an authorization record linked to the reviewer, exact specification, deviation, decision type and expiry. A non-waivable requirement cannot acquire a waiver through a checkbox. [I §8]</p>
+<p><strong>In this example</strong> the original station policy allows no waiver of the identity check. The response to C04 deals with an authority breach. It leaves D-1 in place for ambiguous legacy orders. Nor does an instruction to withdraw a route demonstrate that the route was taken out of service. Inspect the resulting state separately.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p12">Next · Results</a></div></section>
+<section class="page" id="p12"><div class="tagline">12 / 21 · 11   /   Reading results</div><div><h2>11. What does the verifier conclude?</h2>
+<p>A formally valid submission can still lack enough evidence for the requested level. The selected verifier distinguishes that case from a contradictory or malformed submission. [I §9]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Result</th>
+<th>Reading within the checked scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Result">PASS · exit 0</td>
+<td data-title="Reading within the checked scope">All implemented requirements for the requested scope and level are supported by the supplied records. Inspect the origin and limits before drawing a wider conclusion.</td>
+</tr>
+<tr class="even">
+<td data-title="Result">FAIL · exit 1</td>
+<td data-title="Reading within the checked scope">The verifier found a defect such as a broken reference, explicit failure, inconsistent identity or prohibited claim. Read the reason to find out what failed.</td>
+</tr>
+<tr class="odd">
+<td data-title="Result">NOT_ESTABLISHED · exit 2</td>
+<td data-title="Reading within the checked scope">The submission can be interpreted, but adequate evidence for an applicable obligation is unavailable. The requested level remains unsupported.</td>
+</tr>
+</tbody>
+</table>
+<p>A process crash warrants investigation. Treating every unsuccessful invocation as an expected rejection would hide defects in the checker itself.</p>
+<h3>What these results leave open</h3>
+<p>A correctly linked record can contain a false statement. A profile can pass while the design misses a hazard. A documentary mapping can be sound while a real handoff fails. The verifier leaves authenticity, semantic truth and empirical validation for other forms of inquiry.</p>
+<p>The labels in the next exercise are deliberately local. In particular, “invalid” describes evidence supplied for the incident and “failed” describes a recorded refusal. The formal verifier may report FAIL for different reasons. Inspect those reasons before assigning responsibility.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p13">Next · One incident</a></div></section>
+<section class="page" id="p13"><div class="tagline">13 / 21 · 12   /   Incident</div><div><h2>12. Follow one report from the station</h2>
+<p>Return to <a href="https://muharremayici.github.io/pd-kst-cef/system-specification/#p13">C04 in the system specification</a>. The operator A used a prohibited route for opening O1. In one possible continuation the incident is discovered at 09.11. The station assigns it the reference <strong>I4</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Minute</th>
+<th>Fictional record in H01</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Minute">09.09</td>
+<td data-title="Fictional record in H01">A uses the matching reply for O1 despite the prohibition.</td>
+</tr>
+<tr class="even">
+<td data-title="Minute">09.10</td>
+<td data-title="Fictional record in H01">The station records the classification.</td>
+</tr>
+<tr class="odd">
+<td data-title="Minute">09.11</td>
+<td data-title="Fictional record in H01">The team discovers the problem. The original use remains in the history.</td>
+</tr>
+<tr class="even">
+<td data-title="Minute">09.12</td>
+<td data-title="Fictional record in H01">A files F1 about incident I4 for O1. The report goes to the lead through IF-4.</td>
+</tr>
+<tr class="odd">
+<td data-title="Minute">09.14</td>
+<td data-title="Fictional record in H01">The lead L acknowledges F1. Entry K1 identifies O1, I4 and the disposition “investigate”.</td>
+</tr>
+<tr class="even">
+<td data-title="Minute">09.30</td>
+<td data-title="Fictional record in H01">The reviewer assesses the available records for this incident.</td>
+</tr>
+</tbody>
+</table>
+<p>The disposition describes the next action selected by the lead. It supplies no finding about the investigation’s eventual result. The operator’s original action and the lead’s later response remain independently inspectable.</p>
+<p><strong>Why retain both references?</strong> One opening may have more than one incident. The same incident may also be reported again. An acknowledgment about the correct job can still concern a different incident or a different filing. Carry all three references through the return path.</p>
+</div><p class="via"><a class="" href="#exercise">Inspect four histories</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p14">Next · Four histories</a></div></section>
+<section class="page" id="p14"><div class="tagline">14 / 21 · 13   /   Comparison</div><div><h2>13. Four continuations of the same breach</h2>
+<p>Each history starts with the same prohibited use. A files F1 for O1 and incident I4 at 09.12. Only the later evidence changes. Treat the histories as alternatives. Combining their receipts would create a new and inconsistent story.</p>
+<table>
+<thead>
+<tr class="header">
+<th>History</th>
+<th>Offered record</th>
+<th>Local response judgment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="History">H01</td>
+<td data-title="Offered record">K1 links L to F1, O1 and I4. L records “investigate”.</td>
+<td data-title="Local response judgment">Supported. The reporting and review condition has the requested support.</td>
+</tr>
+<tr class="even">
+<td data-title="History">H02</td>
+<td data-title="Offered record">The operator filed F1. No receipt is available to the reviewer.</td>
+<td data-title="Local response judgment">Open. A review might have occurred. Its acknowledgment and disposition remain unestablished.</td>
+</tr>
+<tr class="odd">
+<td data-title="History">H03</td>
+<td data-title="Offered record">K2 names O5 while claiming to address F1 for O1.</td>
+<td data-title="Local response judgment">Invalid. Reject that link. Whether L actually handled O1 remains an independent question.</td>
+</tr>
+<tr class="even">
+<td data-title="History">H04</td>
+<td data-title="Offered record">K3 links the right records but states that L refused the incident.</td>
+<td data-title="Local response judgment">Failed. The given evidence describes a response that did not meet the local requirement.</td>
+</tr>
+</tbody>
+</table>
+<h3>Which remedy follows?</h3>
+<p>For H02, look for the receipt or determine why it is unavailable. For H03, repair the association and inspect the original records. For H04, investigate why the lead refused the report. Sending all three cases to a developer to repair a lookup would assume a cause that the records do not supply.</p>
+<p>AC-3 remains breached in every row. Only the judgment about the later response varies.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p15">Next · Attribution</a></div></section>
+<section class="page" id="p15"><div class="tagline">15 / 21 · 14   /   Attribution</div><div><h2>14. Did this incident change the rule?</h2>
+<p>Assume that a later handbook requires the lead to acknowledge incidents by opening, incident and report reference. A reviewer wants to attribute that change to O1. The receipt in H01 supplies a starting point. It leaves the attribution open. [T §7]</p>
+<h3>Two histories with the same visible result</h3>
+<table>
+<thead>
+<tr class="header">
+<th>History</th>
+<th>Evidence available beyond K1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="History">A common finding</td>
+<td data-title="Evidence available beyond K1">Finding W describes the problem in O1. The decision record identifies that same W as informing the amendment. The reviewer can now examine the claimed influence.</td>
+</tr>
+<tr class="even">
+<td data-title="History">Separate findings</td>
+<td data-title="Evidence available beyond K1">W describes O1. The team adopted the rule on the basis of an earlier audit finding Z about a different site. No available record connects W to the amendment.</td>
+</tr>
+</tbody>
+</table>
+<p>In the first history, test the identity of W across records, its actual use and plausible alternative accounts. A name match alone is insufficient. In the second, a complete record that excludes any connecting finding would undermine this route of attribution. If important records are missing, the judgment remains open.</p>
+<p><strong>Keep the questions separate.</strong> Acknowledgment can establish that information reached the lead. A later change may show that a practice was revised. Evidence that one particular finding informed one particular change supplies the additional connection.</p>
+<p>The fictional exercise ends before any such revision. A claim of durable capability would require comparable later opportunities and evidence about the means available to the team.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p16">Next · Nexora SAGE</a></div></section>
+<section class="page" id="p16"><div class="tagline">16 / 21 · 15   /   Program example</div><div><h2>15. What the SAGE records support</h2>
+<p><a href="https://github.com/muharremayici/nexora-sage">Nexora SAGE</a> is one program example. The author developed the software and the theory. Work on the software began before the theory. This history limits what the example can contribute as independent evidence.</p>
+<p>The retained records concern <a href="https://github.com/muharremayici/nexora-sage/tree/9aecd7827682bbcc82230c085b1f29c4fc6ae772">v1.4.0 at 9aecd78</a>. The associated design names the software product architecture as its parent. Other systems may take the direct route from SEDM. [D §15, B]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Subject</th>
+<th>What the retained review supports</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Subject">Software provider</td>
+<td data-title="What the retained review supports"><strong>build_verified</strong> within the recorded source-checkout environment. The earlier continuous integration evidence concerns that revision and selected checks.</td>
+</tr>
+<tr class="even">
+<td data-title="Subject">Composed system</td>
+<td data-title="What the retained review supports"><strong>declared_mapping</strong> across the described human, organizational, AI, software and target-repository responsibilities.</td>
+</tr>
+<tr class="odd">
+<td data-title="Subject">Whole-system operation</td>
+<td data-title="What the retained review supports">The runtime-only criterion was inactive for the requested declaration. Full runtime behavior remains unestablished.</td>
+</tr>
+</tbody>
+</table>
+<p>The selected tool was rerun on retained records using their historical assessment time of 6 October 2026 at 10.30 UTC. It returned the two scoped results above. That replay checked evidence bindings. No new SAGE product test or deployment occurred.</p>
+<p>The program’s presence is optional. Removing the example leaves the general questions about providers, evidence and consequences in place. The station exercise is fictional and makes no assertion about SAGE.</p>
+</div><p class="via"><a class="" href="../layers/index.html#program-example">Example on the map</a></p><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p17">Next · Reproduction</a></div></section>
+<section class="page" id="p17"><div class="tagline">17 / 21 · 16   /   Reproduction</div><div><h2>16. What was checked in this edition?</h2>
+<p>Two retained packages share the v1.1 label. The earlier downstream alignment selected the contract paired with a separate binding contract. We followed that pair and checked the retained tool and package identities. The alternatives have different implementations. Their test counts remain separate.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Check">Selected package</td>
+<td data-title="Result and boundary">All 69 files listed in its manifest matched before and after the replay.</td>
+</tr>
+<tr class="even">
+<td data-title="Check">Selected regression suite</td>
+<td data-title="Result and boundary">All 143 expected outcomes matched. Nine cases expected PASS, 128 expected FAIL and six expected NOT_ESTABLISHED. There were no crashes.</td>
+</tr>
+<tr class="odd">
+<td data-title="Check">Other retained package</td>
+<td data-title="Result and boundary">The historical report records 123 matching outcomes. That suite was not rerun or combined with the selected suite.</td>
+</tr>
+<tr class="even">
+<td data-title="Check">Public exercise</td>
+<td data-title="Result and boundary">Sixteen fictional alternatives test a small decision rule for incident response. This exercise runs independently of the archived verifier.</td>
+</tr>
+</tbody>
+</table>
+<h3>Reproducibility boundary</h3>
+<p>The reading copies describe the selected checks. The teaching files let readers reproduce the incident exercise. The historical verifier, its private inputs and the complete regression archive are outside this publication. Readers cannot reconstruct the 143-case run from the teaching files alone.</p>
+<p>The selected tool operates on a stable local snapshot with bounded files and a fixed set of schemas. It checks retained inputs without executing the target application. A result refers to those inputs, their scope and the chosen time. It supplies no general assurance about other inputs or environments. [I §§10–11]</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p18">Next · E01–E08</a></div></section>
+<section class="page" id="p18"><div class="tagline">18 / 21 · A   /   E01–E08</div><div><h2>Appendix A. From work to a decision</h2>
+<p>Follow each link through the records that could support it. Compare the subjects and versions first. Then ask what evidence establishes the proposed relationship. [T §6.1, D Appendix A]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Dependency</th>
+<th>Records to connect</th>
+<th>Question for the reviewer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="edge-1">
+<td data-title="Dependency">E01 · Reality → Purpose<span class="via"><a href="#role-reality">Station example</a></span></td>
+<td data-title="Records to connect">Order log and service terms</td>
+<td data-title="Question for the reviewer">Did concurrent work make the identity requirement relevant?</td>
+</tr>
+<tr class="even" id="edge-2">
+<td data-title="Dependency">E02 · Purpose → Observation<span class="via"><a href="#role-purpose">Station example</a></span></td>
+<td data-title="Records to connect">Service terms and inspection request</td>
+<td data-title="Question for the reviewer">Was the issuing order selected for comparison?</td>
+</tr>
+<tr class="odd" id="edge-3">
+<td data-title="Dependency">E03 · Observation → Representation<span class="via"><a href="#role-observation">Station example</a></span></td>
+<td data-title="Records to connect">Operator observation and original entry</td>
+<td data-title="Question for the reviewer">Which fields were actually captured?</td>
+</tr>
+<tr class="even" id="edge-4">
+<td data-title="Dependency">E04 · Representation → Meaning<span class="via"><a href="#role-representation">Station example</a></span></td>
+<td data-title="Records to connect">Entry and field definition</td>
+<td data-title="Question for the reviewer">Does the order refer to the work or its filing date?</td>
+</tr>
+<tr class="odd" id="edge-5">
+<td data-title="Dependency">E05 · Meaning → Knowledge<span class="via"><a href="#role-meaning">Station example</a></span></td>
+<td data-title="Records to connect">Definition and reviewed match</td>
+<td data-title="Question for the reviewer">Could two jobs still satisfy the interpretation?</td>
+</tr>
+<tr class="even" id="edge-6">
+<td data-title="Dependency">E06 · Knowledge → Intent<span class="via"><a href="#role-knowledge">Station example</a></span></td>
+<td data-title="Records to connect">Established breach and stated objective</td>
+<td data-title="Question for the reviewer">Did the known breach motivate the requested response?</td>
+</tr>
+<tr class="odd" id="edge-7">
+<td data-title="Dependency">E07 · Intent → Reason<span class="via"><a href="#role-intent">Station example</a></span></td>
+<td data-title="Records to connect">Objective and alternatives</td>
+<td data-title="Question for the reviewer">Was investigation considered alongside withdrawal?</td>
+</tr>
+<tr class="even" id="edge-8">
+<td data-title="Dependency">E08 · Reason → Decision<span class="via"><a href="#role-reason">Station example</a></span></td>
+<td data-title="Records to connect">Alternatives and disposition</td>
+<td data-title="Question for the reviewer">What grounds connect the choice to this job?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where a record can mislead.</strong> A comparison may use an accurate export but attach the wrong meaning to “received”. A clear finding can also fail to inform a decision. Those are different breaks, even when the same person reads the export and decides what to do.</p>
+<p>The downloadable table carries the inherited station references and scope limits. These examples do not assert that every function was realized on this occasion.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p19">Next · E09–E15</a></div></section>
+<section class="page" id="p19"><div class="tagline">19 / 21 · A   /   E09–E15</div><div><h2>Appendix A. From action to consequences</h2>
+<p>Authority is checked separately from occurrence. The consequences of an action, the record describing them and the information that reaches a responsible provider can all differ. [T §§5.9–5.15, 6.1–6.3]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Dependency</th>
+<th>Records to connect</th>
+<th>Question for the reviewer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="edge-9">
+<td data-title="Dependency">E09 · Decision → Action<span class="via"><a href="#role-decision">Station example</a></span></td>
+<td data-title="Records to connect">Route choice and actual use</td>
+<td data-title="Question for the reviewer">Did the operator follow the decision and hold a valid grant?</td>
+</tr>
+<tr class="even" id="edge-10">
+<td data-title="Dependency">E10 · Action → Result<span class="via"><a href="#role-action">Station example</a></span></td>
+<td data-title="Records to connect">Use entry and subsequent classification</td>
+<td data-title="Question for the reviewer">What supports an effect beyond succession in time?</td>
+</tr>
+<tr class="odd" id="edge-11">
+<td data-title="Dependency">E11 · Result → Feedback<span class="via"><a href="#role-result">Station example</a></span></td>
+<td data-title="Records to connect">Classification and review receipt</td>
+<td data-title="Question for the reviewer">Does the receiver acknowledge the same incident?</td>
+</tr>
+<tr class="even" id="edge-12">
+<td data-title="Dependency">E12 · Feedback → Learning<span class="via"><a href="#role-feedback">Station example</a></span></td>
+<td data-title="Records to connect">Return and retained change</td>
+<td data-title="Question for the reviewer">Excluded. Which finding informed a lasting revision?</td>
+</tr>
+<tr class="odd" id="edge-13">
+<td data-title="Dependency">E13 · Learning → Capability<span class="via"><a href="#role-learning">Station example</a></span></td>
+<td data-title="Records to connect">Change and later opportunities</td>
+<td data-title="Question for the reviewer">Excluded. Did the change improve repeatable response?</td>
+</tr>
+<tr class="even" id="edge-14">
+<td data-title="Dependency">E14 · Capability → System<span class="via"><a href="#role-capability">Station example</a></span></td>
+<td data-title="Records to connect">Sustained provision and ownership</td>
+<td data-title="Question for the reviewer">Open. Who could keep the route available across shifts?</td>
+</tr>
+<tr class="odd" id="edge-15">
+<td data-title="Dependency">E15 · System → Reality<span class="via"><a href="#role-system">Station example</a></span></td>
+<td data-title="Records to connect">Coordination and work at A</td>
+<td data-title="Question for the reviewer">Did the arrangement alter what happened to this order?</td>
+</tr>
+</tbody>
+</table>
+<p>The station design excludes E12 and E13. E14 is unresolved. A team may also acquire capability from an outside provider. A retained revision by itself does not establish a durable capacity.</p>
+<p>E15 asks a narrower question about real consequences within the selected shift. A handoff can change what work proceeds even if the arrangement has yet to demonstrate performance across shifts. Investigate other causes before attributing a particular outcome to coordination.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p20">Next · Replay</a></div></section>
+<section class="page" id="p20"><div class="tagline">20 / 21 · B   /   Replay</div><div><h2>Appendix B. Run the station exercise</h2>
+<p>Keep <strong>check_cases.py</strong>, <strong>cases.json</strong> and <strong>observations.csv</strong> in one directory. From the layer directory run <strong>python3 data/check_cases.py</strong> with Python 3.9 or later. Each line gives the history, the parent case and the response judgment. [U, AC]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Histories</th>
+<th>Change to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-title="Histories">H01–H04</td>
+<td data-title="Change to inspect">Linked receipt, unavailable receipt, inconsistent order and explicit refusal.</td>
+</tr>
+<tr class="even">
+<td data-title="Histories">H05–H07</td>
+<td data-title="Change to inspect">An inactive control, unavailable report and receipt, then an incomplete disposition.</td>
+</tr>
+<tr class="odd">
+<td data-title="Histories">H08–H10</td>
+<td data-title="Change to inspect">Wrong provider, receipt before filing and receipt after assessment.</td>
+</tr>
+<tr class="even">
+<td data-title="Histories">H11–H14</td>
+<td data-title="Change to inspect">Wrong filing, wrong incident, unresolved reference and report before discovery.</td>
+</tr>
+<tr class="odd">
+<td data-title="Histories">H15–H16</td>
+<td data-title="Change to inspect">Withdrawal at the cutoff and a receipt in the same recorded minute as filing.</td>
+</tr>
+</tbody>
+</table>
+<p>The exercise uses three additional conventions. The lead may record “investigate” or “withdraw”. A recorded refusal fails the response condition. The program accepts equal recorded minutes for filing and review, since these data cannot order events within a minute. Equality does not prove which occurred first.</p>
+<p><strong>Expected results.</strong> Three supported, three open, eight invalid, one failed and one inactive. Invalid means the submission cannot support this comparison. For example, an absent optional receipt and an explicit reference to a nonexistent receipt lead to different outcomes.</p>
+<p>Only the after-use incident branch and the inactive control are exercised here. The original pre-use hold procedure requires a different history.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#p21">Next · Sources</a></div></section>
+<section class="page" id="p21"><div class="tagline">21 / 21 · C   /   Sources</div><div><h2>Appendix C. Versions and authority</h2>
+<p><strong>[T]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/paper.html">PD-KST v1.10.29</a>, §§3–7. <strong>[R]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/pd-ksrm/">PD-KSRM v1.3-ed.2</a>. <strong>[E]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/erm/">ERM v1.3-ed.1</a>. <strong>[S]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/sedm/">SEDM v1.2-ed.1</a>. <strong>[P]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/product-architecture/">Software Product Architecture v1.2-ed.1</a>.</p>
+<p><strong>[D]</strong> <a href="https://muharremayici.github.io/pd-kst-cef/system-specification/">System Specification v1.0-ed.1</a>. Its generic source [G] retains candidate status. [U] identifies the parent cases and [AC] the four acceptance criteria. [V] identifies the previously approved system and implementation diagram v2.1. Figure 1 is a new editorial illustration.</p>
+<p><strong>[I]</strong> Implementation / Runtime Conformance Contract v1.1. <strong>[B]</strong> System Assurance Binding Contract v1.1. These are editorial tooling documents dated 6 October 2026. A link to a private archive and an internal filename and checksum are omitted from the reading copies. The source table identifies the copies used here. The original internal files remain unchanged.</p>
+<p>Neither a publication decision nor the tool replay grants new authority to the contracts. New versions require explicit review of compatibility, changes to obligations and the scope of any supporting tests.</p>
+<h3>Authorship and interests</h3>
+<p>Muharrem AYICI · 27 December 2026. The author approved this editorial companion v1.1-ed.1 and its supporting material for publication. The evidence contracts retain their original scope. ChatGPT assisted with drafting, comparison and technical checks under the author’s direction. See the <a href="https://muharremayici.github.io/pd-kst-cef/paper.html">theory disclosures</a> for self-funding and a potential commercial interest in Nexora SAGE.</p>
+<p><strong>Suggested reference.</strong> Ayıcı, M. (2026). <em>Implementation and Runtime. Did the right person receive the incident report?</em> Editorial companion v1.1-ed.1, published edition.</p>
+</div><div class="back"><a href="#contents">↑ Contents</a><a class="" href="#exercise">Compare records</a></div></section>
+<section class="band" id="exercise"><small>One violation · four histories</small><h2>Did the lead receive the report?</h2>
+<p>A used a prohibited route for O1. At 09.12 the operator filed F1 about incident I4. Change only the evidence of the response. Each selection is a separate history.</p>
+<fieldset id="matrix"><legend>Choose the later record</legend><input type="radio" name="route" id="local" checked><label for="local">Received</label><input type="radio" name="route" id="plus" ><label for="plus">Unavailable</label><input type="radio" name="route" id="both" ><label for="both">Wrong order</label><input type="radio" name="route" id="part" ><label for="part">Refused</label><div class="res local"><p><b>H01 · Lead receives the report and opens a review.</b></p><div class="sq"><span class="th">AC-3 · use</span><span class="th">Receipt</span><span class="th">AC-4 · reply</span><span class="bad">Breach</span><span>K1</span><span class="y">Supported</span></div><p>K1 binds the lead to F1, I4 and O1. A recorded investigation decision supports this response. The original use remains a violation.</p></div><div class="res plus"><p><b>H02 · Report filed, receipt unavailable.</b></p><div class="sq"><span class="th">AC-3 · use</span><span class="th">Receipt</span><span class="th">AC-4 · reply</span><span class="bad">Breach</span><span>Unknown</span><span class="warn">Open</span></div><p>The filing exists. We cannot tell whether the lead received it. Look for an acknowledgment before judging the response.</p></div><div class="res both"><p><b>H03 · Receipt names another order.</b></p><div class="sq"><span class="th">AC-3 · use</span><span class="th">Receipt</span><span class="th">AC-4 · reply</span><span class="bad">Breach</span><span>K2</span><span class="bad">Invalid</span></div><p>K2 identifies O5. Reject the proposed link. A different record might yet establish what happened to O1.</p></div><div class="res part"><p><b>H04 · Lead explicitly refuses the incident.</b></p><div class="sq"><span class="th">AC-3 · use</span><span class="th">Receipt</span><span class="th">AC-4 · reply</span><span class="bad">Breach</span><span>K3</span><span class="bad">Failed</span></div><p>K3 identifies the correct job and a refusal by L. This time there is direct evidence of a failed response.</p></div></fieldset>
+<p>What else could change the judgment?</p>
+<details><summary>05 · No incident occurred</summary><p>In the C01 control the incident rule remains inactive. It contributes no successful observation.</p></details>
+<details><summary>10 · The evidence arrived after the cutoff</summary><p>A record at 09.31 is inadmissible for this 09.30 assessment. Reconsider it at a later time with the scope made explicit.</p></details>
+<details><summary>13 · A missing record has been cited</summary><p>An explicit reference to K99 cannot be resolved. Repair the reference before considering what the receipt might show.</p></details></section>
+<section class="band" id="sources"><small>Reading materials</small><h2>Inspect the records</h2>
+<p>Keep the cases, observations and Python file together. Run <code>python3 data/check_cases.py</code> in the layer directory with Python 3.9 or later. These fictional cases examine AC-4 after use and one inactive control. The historical verifier and its private inputs remain separate.</p>
+<div class="buttons"><a class="" href="data/cases.json">Sixteen histories</a><a class="" href="data/observations.csv">Observations</a><a class="" href="data/check_cases.py">Python exercise</a><a class="" href="IR_v1_1_ed1_EN.md">Markdown</a><a class="" href="CITATION.bib">BibTeX</a><a class="" href="SHA256SUMS.txt">File checksums</a><a class="" href="README.md">Reading notes</a></div>
+<h3>Tables</h3><ul><li><a class="" href="data/alignment.csv">Eleven contract sections</a></li><li><a class="" href="data/architecture.csv">Three elements and four interfaces</a></li><li><a class="" href="data/dependencies.csv">Fifteen dependencies</a></li><li><a class="" href="data/roles.csv">Fifteen role questions</a></li><li><a class="" href="data/acceptance.csv">Acceptance and evidence</a></li><li><a class="" href="data/sources.csv">Sources and checksums</a></li></ul><h3>Editorial reading copies</h3><p><a class="" href="contracts/Evidence_contract_v1_1_reading.md">Evidence contract v1.1</a> · <a class="" href="contracts/Binding_contract_v1_1_reading.md">Binding contract v1.1</a> · <a href="#p21">Versions and limits</a></p></section></main>
+<footer><span>Muharrem AYICI · Research collection</span><a href="../index.html#cite">Theory files and terms</a><a href="https://github.com/muharremayici/pd-kst-cef/issues/new">Report a discrepancy</a></footer></body></html>

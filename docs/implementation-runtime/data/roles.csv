@@ -1,0 +1,16 @@
+role_id,role,theory_section,implementation,parent_id,provision,provider_or_observer,evidence_requested,example
+reality,Reality,5.1,Compare actual access conditions with the configuration in force.,R01,context,L A,EV-1,Which actual order was under review when the reply arrived?
+purpose,Purpose,5.2,Find the operative commitments for the delivery.,R02,local,L,EV-3,Which commitment governed the operator and the lead?
+observation,Observation,5.3,"Inspect the original lookup, subject and time.",R03,distributed,A R,EV-1 EV-2,"Who saw the prohibited use, and when did they learn of it?"
+representation,Representation,5.4,Compare exported identifiers with their source.,R04,distributed,A R,EV-1,Did the report preserve the recorded order and incident IDs?
+meaning,Meaning,5.5,Check the field interpretation used by the operator.,R05,local,A,EV-1,Does “received” refer to a mailbox or a review by the lead?
+knowledge,Knowledge,5.6,Inspect the accepted conclusion and the applicable independent list.,R06,distributed,A R,EV-1,What supports the conclusion that L received this report?
+intent,Intent,5.7,Locate the change request and its scope.,R07,local,L,EV-3,Was the aim to contain the incident or to revise a practice?
+reason,Reason,5.8,Recover the alternatives evaluated and reasons given.,R08,local,L A,EV-3,What alternatives did the lead weigh for this specific job?
+decision,Decision,5.9,Inspect the selection and any separate authorization record.,R09,local,L,EV-3,What disposition was chosen and under which grant?
+action,Action,5.10,Recover the edit or check actually performed.,R10,local,A,EV-2 EV-3,What did the operator actually use at 09.09?
+result,Result,5.11,Compare the controlled text before and after the edit.,R11,local,A,EV-2,Which classification or hold actually took effect?
+feedback,Feedback,5.12,Bind a received review to the effective version.,R12,distributed,A L,EV-4,Did the outcome reach the accountable lead under the same ID?
+learning,Learning,5.13,Find a persistent change after the agreed interval.,R13,excluded,none,none,Outside this slice. Did any practice change persist?
+capability,Capability,5.14,Inspect repeated eligible opportunities across shifts.,R14,unresolved,unknown,none,Open. Could the response be repeated under comparable loads?
+system,System,5.15,Check the same job across providers and its next operating conditions.,R15,distributed,A L R,EV-1 EV-4,Did the same order keep an accountable owner across handoff?

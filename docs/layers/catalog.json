@@ -87,12 +87,12 @@
       "id": "implementation",
       "name": "Implementation and runtime",
       "scope": "Programs and other providers",
-      "version": "Per implementation",
-      "access": "Evidence scope",
-      "description": "Which provider carried out a duty, and with what result? Distinguish the design, a build check and records of actual work. The same specification can have several implementations.",
+      "version": "Evidence contracts v1.1 · reading v1.1-ed.1",
+      "access": "Published",
+      "description": "Who actually acted? Trace the job, grants, results and response. Check the evidence separately for each provider and for the wider system.",
       "kind": "evidence",
       "parent": "system",
-      "url": null
+      "url": "../implementation-runtime/index.html"
     }
   ],
   "roles": [
@@ -698,6 +698,21 @@
       "layer": "system",
       "version": "candidate v1.0",
       "sha256": "4717495b164fef1629ae771d7d575d33f1272e0d4729b9a05b6bf43a06a1447c"
+    },
+    {
+      "layer": "implementation",
+      "version": "editorial v1.1-ed.1",
+      "sha256": "3d201195dc9e1689bfd884fb1ed05c66271a00e44ac8d9afafcc9251f7c97b78"
+    },
+    {
+      "layer": "implementation",
+      "version": "evidence reading v1.1",
+      "sha256": "70c4ce890a64ae198b5b0ec23e4c343995242c9d1ec107a71b39c8c4b5d0d183"
+    },
+    {
+      "layer": "implementation",
+      "version": "binding reading v1.1",
+      "sha256": "0421681d7112a3992d4192b85857bf962ed24c6664deab2224e1436b149d74fa"
     }
   ],
   "engineering": {
@@ -719,6 +734,11 @@
   "specification": {
     "edition": "v1.0-ed.1",
     "stem": "SS_v1_0_ed1_EN",
+    "status": "Published"
+  },
+  "runtime": {
+    "edition": "v1.1-ed.1",
+    "stem": "IR_v1_1_ed1_EN",
     "status": "Published"
   }
 }

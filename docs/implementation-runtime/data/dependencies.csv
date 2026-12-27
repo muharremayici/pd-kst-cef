@@ -1,0 +1,16 @@
+id,source,target,from,to,standing,records,question
+E01,Reality,Purpose,R01,R02,design only,Order log and service terms,Did concurrent work make the identity requirement relevant?
+E02,Purpose,Observation,R02,R03,design only,Service terms and inspection request,Was the issuing order selected for comparison?
+E03,Observation,Representation,R03,R04,design only,Operator observation and original entry,Which fields were actually captured?
+E04,Representation,Meaning,R04,R05,design only,Entry and field definition,Does the order refer to the work or its filing date?
+E05,Meaning,Knowledge,R05,R06,design only,Definition and reviewed match,Could two jobs still satisfy the interpretation?
+E06,Knowledge,Intent,R06,R07,design only,Established breach and stated objective,Did the known breach motivate the requested response?
+E07,Intent,Reason,R07,R08,design only,Objective and alternatives,Was investigation considered alongside withdrawal?
+E08,Reason,Decision,R08,R09,design only,Alternatives and disposition,What grounds connect the choice to this job?
+E09,Decision,Action,R09,R10,design only,Route choice and actual use,Did the operator follow the decision and hold a valid grant?
+E10,Action,Result,R10,R11,design only,Use entry and subsequent classification,What supports an effect beyond succession in time?
+E11,Result,Feedback,R11,R12,design only,Classification and review receipt,Does the receiver acknowledge the same incident?
+E12,Feedback,Learning,R12,R13,excluded,Return and retained change,Excluded. Which finding informed a lasting revision?
+E13,Learning,Capability,R13,R14,excluded,Change and later opportunities,Excluded. Did the change improve repeatable response?
+E14,Capability,System,R14,R15,open,Sustained provision and ownership,Open. Who could keep the route available across shifts?
+E15,System,Reality,R15,R01,design only,Coordination and work at A,Did the arrangement alter what happened to this order?

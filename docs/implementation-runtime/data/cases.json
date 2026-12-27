@@ -1,0 +1,133 @@
+{
+  "scope": "Synthetic alternatives, one per case. Minutes from 09.00 on one clock. Use at 9, classification at 10, discovery at 11, review as of 30. O1, incident I4, filing by A, review by L. The order O5 appears in the distractor, outside the intended work. Only C04 and the untriggered C01 control are used. No evidence of actual execution.",
+  "cases": [
+    {
+      "id": "H01",
+      "parent": "C04",
+      "change": "Lead receives the report and opens a review",
+      "report": "F1",
+      "receipt": "K1",
+      "expected": "supported"
+    },
+    {
+      "id": "H02",
+      "parent": "C04",
+      "change": "Report filed, receipt unavailable",
+      "report": "F1",
+      "receipt": "",
+      "expected": "open"
+    },
+    {
+      "id": "H03",
+      "parent": "C04",
+      "change": "Receipt names another order",
+      "report": "F1",
+      "receipt": "K2",
+      "expected": "invalid"
+    },
+    {
+      "id": "H04",
+      "parent": "C04",
+      "change": "Lead explicitly refuses the incident",
+      "report": "F1",
+      "receipt": "K3",
+      "expected": "failed"
+    },
+    {
+      "id": "H05",
+      "parent": "C01",
+      "change": "No trigger in the baseline",
+      "report": "",
+      "receipt": "",
+      "expected": "inactive"
+    },
+    {
+      "id": "H06",
+      "parent": "C04",
+      "change": "No response records available",
+      "report": "",
+      "receipt": "",
+      "expected": "open"
+    },
+    {
+      "id": "H07",
+      "parent": "C04",
+      "change": "Receipt omits the disposition",
+      "report": "F1",
+      "receipt": "K4",
+      "expected": "open"
+    },
+    {
+      "id": "H08",
+      "parent": "C04",
+      "change": "Register replies in place of the lead",
+      "report": "F1",
+      "receipt": "K5",
+      "expected": "invalid"
+    },
+    {
+      "id": "H09",
+      "parent": "C04",
+      "change": "Review precedes the report",
+      "report": "F1",
+      "receipt": "K6",
+      "expected": "invalid"
+    },
+    {
+      "id": "H10",
+      "parent": "C04",
+      "change": "Review lies beyond the assessment time",
+      "report": "F1",
+      "receipt": "K7",
+      "expected": "invalid"
+    },
+    {
+      "id": "H11",
+      "parent": "C04",
+      "change": "Receipt belongs to another report",
+      "report": "F1",
+      "receipt": "K8",
+      "expected": "invalid"
+    },
+    {
+      "id": "H12",
+      "parent": "C04",
+      "change": "Receipt names a different incident",
+      "report": "F1",
+      "receipt": "K9",
+      "expected": "invalid"
+    },
+    {
+      "id": "H13",
+      "parent": "C04",
+      "change": "Referenced record is absent",
+      "report": "F1",
+      "receipt": "K99",
+      "expected": "invalid"
+    },
+    {
+      "id": "H14",
+      "parent": "C04",
+      "change": "Report predates detection",
+      "report": "F2",
+      "receipt": "K1",
+      "expected": "invalid"
+    },
+    {
+      "id": "H15",
+      "parent": "C04",
+      "change": "Withdrawal recorded at the assessment time",
+      "report": "F1",
+      "receipt": "K10",
+      "expected": "supported"
+    },
+    {
+      "id": "H16",
+      "parent": "C04",
+      "change": "Receipt in the same recorded minute as filing",
+      "report": "F1",
+      "receipt": "K11",
+      "expected": "supported"
+    }
+  ]
+}

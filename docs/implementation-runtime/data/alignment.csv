@@ -1,0 +1,12 @@
+section,title,reading,question
+1,Purpose and limits,§1,Limit the question to a named operation.
+2,Inputs and trust boundary,§4,Select the obligations outside the claim.
+3,Scope and claim levels,"§2, §5","Pin providers, levels, revision and environment."
+4,Canonical identity and obligation derivation,"§3, App A",Account for inherited identities and open relations.
+5,Acceptance and applicability,"§6, §9","Distinguish inactive, omitted and unsupported results."
+6,Content-bound receipts,"§7, §12",Bind the source records to the assertions.
+7,Time and origin,§8,"Pin review time, age and origin."
+8,Deviations and authority,§10,Bind approval to the actual deviation.
+9,Result semantics,"§11, §13",Interpret each outcome within its scope.
+10,File handling and reproducibility,§16,Use a stable local snapshot.
+11,Change control,App C,Keep versions and judgments separate.
