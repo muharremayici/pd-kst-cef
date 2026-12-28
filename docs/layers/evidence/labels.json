@@ -7,13 +7,13 @@
     "Fifteen dependencies",
     "After the decision"
   ],
-  "edition": "EVIDENCE GUIDE  /  1.1",
+  "edition": "EVIDENCE GUIDE  /  1.2",
   "home": "Layer map",
   "o1": "Replay the original histories",
   "fiction": "O1 · History C · Fictional",
   "application": "Application 01 · First-party record",
-  "expand": "Open all",
-  "collapse": "Close all",
+  "expand": "Open all 15",
+  "collapse": "Close dependencies",
   "standing": "Bench A implementation design",
   "excluded": "Excluded",
   "open": "Open",
@@ -22,7 +22,7 @@
   "initial": "Initial intervention",
   "change": "New decision",
   "sources": "Sources and checks",
-  "top": "Back to the layers",
+  "top": "Back to the start",
   "refs": [
     "Theory v1.10.29 · §§3, 5–7",
     "S5 · Earlier method",
@@ -35,5 +35,20 @@
     "SAGE v1.4.0",
     "SAGE v1.10.0"
   ],
-  "fact": "Changed record"
+  "fact": "Changed record",
+  "first": "For every review",
+  "revision": "If the scope changes",
+  "look": "See also",
+  "choices": "Choose by claim",
+  "timelineLabel": "Trace the six events",
+  "contrasts": "Compare the changed record and new decision in six cases",
+  "pairs": "Compare the two cases",
+  "dependencies": "Compare evidence for all 15 dependencies",
+  "extra": [
+    "Application note and limits",
+    "Read the six contrasts",
+    "Decision table (CSV)"
+  ],
+  "recordLink": "Test results, control copy and follow-up window",
+  "bridgeLink": "Follow M2 across the seven layers"
 }

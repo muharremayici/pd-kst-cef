@@ -1,6 +1,6 @@
 {
   "title": "Evidence across seven layers",
-  "lede": "An operator proceeds despite a warning. A lead later receives a report and chooses to investigate. Which duty failed, which was fulfilled and which is still open? Follow the records in a fictional shift and a separate software case.",
+  "lede": "What decision are you making? Start with what the record supports. Open the questions that apply to your claim.",
   "scope": "The original layer map uses several examples. A reporting service, Bench A and an author's software task are distinct units. A shared role name lets readers compare a question across them. It supplies no link between their events.",
   "lenses": [
     [
@@ -138,22 +138,30 @@
   ],
   "boundary": "A successful hold on O21 cannot establish prior capability or improvement. A missing result leaves the outcome open. An explicit omission establishes nonperformance. When the reasons list is incomplete, retain any positive citation and seek the missing context before completing this exercise.",
   "worksheetTitle": "Apply the guide to another case",
+  "incident": "An operator proceeds despite a warning. A lead later receives a report and chooses to investigate. Which duty failed, which was fulfilled and which is still open? Follow the records in a fictional shift and a separate software case.",
+  "start": "Identify the job and the claim. Write down the purpose, responsible actor, system boundary and observation window. Mark any choices made after seeing the outcome.",
+  "finding": "Which record supports which conclusion? Note any uncertainty and the judgments left unassessed.",
+  "revise": "Keep a record of the initial boundary. Record the new evidence, date, reason for the change and affected judgments. Reassess those judgments within the revised boundary.",
+  "stop": "Stop when the record covers the claim and the applicable duties. A narrower review leaves contract and policy requirements in force.",
   "worksheet": [
     [
-      "1 · Unit and cutoff",
-      "Write down the purpose, responsible actor, system boundary and observation window. Mark any choices made after seeing the outcome."
+      "What prompted the change?",
+      "Name the event, duty and revision. Cite the records linking the same finding to the event and to the dated rationale for that revision. Note incomplete grounds and rival explanations. One event can yield two findings."
     ],
     [
-      "2 · Same finding",
-      "Name the event, finding, dated rationale, duty and revision. Give a source for both links. Note incomplete grounds and rival explanations."
+      "Was the decision carried out?",
+      "Match provider, active version, action, acceptance test and effect to a single job. Who received the result? Separate decision from execution. Where a grant is required, check its source and validity at the time of action."
     ],
     [
-      "3 · Same job",
-      "Match provider, grant, version, action, acceptance test and effect to a single job. State who received the result. Keep the first later opportunity, including missing results."
+      "Is there evidence of learning or retention?",
+      "Check retention and subsequent use separately. Keep the first eligible later opportunity, including missing results. State the comparison window. Include ties, failures and missing records."
     ],
     [
-      "4 · Four decisions",
-      "For each judgment give a conclusion, a supporting record, an alternative interpretation and the next observation that could change it. Name the first layer where a required link is missing."
+      "How do I assess the whole case?",
+      "Eligibility for study · Learning maturity · Architectural conformance · Policy compliance. For each judgment give a conclusion, a supporting record, an alternative interpretation and the next observation that could change it. Name the first layer where a required link is missing. For full architectural conformance, check the immediate parent, version, 15 functions and 15 dependencies. A formal system specification accounts for all 15 roles even in a partial profile. Distinguish distributed and external provision, absence, exclusion and missing evidence."
     ]
-  ]
+  ],
+  "preview": "In O1 history C the report reached the lead. The earlier unauthorized use still counts as a breach.",
+  "exampleLimit": "The build result changed at M2. M3 shows use of the rule in the same session. Retention remains open.",
+  "control": "A separate control copy reproduced the import error on rebuild. M3 left rollback in the running environment untested."
 }

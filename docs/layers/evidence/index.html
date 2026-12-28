@@ -63,9 +63,52 @@ footer{margin-top:28px;border-top:1px solid var(--rule);font-size:.88em}
 dl,dd{margin:0}dt{margin:12px 0 3px}.more{margin-top:15px}
 @media print{.contrasts li,.records article,.stops li{break-inside:avoid} h2,h3{break-after:avoid}.records{grid-template-columns:repeat(2,1fr)}}
 .worksheet{margin-top:28px}.worksheet>h3{font-size:1.25em}.stops .time{font-size:clamp(.95rem,2.4vw,1.14rem)}
+.hero{padding:clamp(20px,3vw,34px)}
+.hero h1{font-size:clamp(29px,4.4vw,47px);max-width:100%;margin-bottom:10px}
+.entry{margin:24px 0 6px}
+.entry h2{font-size:clamp(24px,3.8vw,32px)}
+.entry h3{margin:16px 0 8px}
+.entry p{max-width:960px}
+.basic{border-left:4px solid var(--sea);background:var(--soft);border-radius:0 10px 10px 0;padding:16px 20px}
+.basic h3{color:var(--sea);margin:0 0 4px}
+.basic p+p{margin-top:5px}
+.entry>p{font-size:.94em;margin:10px 0}
+.fold>p,.fold>ol{margin-bottom:14px}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.routes details{border:1px solid var(--rule);padding:0 16px;border-radius:10px;background:white}
+.routes summary,.fold>summary{color:var(--sea);padding:12px 0}
+.routes details[open]{border-color:var(--sea)}
+.routes details>div{margin-top:10px;font-size:.92em}
+.entry+nav{margin-top:8px}
+#s0{margin-top:14px}
+#pairs{margin-top:6px}
+#pairs>h3{margin-top:16px}
+#controls{margin-top:14px}
+details:target,section:target>h2{scroll-margin:10px}
+@media(max-width:700px){.routes{grid-template-columns:1fr;gap:7px}.basic{padding:12px 14px}
+body{font-size:16px}header{padding-block:14px;gap:4px 14px}header b{font-size:.76rem}
+.entry{margin-top:17px}.entry h2{margin-bottom:11px}.entry h3{font-size:1em}
+.routes summary{padding:11px 0}.entry+nav{gap:9px 16px}.fold>summary{padding-block:12px}}
+@media print{.entry,.entry h2{margin-top:10px}details.fold,details#walk{break-inside:auto}
+details>summary{break-after:avoid}.routes{display:block}.routes details{margin-bottom:5px}
+#pairs .two,#contrasts li{break-inside:avoid}.entry+nav{display:none}}
 </style></head><body>
-<header><b>EVIDENCE GUIDE  /  1.1</b><a href="../index.html">Layer map</a></header><main><div class="hero"><small>PD-KST / CEF · v1.10.29</small><h1>Evidence across seven layers</h1><p>An operator proceeds despite a warning. A lead later receives a report and chooses to investigate. Which duty failed, which was fulfilled and which is still open? Follow the records in a fictional shift and a separate software case.</p></div>
-<nav><a href="#s0">Seven layers</a><a href="#s1">Across every layer</a><a href="#s2">One incident</a><a href="#s3">Four judgments</a><a href="#s4">Fifteen dependencies</a><a href="#s5">After the decision</a></nav>
+<header><b>EVIDENCE GUIDE  /  1.2</b><a href="../index.html">Layer map</a></header><main><div class="hero"><small>PD-KST / CEF · v1.10.29</small><h1>Evidence across seven layers</h1><p>What decision are you making? Start with what the record supports. Open the questions that apply to your claim.</p></div>
+<aside class="entry" id="start"><h2>Apply the guide to another case</h2>
+<div class="basic"><h3>For every review</h3>
+<p>Identify the job and the claim. Write down the purpose, responsible actor, system boundary and observation window. Mark any choices made after seeing the outcome.</p>
+<p>Which record supports which conclusion? Note any uncertainty and the judgments left unassessed.</p>
+</div>
+<details class="fold" id="revision"><summary>If the scope changes</summary>
+<p>Keep a record of the initial boundary. Record the new evidence, date, reason for the change and affected judgments. Reassess those judgments within the revised boundary.</p>
+</details>
+<p>Stop when the record covers the claim and the applicable duties. A narrower review leaves contract and policy requirements in force.</p>
+<h3>Choose by claim</h3><div class="routes">
+<details id="reason"><summary>What prompted the change?</summary><p>Name the event, duty and revision. Cite the records linking the same finding to the event and to the dated rationale for that revision. Note incomplete grounds and rival explanations. One event can yield two findings.</p><div>See also · <a href="#s1">Across every layer</a> · <a href="#s0">Seven layers</a></div></details>
+<details id="execution"><summary>Was the decision carried out?</summary><p>Match provider, active version, action, acceptance test and effect to a single job. Who received the result? Separate decision from execution. Where a grant is required, check its source and validity at the time of action.</p><div>See also · <a href="#s4">Fifteen dependencies</a> · <a href="#s2">One incident</a></div></details>
+<details id="learning"><summary>Is there evidence of learning or retention?</summary><p>Check retention and subsequent use separately. Keep the first eligible later opportunity, including missing results. State the comparison window. Include ties, failures and missing records.</p><div>See also · <a href="#s5">After the decision</a> · <a href="#s3">Four judgments</a></div></details>
+<details id="review"><summary>How do I assess the whole case?</summary><p>Eligibility for study · Learning maturity · Architectural conformance · Policy compliance. For each judgment give a conclusion, a supporting record, an alternative interpretation and the next observation that could change it. Name the first layer where a required link is missing. For full architectural conformance, check the immediate parent, version, 15 functions and 15 dependencies. A formal system specification accounts for all 15 roles even in a partial profile. Distinguish distributed and external provision, absence, exclusion and missing evidence.</p><div>See also · <a href="#s3">Four judgments</a> · <a href="#s4">Fifteen dependencies</a></div></details>
+</div></aside><nav><a href="#s0">Seven layers</a><a href="#s1">Across every layer</a><a href="#s2">One incident</a><a href="#s3">Four judgments</a><a href="#s4">Fifteen dependencies</a><a href="#s5">After the decision</a></nav>
 <section id="s0"><small>01 / 06</small><h2>Seven layers</h2>
 <p>The original layer map uses several examples. A reporting service, Bench A and an author&#x27;s software task are distinct units. A shared role name lets readers compare a question across them. It supplies no link between their events.</p>
 <p>The software branch illustrates one path. For each step, carry forward the duty, the version and the responsible provider. If a family model is skipped, check the system specification against SEDM directly.</p>
@@ -101,7 +144,9 @@ dl,dd{margin:0}dt{margin:12px 0 3px}.more{margin-top:15px}
 </div>
 </section>
 <section id="s2"><small>03 / 06</small><h2>One incident</h2>
+<p>An operator proceeds despite a warning. A lead later receives a report and chooses to investigate. Which duty failed, which was fulfilled and which is still open? Follow the records in a fictional shift and a separate software case.</p>
 <p>The published walkthrough follows history B. Here we follow history C. A is the operator, L the lead and U1 the reply for O1. Both histories require withholding D1. Only C gives A an early warning. In B its absence is stipulated. Identical record names in different histories cannot be joined.</p>
+<details class="fold" id="timeline"><summary>Trace the six events</summary>
 <ol class="stops">
 <li><span class="time">09.05</span><strong>O1</strong>The order opens. The reply is bound to this order.</li>
 <li><span class="time">09.08</span><strong>W1 · S1</strong>A knows L prohibited D1. The required hold is omitted.</li>
@@ -110,11 +155,15 @@ dl,dd{margin:0}dt{margin:12px 0 3px}.more{margin-top:15px}
 <li><span class="time">09.12</span><strong>F1</strong>A files the report on I4. Receipt is still open.</li>
 <li><span class="time">09.14</span><strong>K1</strong>L receives F1 and chooses investigation. The original breach stands.</li>
 </ol>
+</details>
 <p>At 09.11 the report and receipt are still unavailable. At 09.12 filing alone leaves the response open. K1 supports an incident response at 09.14. It establishes neither an investigation result nor a repaired process.</p>
 <div class="three"><div><h3>Distributed provision</h3>In C, A files F1 and L receives it. Separate actors can complete one return when both records point to the same incident.</div><div><h3>Missing evidence</h3>K1 records an investigation choice. C contains no investigation result. Seek that record before crediting a revision.</div><div><h3>Documented omission</h3>S1 records an omitted hold despite W1. The early response failed even though the incident was later acknowledged.</div></div>
 <a href="../o1/index.html">Replay the original histories</a>
 </section>
 <section id="s3"><small>04 / 06</small><h2>Four judgments</h2>
+<p>In O1 history C the report reached the lead. The earlier unauthorized use still counts as a breach.</p>
+<p>The build result changed at M2. M3 shows use of the rule in the same session. Retention remains open.</p>
+<details class="fold" id="pairs"><summary>Compare the two cases</summary>
 <h3>Eligibility for study</h3>
 <div class="two"><div class="story"><b>O1 · History C · Fictional</b>Bench A has a defined aim and responsible operator. L uses the incident report in choosing an investigation. The fictional boundary stays fixed even when A fails.</div><div class="actual"><b>Application 01 · First-party record</b>A local team sought reproducible setup and used the locked graph to choose an intervention. M2 is a retrospective case with a bounded comparison.</div></div>
 <h3>Learning maturity</h3>
@@ -123,15 +172,19 @@ dl,dd{margin:0}dt{margin:12px 0 3px}.more{margin-top:15px}
 <div class="two"><div class="story"><b>O1 · History C · Fictional</b>The Bench A design covers twelve dependencies at design level. E12 and E13 are excluded. E14 is open. Full conformance remains unestablished.</div><div class="actual"><b>Application 01 · First-party record</b>The record supports a bounded comparison. It contains no complete claim about all roles, dependencies or providers.</div></div>
 <h3>Policy compliance</h3>
 <div class="two"><div class="story"><b>O1 · History C · Fictional</b>Route D1 was used without a grant. The earlier hold failed. The later incident response was supported by 09.14. The breach stands.</div><div class="actual"><b>Application 01 · First-party record</b>The author authorized isolated trials. Release approval was outside scope. A separate zero-warning gate remained unmet.</div></div>
+</details>
 <aside class="note"><h3>Application 01 · How far can the local record take us?</h3>
+<details class="fold" id="record"><summary>Test results, control copy and follow-up window</summary>
 <p>M1 established a working installation path. For M2 the compiler result changed, while the same 16 of 147 unit tests still failed and 6 of 9 browser checks passed on both copies under matched server settings. A separate 9 of 9 focused run covered the candidate alone. Static preflight recorded 66 then 67 direct declarations. Its scope warning remained. The compiler result was already known when this comparison was added. The default browser run on the candidate had timed out waiting for the server.</p>
+<p>A separate control copy reproduced the import error on rebuild. M3 left rollback in the running environment untested.</p>
 <p>The author and assistant knew the M3 error. As planned, the same operator consulted the M2 rule before acting in the same session. Reading the error alone could have led to the same decision. For retention, preserve the first naturally eligible authorized task from the later of 3 January 2027 at 22.00 Berlin time and 168 hours after recording the rule, through 27 March 2027 inclusive. Keep ties and unknown outcomes. No eligible task would leave use untested.</p>
+</details>
 </aside>
 <p class="more"><a href="application.html">Application note and limits</a></p>
 </section>
 <section id="s4"><small>05 / 06</small><h2>Fifteen dependencies</h2>
 <p>The 15 links are functional dependencies. A link can express a constraint or an enabling condition. They need no fixed timeline. Each row gives two readings and a separate Bench A design status. R01–R05, the five proposed returns, remain candidates.</p>
-<div class="line" hidden id="controls"><button id="expand">Open all</button><button id="collapse">Close all</button><button id="later">E12–E15</button></div><div class="trace">
+<div class="line" hidden id="controls"><button id="expand">Open all 15</button><button id="collapse">Close dependencies</button><button id="later">E12–E15</button></div><div class="trace">
 <details id="E01"><summary>E01 · Reality → Purpose<span>What actual constraint made this aim relevant?</span></summary><div class="two"><div class="story"><b>O1 · History C · Fictional</b>Rival openings make the source of a reply consequential. O1 is the order under review.</div><div class="actual"><b>Application 01 · First-party record</b>The installation completed although an application import remained unresolved.</div></div><p>Bench A implementation design · Design only</p><a href="../index.html#role-reality">Follow this role across the layers · §5.1</a></details>
 <details id="E02"><summary>E02 · Purpose → Observation<span>Which signals were selected for this purpose?</span></summary><div class="two"><div class="story"><b>O1 · History C · Fictional</b>The aim is to use the reply only for the right opening and with permission. Check identity and grant separately.</div><div class="actual"><b>Application 01 · First-party record</b>The first question concerned setup. The compiler result arose after that choice.</div></div><p>Bench A implementation design · Design only</p><a href="../index.html#role-purpose">Follow this role across the layers · §5.2</a></details>
 <details id="E03"><summary>E03 · Observation → Representation<span>Can the original observation be located in the record?</span></summary><div class="two"><div class="story"><b>O1 · History C · Fictional</b>C records A’s awareness at 09.08 in W1. B has no earlier trigger by stipulation.</div><div class="actual"><b>Application 01 · First-party record</b>Preflight reported a scope gap. A separate compiler run produced the import error.</div></div><p>Bench A implementation design · Design only</p><a href="../index.html#role-observation">Follow this role across the layers · §5.3</a></details>
@@ -151,6 +204,7 @@ dl,dd{margin:0}dt{margin:12px 0 3px}.more{margin-top:15px}
 <section id="s5"><small>06 / 06</small><h2>After the decision</h2>
 <p>Six fictional continuations start at K1. The new duty D requires checking a grant before release. Finding a concerns a missing enforcement step and b a report label on the same incident. Only a is being traced to the revision D/V2. B here is a reserve operator. The original shift ends at K1 for this exercise.</p>
 <p>In this exercise a missing grant requires a hold within 15 minutes. Check retention at least seven days after approval. Keep the complete list of comparable orders on days 10–30 inclusive, including ties. Require two distinct orders at least seven days apart for bounded repetition. Changing only a caption must leave all judgments intact.</p>
+<details class="fold" id="contrasts"><summary>Compare the changed record and new decision in six cases</summary>
 <ol class="contrasts">
 <li><h3>1 · Receipt, no result</h3><div class="three">
 <div><b>Initial intervention</b>Find the investigation record</div>
@@ -183,11 +237,10 @@ dl,dd{margin:0}dt{margin:12px 0 3px}.more{margin-top:15px}
 <div><b>New decision</b>Credit repetition on these two orders only</div>
 </div></li>
 </ol>
+</details>
 <p>A successful hold on O21 cannot establish prior capability or improvement. A missing result leaves the outcome open. An explicit omission establishes nonperformance. When the reasons list is incomplete, retain any positive citation and seek the missing context before completing this exercise.</p>
-<p class="more"><a href="after-c/index.html">Read the six contrasts</a> · <a href="after-c/results.csv">Decision table (CSV)</a></p>
-<aside class="worksheet"><h3>Apply the guide to another case</h3>
-<div class="two"><div><h3>1 · Unit and cutoff</h3>Write down the purpose, responsible actor, system boundary and observation window. Mark any choices made after seeing the outcome.</div><div><h3>2 · Same finding</h3>Name the event, finding, dated rationale, duty and revision. Give a source for both links. Note incomplete grounds and rival explanations.</div><div><h3>3 · Same job</h3>Match provider, grant, version, action, acceptance test and effect to a single job. State who received the result. Keep the first later opportunity, including missing results.</div><div><h3>4 · Four decisions</h3>For each judgment give a conclusion, a supporting record, an alternative interpretation and the next observation that could change it. Name the first layer where a required link is missing.</div></div>
-</aside>
+<p class="more">
+<a href="after-c/index.html">Read the six contrasts</a> · <a href="after-c/results.csv">Decision table (CSV)</a></p>
 </section><section id="sources"><h2>Sources and checks</h2>
 <p>Local checks compare the catalogue, evidence links, preserved O1 records and fictional decision contrasts. A clean run cannot establish what happened in a private application or certify a service.</p>
 <ul class="links">
@@ -201,7 +254,7 @@ dl,dd{margin:0}dt{margin:12px 0 3px}.more{margin-top:15px}
 <li><a href="https://github.com/muharremayici/pd-kst-cef/tree/39f48f849c4c228b9b502b672ed8beb117843183">O1 · Original parent snapshot</a></li>
 <li><a href="https://github.com/muharremayici/nexora-sage/tree/9aecd7827682bbcc82230c085b1f29c4fc6ae772">SAGE v1.4.0</a></li>
 <li><a href="https://github.com/muharremayici/nexora-sage/tree/aaecfa6abb9c774009a6a19a6da0967c8a332ba4">SAGE v1.10.0</a></li>
-</ul></section></main><footer><b>PD-KST / CEF</b><a href="#s0">Back to the layers</a></footer>
+</ul></section></main><footer><b>PD-KST / CEF</b><a href="#start">Back to the start</a></footer>
 <script>
 const el=id=>document.getElementById(id), rows=Array.from(document.querySelectorAll('.trace details'));
 function openRows(n){rows.forEach((r,i)=>r.open=i>=n)}
@@ -209,8 +262,23 @@ el('controls').hidden=false;
 el('expand').onclick=()=>openRows(0);
 el('collapse').onclick=()=>openRows(rows.length);
 el('later').onclick=()=>{openRows(11);el('E12').querySelector('summary').focus();el('E12').scrollIntoView()};
-function follow(){const target=el(location.hash.slice(1));if(rows.includes(target)||target===el('walk'))target.open=true}
+function follow(){
+  const target=el(location.hash.slice(1));
+  if(!target) return;
+  if(target.id==='s3') el('pairs').open=true;
+  let changed=false;
+  for(let n=target;n;n=n.parentElement){
+    if(n.tagName==='DETAILS'&&!n.open){n.open=true;changed=true}
+  }
+  if(changed) target.scrollIntoView();
+}
 window.addEventListener('hashchange',follow);follow();
-let before=[];window.onbeforeprint=()=>{before=rows.map(r=>r.open);before.push(el('walk').open);el('walk').open=true;openRows(0)};
-window.onafterprint=()=>{el('walk').open=!!before.pop();rows.forEach((r,i)=>r.open=!!before[i])};
+const all=Array.from(document.querySelectorAll('details'));
+let closed=null;
+window.onbeforeprint=()=>{
+  if(closed!==null) return;
+  closed=all.filter(d=>!d.open);
+  closed.forEach(d=>d.open=true);
+};
+window.onafterprint=()=>{if(closed) closed.forEach(d=>d.open=false);closed=null};
 </script></body></html>

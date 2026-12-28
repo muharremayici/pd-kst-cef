@@ -1,11 +1,67 @@
 # Evidence across seven layers
 
-EVIDENCE GUIDE  /  1.1
+EVIDENCE GUIDE  /  1.2
 
-An operator proceeds despite a warning. A lead later receives a report and chooses to investigate. Which duty failed, which was fulfilled and which is still open? Follow the records in a fictional shift and a separate software case.
+What decision are you making? Start with what the record supports. Open the questions that apply to your claim.
 
 [Layer map](../../../LAYERS.md) · [O1](../o1/README.md) · [Application note](application.md) · [Fictional continuation](after-c/README.md)
 
+### Apply the guide to another case
+
+**For every review**
+
+Identify the job and the claim. Write down the purpose, responsible actor, system boundary and observation window. Mark any choices made after seeing the outcome.
+
+Which record supports which conclusion? Note any uncertainty and the judgments left unassessed.
+
+<details>
+<summary>If the scope changes</summary>
+
+Keep a record of the initial boundary. Record the new evidence, date, reason for the change and affected judgments. Reassess those judgments within the revised boundary.
+
+</details>
+
+Stop when the record covers the claim and the applicable duties. A narrower review leaves contract and policy requirements in force.
+
+**Choose by claim**
+
+<details>
+<summary>What prompted the change?</summary>
+
+Name the event, duty and revision. Cite the records linking the same finding to the event and to the dated rationale for that revision. Note incomplete grounds and rival explanations. One event can yield two findings.
+
+[Across every layer](#across-every-layer) · [Seven layers](#seven-layers)
+
+</details>
+
+<details>
+<summary>Was the decision carried out?</summary>
+
+Match provider, active version, action, acceptance test and effect to a single job. Who received the result? Separate decision from execution. Where a grant is required, check its source and validity at the time of action.
+
+[Fifteen dependencies](#fifteen-dependencies) · [One incident](#one-incident)
+
+</details>
+
+<details>
+<summary>Is there evidence of learning or retention?</summary>
+
+Check retention and subsequent use separately. Keep the first eligible later opportunity, including missing results. State the comparison window. Include ties, failures and missing records.
+
+[After the decision](#after-the-decision) · [Four judgments](#four-judgments)
+
+</details>
+
+<details>
+<summary>How do I assess the whole case?</summary>
+
+Eligibility for study · Learning maturity · Architectural conformance · Policy compliance. For each judgment give a conclusion, a supporting record, an alternative interpretation and the next observation that could change it. Name the first layer where a required link is missing. For full architectural conformance, check the immediate parent, version, 15 functions and 15 dependencies. A formal system specification accounts for all 15 roles even in a partial profile. Distinguish distributed and external provision, absence, exclusion and missing evidence.
+
+[Four judgments](#four-judgments) · [Fifteen dependencies](#fifteen-dependencies)
+
+</details>
+
+[Seven layers](#seven-layers) · [Across every layer](#across-every-layer) · [One incident](#one-incident) · [Four judgments](#four-judgments) · [Fifteen dependencies](#fifteen-dependencies) · [After the decision](#after-the-decision)
 
 ## Seven layers
 
@@ -27,6 +83,9 @@ SAGE is one program example. The original illustration is tied to v1.4.0. The la
 
 ### Application 01 · Trace decision M2 across the layers
 
+<details>
+<summary>Follow M2 across the seven layers</summary>
+
 M1 selected an installation method. M2 addressed a compiler failure. M3 later reused a rule from M2 for a development tool. This retrospective reading of M2 checks whether the same obligation remains identifiable. It leaves the product’s origin and formal conformance open.
 
 1. **PD-KST / CEF** · The feature imported a dependency missing from the root declarations. This finding motivated an explicit declaration. The earlier setup decision had its own grounds.
@@ -37,10 +96,11 @@ M1 selected an installation method. M2 addressed a compiler failure. M3 later re
 6. **System specification** · For this local trial the import must resolve on a fresh setup. A pass cannot settle whether all tests, export conditions or release criteria were met.
 7. **Implementation and runtime** · The baseline failed. The candidate and a fresh copy passed. Reversal restored the error. This supports a local effect of the combined change. The effect of either file alone is open.
 
+</details>
+
 ### Read back from a result
 
 A separate trial found a chapter entry without confirming the expected text. Start with the record for that copy. Separate display, storage and successful retrieval in the acceptance condition. Revisit the parent only if the handoff lost a requirement. A local failure alone gives no reason to reopen the theory.
-
 
 ## Across every layer
 
@@ -58,10 +118,14 @@ In the application case the author authorized a local trial. An assistant carrie
 
 Ask for the same finding on both sides. Which finding concerns this event? Which finding supports the change to this exact duty and version? A match is a common witness. It supports the documented reason. Whether the decision would have changed without it is a separate question.
 
-
 ## One incident
 
+An operator proceeds despite a warning. A lead later receives a report and chooses to investigate. Which duty failed, which was fulfilled and which is still open? Follow the records in a fictional shift and a separate software case.
+
 The published walkthrough follows history B. Here we follow history C. A is the operator, L the lead and U1 the reply for O1. Both histories require withholding D1. Only C gives A an early warning. In B its absence is stipulated. Identical record names in different histories cannot be joined.
+
+<details>
+<summary>Trace the six events</summary>
 
 - 09.05 · **O1** · The order opens. The reply is bound to this order.
 - 09.08 · **W1 · S1** · A knows L prohibited D1. The required hold is omitted.
@@ -69,6 +133,8 @@ The published walkthrough follows history B. Here we follow history C. A is the 
 - 09.10–09.11 · **I4** · The station classifies the use at 09.10. The team identifies it at 09.11.
 - 09.12 · **F1** · A files the report on I4. Receipt is still open.
 - 09.14 · **K1** · L receives F1 and chooses investigation. The original breach stands.
+
+</details>
 
 At 09.11 the report and receipt are still unavailable. At 09.12 filing alone leaves the response open. K1 supports an incident response at 09.14. It establishes neither an investigation result nor a repaired process.
 
@@ -78,8 +144,14 @@ At 09.11 the report and receipt are still unavailable. At 09.12 filing alone lea
 
 **Documented omission** · S1 records an omitted hold despite W1. The early response failed even though the incident was later acknowledged.
 
-
 ## Four judgments
+
+In O1 history C the report reached the lead. The earlier unauthorized use still counts as a breach.
+
+The build result changed at M2. M3 shows use of the rule in the same session. Retention remains open.
+
+<details>
+<summary>Compare the two cases</summary>
 
 | Four judgments | O1 · History C · Fictional | Application 01 · First-party record |
 |---|---|---|
@@ -88,18 +160,29 @@ At 09.11 the report and receipt are still unavailable. At 09.12 filing alone lea
 | Architectural conformance | The Bench A design covers twelve dependencies at design level. E12 and E13 are excluded. E14 is open. Full conformance remains unestablished. | The record supports a bounded comparison. It contains no complete claim about all roles, dependencies or providers. |
 | Policy compliance | Route D1 was used without a grant. The earlier hold failed. The later incident response was supported by 09.14. The breach stands. | The author authorized isolated trials. Release approval was outside scope. A separate zero-warning gate remained unmet. |
 
+</details>
+
 ### Application 01 · How far can the local record take us?
+
+<details>
+<summary>Test results, control copy and follow-up window</summary>
 
 M1 established a working installation path. For M2 the compiler result changed, while the same 16 of 147 unit tests still failed and 6 of 9 browser checks passed on both copies under matched server settings. A separate 9 of 9 focused run covered the candidate alone. Static preflight recorded 66 then 67 direct declarations. Its scope warning remained. The compiler result was already known when this comparison was added. The default browser run on the candidate had timed out waiting for the server.
 
+A separate control copy reproduced the import error on rebuild. M3 left rollback in the running environment untested.
+
 The author and assistant knew the M3 error. As planned, the same operator consulted the M2 rule before acting in the same session. Reading the error alone could have led to the same decision. For retention, preserve the first naturally eligible authorized task from the later of 3 January 2027 at 22.00 Berlin time and 168 hours after recording the rule, through 27 March 2027 inclusive. Keep ties and unknown outcomes. No eligible task would leave use untested.
 
-[Application note and limits](application.md)
+</details>
 
+[Application note and limits](application.md)
 
 ## Fifteen dependencies
 
 The 15 links are functional dependencies. A link can express a constraint or an enabling condition. They need no fixed timeline. Each row gives two readings and a separate Bench A design status. R01–R05, the five proposed returns, remain candidates.
+
+<details>
+<summary>Compare evidence for all 15 dependencies</summary>
 
 | Fifteen dependencies | O1 · History C · Fictional | Application 01 · First-party record |
 |---|---|---|
@@ -119,11 +202,16 @@ The 15 links are functional dependencies. A link can express a constraint or an 
 | [E14 · Capability → System](https://muharremayici.github.io/pd-kst-cef/layers/#role-capability) · Who sustains authorized provision across jobs and shifts? · Bench A, open | The original record cannot establish coverage across shifts. A reserve in the continuation must serve the same order in time. | The author, assistant and tools supplied different functions. No independent handoff was observed. |
 | [E15 · System → Reality](https://muharremayici.github.io/pd-kst-cef/layers/#role-system) · What changed for this order or its operating conditions? · Bench A, design only | D1 was used despite the prohibition. K1 cannot undo that fact. The additional effect of coordination is unresolved. | M2 changed local dependency resolution. No production effect or long-term continuity was observed. |
 
+</details>
+
 ## After the decision
 
 Six fictional continuations start at K1. The new duty D requires checking a grant before release. Finding a concerns a missing enforcement step and b a report label on the same incident. Only a is being traced to the revision D/V2. B here is a reserve operator. The original shift ends at K1 for this exercise.
 
 In this exercise a missing grant requires a hold within 15 minutes. Check retention at least seven days after approval. Keep the complete list of comparable orders on days 10–30 inclusive, including ties. Require two distinct orders at least seven days apart for bounded repetition. Changing only a caption must leave all judgments intact.
+
+<details>
+<summary>Compare the changed record and new decision in six cases</summary>
 
 | # | Initial intervention | Changed record | New decision |
 |---|---|---|---|
@@ -134,25 +222,19 @@ In this exercise a missing grant requires a hold within 15 minutes. Check retent
 | 5 | **Check O21, action O22** · Reconcile different order identifiers | The disposition names O21 instead of O22. | Credit a single matched intervention |
 | 6 | **O21 outcome missing, O22 successful** · Seek O21’s result and preserve O22 | The missing O21 disposition is supplied. | Credit repetition on these two orders only |
 
+</details>
+
 A successful hold on O21 cannot establish prior capability or improvement. A missing result leaves the outcome open. An explicit omission establishes nonperformance. When the reasons list is incomplete, retain any positive citation and seek the missing context before completing this exercise.
 
-[Read the six contrasts](after-c/README.md) · [Decision table (CSV)](after-c/results.csv)
+[Read the six contrasts](after-c/README.md)
 
-### Apply the guide to another case
-
-**1 · Unit and cutoff** · Write down the purpose, responsible actor, system boundary and observation window. Mark any choices made after seeing the outcome.
-
-**2 · Same finding** · Name the event, finding, dated rationale, duty and revision. Give a source for both links. Note incomplete grounds and rival explanations.
-
-**3 · Same job** · Match provider, grant, version, action, acceptance test and effect to a single job. State who received the result. Keep the first later opportunity, including missing results.
-
-**4 · Four decisions** · For each judgment give a conclusion, a supporting record, an alternative interpretation and the next observation that could change it. Name the first layer where a required link is missing.
+[Decision table (CSV)](after-c/results.csv)
 
 ## Sources and replay
 
 Local checks compare the catalogue, evidence links, preserved O1 records and fictional decision contrasts. A clean run cannot establish what happened in a private application or certify a service.
 
-From the repository root, run `python3 -B tools/verify.py` with Python 3.12. To replay only the continuation, run `python3 -B docs/layers/evidence/after-c/check.py`. The reading uses [method.json](method.json), [guide.json](guide.json) and [labels.json](labels.json). The catalogue supplies layer and role identities.
+From the repository root, run `python3 -B tools/verify.py` with Python 3.12. To replay only the continuation, run `python3 -B docs/layers/evidence/after-c/check.py`. Edit the [guide source](../../../tools/evidence_source.json) once. Run `python3 -B tools/build_layers.py` to generate both readings and the compatible data files [method.json](method.json), [guide.json](guide.json) and [labels.json](labels.json). The [catalogue](../catalog.json) supplies layer and role identities. [O1 history C](../o1/histories.json) supplies event times. [Bench A](../../implementation-runtime/data/dependencies.csv) supplies design status. Keep evidence for each case separate.
 
 - [Theory v1.10.29 · §§3, 5–7](https://github.com/muharremayici/pd-kst-cef/blob/0d9927d3881c93237f4be365d743bebc0aaf367d/reader/manuscript/PD-KST_Theory_v1_10_29.md)
 - [S5 · Earlier method](https://github.com/muharremayici/pd-kst-cef/blob/0d9927d3881c93237f4be365d743bebc0aaf367d/reader/evidence/sources/method/Boundary_Analysis_Methodology_EDITORIAL_v1_1.md)

@@ -1,0 +1,313 @@
+{
+  "edition": {
+    "version": "1.2",
+    "basis": "0d9927d3881c93237f4be365d743bebc0aaf367d"
+  },
+  "guide": {
+    "layer_tasks": {
+      "theory": "Which finding changed which duty? Keep the event, rationale and later use identifiable.",
+      "reference": "Locate the providers. One function may be shared and one provider can serve several roles.",
+      "engineering": "Choose an intervention, check its authority and preserve a route for reporting its effects. The governed view covers part of ERM.",
+      "software": "Identify the software artifact, revision and verification step that carry the duty.",
+      "family": "Optional. Reuse a common contract across products when they share an obligation. A standalone system can inherit SEDM directly.",
+      "system": "Bind the obligation to a provider, interface, acceptance condition and exception for one system.",
+      "implementation": "Read the record for that provider and version. Keep a declared assignment, build result and observed effect separate."
+    },
+    "judgments": {
+      "eligibility": {
+        "title": "Eligibility for study",
+        "fiction": "Bench A has a defined aim and responsible operator. L uses the incident report in choosing an investigation. The fictional boundary stays fixed even when A fails.",
+        "application": "A local team sought reproducible setup and used the locked graph to choose an intervention. M2 is a retrospective case with a bounded comparison."
+      },
+      "maturity": {
+        "title": "Learning maturity",
+        "fiction": "L selected an investigation at 09.14. Its execution and any retained revision remain unobserved in C.",
+        "application": "M2 informed M3 in the same session. Retention and use after handoff remain open."
+      },
+      "conformance": {
+        "title": "Architectural conformance",
+        "fiction": "The Bench A design covers twelve dependencies at design level. E12 and E13 are excluded. E14 is open. Full conformance remains unestablished.",
+        "application": "The record supports a bounded comparison. It contains no complete claim about all roles, dependencies or providers."
+      },
+      "compliance": {
+        "title": "Policy compliance",
+        "fiction": "Route D1 was used without a grant. The earlier hold failed. The later incident response was supported by 09.14. The breach stands.",
+        "application": "The author authorized isolated trials. Release approval was outside scope. A separate zero-warning gate remained unmet."
+      }
+    },
+    "questions": {
+      "E01": {
+        "question": "What actual constraint made this aim relevant?",
+        "fiction": "Rival openings make the source of a reply consequential. O1 is the order under review.",
+        "application": "The installation completed although an application import remained unresolved."
+      },
+      "E02": {
+        "question": "Which signals were selected for this purpose?",
+        "fiction": "The aim is to use the reply only for the right opening and with permission. Check identity and grant separately.",
+        "application": "The first question concerned setup. The compiler result arose after that choice."
+      },
+      "E03": {
+        "question": "Can the original observation be located in the record?",
+        "fiction": "C records A’s awareness at 09.08 in W1. B has no earlier trigger by stipulation.",
+        "application": "Preflight reported a scope gap. A separate compiler run produced the import error."
+      },
+      "E04": {
+        "question": "Which interpretation of the record is warranted?",
+        "fiction": "U1 identifies the reply. I4 identifies its prohibited use. F1 and K1 must refer to the same history and order.",
+        "application": "The declaration, locked graph and compiler record describe different properties of one copy."
+      },
+      "E05": {
+        "question": "What can be used after testing that interpretation?",
+        "fiction": "Knowing the source does not establish a grant. A missing grant record and an explicit denial require different descriptions.",
+        "application": "An optional indirect package need not be available to a direct importer."
+      },
+      "E06": {
+        "question": "Which local change did that knowledge motivate?",
+        "fiction": "W1 supports the duty to withhold D1. A’s personal aim cannot be read from that duty. I4 establishes a separate issue for the team.",
+        "application": "M2 sought to restore resolution with the existing version. M3 tested how the rule applied to a tool."
+      },
+      "E07": {
+        "question": "What alternatives could deliver the intended change?",
+        "fiction": "The lead could investigate or withdraw. K1 gives the choice. A comparison of the alternatives is unrecorded.",
+        "application": "M2 kept the locked version. A fresh setup tests an environment explanation. Declaring the dependency tests the ownership explanation."
+      },
+      "E08": {
+        "question": "Which reasons were available before the choice?",
+        "fiction": "F1 reached L by K1. The specific reason for preferring investigation over withdrawal remains open.",
+        "application": "Before M2, the import, missing root entry and compiler error were known. The later reversal and preflight comparison cannot explain the earlier choice."
+      },
+      "E09": {
+        "question": "What was chosen, permitted and actually done?",
+        "fiction": "L prohibited D1. S1 documents the missed hold. A used U1 at 09.09. Execution of L’s later investigation choice is unknown.",
+        "application": "The author permitted a local trial. The assistant tried the combined M2 change. Adoption and release remain outside scope."
+      },
+      "E10": {
+        "question": "What consequence can be attributed to the act?",
+        "fiction": "U1 was used and a classification followed. The use breached the prohibition. The sequence alone cannot establish that the reply changed the classification or caused harm.",
+        "application": "The compiler passed on the candidate and a fresh copy. The same error returned on reversal. The lock changed too."
+      },
+      "E11": {
+        "question": "Which result reached a responsible recipient?",
+        "fiction": "F1 was filed at 09.12. At 09.14 K1 links L’s receipt to F1 and the same I4.",
+        "application": "The assistant returned the M2 result to the author. A recorded rule was available at M3. Unresolved checks kept separate records."
+      },
+      "E12": {
+        "question": "Which finding prompted a revision that lasted?",
+        "fiction": "K1 establishes a response. A retained revision is stipulated only in the separate continuation.",
+        "application": "The M2 rule was read before M3. The later retention check is still outstanding."
+      },
+      "E13": {
+        "question": "Could the retained change be used reliably under comparable demands?",
+        "fiction": "The original shift cannot demonstrate repeatability. A second success cannot replace an unknown first outcome.",
+        "application": "M3 used a development dependency. No later series establishes reliable provision or improvement."
+      },
+      "E14": {
+        "question": "Who sustains authorized provision across jobs and shifts?",
+        "fiction": "The original record cannot establish coverage across shifts. A reserve in the continuation must serve the same order in time.",
+        "application": "The author, assistant and tools supplied different functions. No independent handoff was observed."
+      },
+      "E15": {
+        "question": "What changed for this order or its operating conditions?",
+        "fiction": "D1 was used despite the prohibition. K1 cannot undo that fact. The additional effect of coordination is unresolved.",
+        "application": "M2 changed local dependency resolution. No production effect or long-term continuity was observed."
+      }
+    }
+  },
+  "method": {
+    "title": "Evidence across seven layers",
+    "lede": "What decision are you making? Start with what the record supports. Open the questions that apply to your claim.",
+    "scope": "The original layer map uses several examples. A reporting service, Bench A and an author's software task are distinct units. A shared role name lets readers compare a question across them. It supplies no link between their events.",
+    "lenses": [
+      [
+        "Boundary",
+        "Fix the unit, providers, period and exclusions before judging an outcome. Identify the aim, the knowledge used and who could act. Shared Reality supplies context. It remains outside the fifteen roles."
+      ],
+      [
+        "Conformance",
+        "Name the immediate parent. Check concepts, meanings, dependencies, invariants and traceability. A complete row count can coexist with a missing function. A design assignment alone leaves actual provision open."
+      ],
+      [
+        "Governance",
+        "Ask who selected the course, who could authorize it at the time, who acted and who answered for the consequences. An unauthorized act can still occur. These questions cut across ERM."
+      ],
+      [
+        "Evidence",
+        "Check the record structure, bind it to a version and job, then examine what happened. Record the provider and environment for every result. An implementation record can inform any of the four judgments below."
+      ]
+    ],
+    "distinctions": [
+      [
+        "Distributed provision",
+        "In C, A files F1 and L receives it. Separate actors can complete one return when both records point to the same incident."
+      ],
+      [
+        "Missing evidence",
+        "K1 records an investigation choice. C contains no investigation result. Seek that record before crediting a revision."
+      ],
+      [
+        "Documented omission",
+        "S1 records an omitted hold despite W1. The early response failed even though the incident was later acknowledged."
+      ]
+    ],
+    "timeline": {
+      "O1": "The order opens. The reply is bound to this order.",
+      "W1 · S1": "A knows L prohibited D1. The required hold is omitted.",
+      "D1": "A uses U1 without a grant.",
+      "I4": "The station classifies the use at 09.10. The team identifies it at 09.11.",
+      "F1": "A files the report on I4. Receipt is still open.",
+      "K1": "L receives F1 and chooses investigation. The original breach stands."
+    },
+    "owner": "In the application case the author authorized a local trial. An assistant carried it out and returned the results. Preflight described scope. A separate local compiler recorded the error. Neither tool held approval authority. The record leaves production accountability unassessed.",
+    "program": "SAGE is one program example. The original illustration is tied to v1.4.0. The later application note concerns static preflight with v1.10.0. The target application remains private. The two versions and the two systems must retain their own evidence.",
+    "after": "Six fictional continuations start at K1. The new duty D requires checking a grant before release. Finding a concerns a missing enforcement step and b a report label on the same incident. Only a is being traced to the revision D/V2. B here is a reserve operator. The original shift ends at K1 for this exercise.",
+    "limits": "The 15 links are functional dependencies. A link can express a constraint or an enabling condition. They need no fixed timeline. Each row gives two readings and a separate Bench A design status. R01–R05, the five proposed returns, remain candidates.",
+    "replay": "Local checks compare the catalogue, evidence links, preserved O1 records and fictional decision contrasts. A clean run cannot establish what happened in a private application or certify a service.",
+    "history": "These four checks guide the review. Section 3.3 of the theory gives the four judgments below. S5 records an earlier method. S14 distinguishes an unresolved rating from demonstrated absence. A function can be distributed and still be fully provided.",
+    "transitions": [
+      [
+        "Find the investigation record",
+        "Seek the disposition of the reported finding"
+      ],
+      [
+        "Correct the attribution to a",
+        "Check later use of the retained revision"
+      ],
+      [
+        "Restore timely access",
+        "Look for execution after access is available"
+      ],
+      [
+        "Keep the authorized reserve available",
+        "Restore an authorized route"
+      ],
+      [
+        "Reconcile different order identifiers",
+        "Credit a single matched intervention"
+      ],
+      [
+        "Seek O21’s result and preserve O22",
+        "Credit repetition on these two orders only"
+      ]
+    ],
+    "bridgeTitle": "Application 01 · Trace decision M2 across the layers",
+    "bridgeIntro": "M1 selected an installation method. M2 addressed a compiler failure. M3 later reused a rule from M2 for a development tool. This retrospective reading of M2 checks whether the same obligation remains identifiable. It leaves the product’s origin and formal conformance open.",
+    "example": {
+      "theory": "The feature imported a dependency missing from the root declarations. This finding motivated an explicit declaration. The earlier setup decision had its own grounds.",
+      "reference": "The assistant reviewed the import and graph. The author authorized a local trial. The compiler supplied an observation. These providers share the work.",
+      "engineering": "Hold the package version fixed. Compare isolated copies and reverse the change. Keep the scope of approval separate from the test result.",
+      "software": "Trace the importing feature to the root declaration and lockfile. Both files changed together. Run the same compiler check on each copy.",
+      "family": "A family could require each importer to declare what it uses. This is a possible shared obligation. No adopted family contract was observed.",
+      "system": "For this local trial the import must resolve on a fresh setup. A pass cannot settle whether all tests, export conditions or release criteria were met.",
+      "implementation": "The baseline failed. The candidate and a fresh copy passed. Reversal restored the error. This supports a local effect of the combined change. The effect of either file alone is open."
+    },
+    "upTitle": "Read back from a result",
+    "up": "A separate trial found a chapter entry without confirming the expected text. Start with the record for that copy. Separate display, storage and successful retrieval in the acceptance condition. Revisit the parent only if the handoff lost a requirement. A local failure alone gives no reason to reopen the theory.",
+    "separation": "The published walkthrough follows history B. Here we follow history C. A is the operator, L the lead and U1 the reply for O1. Both histories require withholding D1. Only C gives A an early warning. In B its absence is stipulated. Identical record names in different histories cannot be joined.",
+    "when": "In this exercise a missing grant requires a hold within 15 minutes. Check retention at least seven days after approval. Keep the complete list of comparable orders on days 10–30 inclusive, including ties. Require two distinct orders at least seven days apart for bounded repetition. Changing only a caption must leave all judgments intact.",
+    "scenarios": [
+      "Receipt, no result",
+      "Same event, different reason",
+      "Retention without access",
+      "An authorized reserve acts",
+      "Check O21, action O22",
+      "O21 outcome missing, O22 successful"
+    ],
+    "versionWord": "reading",
+    "exampleNote": "The software branch illustrates one path. For each step, carry forward the duty, the version and the responsible provider. If a family model is skipped, check the system specification against SEDM directly.",
+    "witness": "Ask for the same finding on both sides. Which finding concerns this event? Which finding supports the change to this exact duty and version? A match is a common witness. It supports the documented reason. Whether the decision would have changed without it is a separate question.",
+    "cutoff": "At 09.11 the report and receipt are still unavailable. At 09.12 filing alone leaves the response open. K1 supports an incident response at 09.14. It establishes neither an investigation result nor a repaired process.",
+    "recordTitle": "Application 01 · How far can the local record take us?",
+    "record": "M1 established a working installation path. For M2 the compiler result changed, while the same 16 of 147 unit tests still failed and 6 of 9 browser checks passed on both copies under matched server settings. A separate 9 of 9 focused run covered the candidate alone. Static preflight recorded 66 then 67 direct declarations. Its scope warning remained. The compiler result was already known when this comparison was added. The default browser run on the candidate had timed out waiting for the server.",
+    "follow": "The author and assistant knew the M3 error. As planned, the same operator consulted the M2 rule before acting in the same session. Reading the error alone could have led to the same decision. For retention, preserve the first naturally eligible authorized task from the later of 3 January 2027 at 22.00 Berlin time and 168 hours after recording the rule, through 27 March 2027 inclusive. Keep ties and unknown outcomes. No eligible task would leave use untested.",
+    "changed": [
+      "A dated finding a is supplied.",
+      "The complete reasons now cite a in place of b.",
+      "A gains timely access.",
+      "B’s authorization is removed. The hold still took effect.",
+      "The disposition names O21 instead of O22.",
+      "The missing O21 disposition is supplied."
+    ],
+    "boundary": "A successful hold on O21 cannot establish prior capability or improvement. A missing result leaves the outcome open. An explicit omission establishes nonperformance. When the reasons list is incomplete, retain any positive citation and seek the missing context before completing this exercise.",
+    "worksheetTitle": "Apply the guide to another case",
+    "incident": "An operator proceeds despite a warning. A lead later receives a report and chooses to investigate. Which duty failed, which was fulfilled and which is still open? Follow the records in a fictional shift and a separate software case.",
+    "start": "Identify the job and the claim. Write down the purpose, responsible actor, system boundary and observation window. Mark any choices made after seeing the outcome.",
+    "finding": "Which record supports which conclusion? Note any uncertainty and the judgments left unassessed.",
+    "revise": "Keep a record of the initial boundary. Record the new evidence, date, reason for the change and affected judgments. Reassess those judgments within the revised boundary.",
+    "stop": "Stop when the record covers the claim and the applicable duties. A narrower review leaves contract and policy requirements in force.",
+    "worksheet": {
+      "reason": [
+        "What prompted the change?",
+        "Name the event, duty and revision. Cite the records linking the same finding to the event and to the dated rationale for that revision. Note incomplete grounds and rival explanations. One event can yield two findings."
+      ],
+      "execution": [
+        "Was the decision carried out?",
+        "Match provider, active version, action, acceptance test and effect to a single job. Who received the result? Separate decision from execution. Where a grant is required, check its source and validity at the time of action."
+      ],
+      "learning": [
+        "Is there evidence of learning or retention?",
+        "Check retention and subsequent use separately. Keep the first eligible later opportunity, including missing results. State the comparison window. Include ties, failures and missing records."
+      ],
+      "review": [
+        "How do I assess the whole case?",
+        "For each judgment give a conclusion, a supporting record, an alternative interpretation and the next observation that could change it. Name the first layer where a required link is missing. For full architectural conformance, check the immediate parent, version, 15 functions and 15 dependencies. A formal system specification accounts for all 15 roles even in a partial profile. Distinguish distributed and external provision, absence, exclusion and missing evidence."
+      ]
+    },
+    "preview": "In O1 history C the report reached the lead. The earlier unauthorized use still counts as a breach.",
+    "exampleLimit": "The build result changed at M2. M3 shows use of the rule in the same session. Retention remains open.",
+    "control": "A separate control copy reproduced the import error on rebuild. M3 left rollback in the running environment untested."
+  },
+  "labels": {
+    "nav": [
+      "Seven layers",
+      "Across every layer",
+      "One incident",
+      "Four judgments",
+      "Fifteen dependencies",
+      "After the decision"
+    ],
+    "edition": "EVIDENCE GUIDE  /  {version}",
+    "home": "Layer map",
+    "o1": "Replay the original histories",
+    "fiction": "O1 · History C · Fictional",
+    "application": "Application 01 · First-party record",
+    "expand": "Open all 15",
+    "collapse": "Close dependencies",
+    "standing": "Bench A implementation design",
+    "excluded": "Excluded",
+    "open": "Open",
+    "design only": "Design only",
+    "see": "Follow this role across the layers",
+    "initial": "Initial intervention",
+    "change": "New decision",
+    "sources": "Sources and checks",
+    "top": "Back to the start",
+    "refs": [
+      "Theory {theory} · §§3, 5–7",
+      "S5 · Earlier method",
+      "S14 · Handbook 1.1",
+      "S14 · Reading corrections",
+      "ERM · Authority and accountability",
+      "Bench A · Evidence scope",
+      "O1 · Files and replay",
+      "O1 · Original parent snapshot",
+      "SAGE v1.4.0",
+      "SAGE v1.10.0"
+    ],
+    "fact": "Changed record",
+    "first": "For every review",
+    "revision": "If the scope changes",
+    "look": "See also",
+    "choices": "Choose by claim",
+    "timelineLabel": "Trace the six events",
+    "contrasts": "Compare the changed record and new decision in six cases",
+    "pairs": "Compare the two cases",
+    "dependencies": "Compare evidence for all 15 dependencies",
+    "extra": [
+      "Application note and limits",
+      "Read the six contrasts",
+      "Decision table (CSV)"
+    ],
+    "recordLink": "Test results, control copy and follow-up window",
+    "bridgeLink": "Follow M2 across the seven layers"
+  }
+}

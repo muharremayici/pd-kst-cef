@@ -22,9 +22,15 @@ class Reading(HTMLParser):
         self.records=[]
         self.roles=[]
         self.labels=[]
+        self.ids=[]
+        self.refs=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
-        if tag=='details' and a.get('id')!='walk':
+        if 'id' in a:
+            self.ids.append(a['id'])
+        if a.get('href','').startswith('#'):
+            self.refs.append(a['href'][1:])
+        if tag=='details' and a.get('id','').startswith('E'):
             self.records.append(a.get('id'))
         if tag=='a' and '#role-' in a.get('href',''):
             self.roles.append(a['href'].split('#role-')[-1])
@@ -45,6 +51,12 @@ need(all(i['fiction'] and i['application'] and i['fiction']!=i['application']
 v=Reading()
 v.feed((guide/'index.html').read_text(encoding='utf-8'))
 v.close()
+need(len(set(v.ids))==len(v.ids) and set(v.refs)<=set(v.ids),'guide anchors')
+need({'start','revision','reason','execution','learning','review','walk','sources',
+      'timeline','contrasts','pairs','record',*(f's{i}' for i in range(6))}<=set(v.ids),'guide routes')
+need(all(m[k].strip() for k in ('start','finding','revise','stop','control')),'essential fields')
+need(all(a.strip() and b.strip() for a,b in m['worksheet']),'conditional questions')
+need(all(j['title'] in m['worksheet'][3][1] for j in q['judgments']),'shared judgment names')
 need(v.records==list(q['questions']) and v.roles==[x['id'] for x in cat['roles']],'role destinations')
 need(v.labels==['story','actual']*19,'19 paired readings')
 hist=load(layers/'o1/histories.json')['histories']['C']
@@ -65,7 +77,7 @@ need(len(rows)==18 and [r['intervention'] for r in rows]==
      [v for a,b in expected for v in (a,b,a)],'contrasts')
 need(hist['station']['opening']==5 and hist['station']['classification']==10 and
      r['I4']['minute']==11 and r['I4']['ref']=='U1' and r['W1']['ref']=='G1','incident timeline')
-need(q['version']=='1.1' and len(m['changed'])==6 and len(m['worksheet'])==4,'changed facts')
+need(q['version']==load(root/'tools/evidence_source.json')['edition']['version'] and len(m['changed'])==6 and len(m['worksheet'])==4,'changed facts')
 need([x['change']['path'] for x in load(guide/'after-c/cases.json')]==[
     ['result'],['decision','grounds',0],['jobs',0,'operators',0,'timely_access'],
     ['jobs',0,'operators',1,'authorized'],['jobs',0,'disposition','order'],
