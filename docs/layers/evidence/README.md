@@ -236,6 +236,7 @@ Local checks compare the catalogue, evidence links, preserved O1 records and fic
 
 From the repository root, run `python3 -B tools/verify.py` with Python 3.12. To replay only the continuation, run `python3 -B docs/layers/evidence/after-c/check.py`. Edit the [guide source](../../../tools/evidence_source.json) once. Run `python3 -B tools/build_layers.py` to generate both readings and the compatible data files [method.json](method.json), [guide.json](guide.json) and [labels.json](labels.json). The [catalogue](../catalog.json) supplies layer and role identities. [O1 history C](../o1/histories.json) supplies event times. [Bench A](../../implementation-runtime/data/dependencies.csv) supplies design status. Keep evidence for each case separate.
 
+- [P3 v1.1 · Evidence retrieval and index size](../../research/p3/v1.1/reader/NOTE_EN.md)
 - [Theory v1.10.29 · §§3, 5–7](https://github.com/muharremayici/pd-kst-cef/blob/0d9927d3881c93237f4be365d743bebc0aaf367d/reader/manuscript/PD-KST_Theory_v1_10_29.md)
 - [S5 · Earlier method](https://github.com/muharremayici/pd-kst-cef/blob/0d9927d3881c93237f4be365d743bebc0aaf367d/reader/evidence/sources/method/Boundary_Analysis_Methodology_EDITORIAL_v1_1.md)
 - [S14 · Handbook 1.1](https://github.com/muharremayici/pd-kst-cef/blob/0d9927d3881c93237f4be365d743bebc0aaf367d/reader/evidence/sources/amendments/BOUNDARY_ANALYSIS_EVALUATOR_HANDBOOK_v1_1_CORRECTION_CANDIDATE.md)

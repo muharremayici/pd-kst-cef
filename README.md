@@ -36,6 +36,8 @@ See the [105-pair table](tables/fixed-pairs.csv), [English evidence guide](ROLE_
 - **Detecting a missed repair.** A programmed rule deliberately drops the second repair and scores 96/128 overall but 0/32 on double faults. Direct lookup and matching links agree by construction on complete, one-to-one mappings. The 128 variants count 64 distinct inputs twice. [Check the assigned scores](reader/evidence/paired87.json).
 - **Finding evidence.** With four cards and the base ranking, CEF15 and the four-heading index (PKAF4) both succeed on 21 questions. Four more are solved only by CEF15 and three only by PKAF4. With six cards and a weighted ranking, PKAF4 leads 31 to 30. These comparisons use 18 familiar cases. They cannot establish field performance. [Compare the rankings](https://muharremayici.github.io/pd-kst-cef/#retrieval?rank=weighted&cards=6).
 
+**Related research note:** [P3 v1.1 · When does a shorter index still find both records?](docs/research/p3/v1.1/reader/NOTE_EN.md) ([reader package and checks](https://muharremayici.github.io/pd-kst-cef/research/p3/v1.1/)).
+
 ## What would a fair comparison ask?
 
 Investigators can already trace requirements and check implementation. Section 10.3 proposes adding CEF to an established combination of tools and comparing that combination with and without the map. A separate study would give reviewers either a compact record or a CEF map alongside the same tools. Both questions concern decisions and the work of reaching them. Neither is settled by the calculations above.

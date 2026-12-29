@@ -293,6 +293,10 @@ def build(write, folder=FOLDER, language='en', translation=None):
     md.extend(['## Sources and replay',''])
     out+=['</section><section id="sources"><h2>'+labels['sources']+'</h2>',par('replay'),'<ul class="links">']
     md.extend(['From the repository root, run `python3 -B tools/verify.py` with Python 3.12. To replay only the continuation, run `python3 -B docs/layers/evidence/after-c/check.py`. Edit the [guide source](../../../tools/evidence_source.json) once. Run `python3 -B tools/build_layers.py` to generate both readings and the compatible data files [method.json](method.json), [guide.json](guide.json) and [labels.json](labels.json). The [catalogue](../catalog.json) supplies layer and role identities. [O1 history C](../o1/histories.json) supplies event times. [Bench A](../../implementation-runtime/data/dependencies.csv) supplies design status. Keep evidence for each case separate.',''])
+    if not translation:
+        note_label = 'P3 v1.1 · Evidence retrieval and index size'
+        out.append('<li>'+anchor(note_label,'../../research/p3/v1.1/index.html')+'</li>')
+        md.append('- '+mlink(note_label,'../../research/p3/v1.1/reader/NOTE_EN.md'))
     for name,url in zip(labels['refs'],targets):
         out.append('<li>'+anchor(name,url)+'</li>')
         md.append('- '+mlink(name,url))

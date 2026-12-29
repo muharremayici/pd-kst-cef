@@ -1,0 +1,54 @@
+{
+  "blocked_B128_CEF15": 14343,
+  "blocked_B128_PKAF4": 8640,
+  "lookup": {
+    "15Guess": {
+      "ascending": 301,
+      "descending": 305,
+      "direct": 242,
+      "direct_only": [
+        0,
+        0
+      ],
+      "sizes": {
+        "2": 900
+      }
+    },
+    "15Known": {
+      "direct": 900,
+      "direct_only": [
+        0,
+        0
+      ],
+      "sizes": {
+        "2": 900
+      }
+    },
+    "8Guess": {
+      "ascending": 379,
+      "descending": 385,
+      "direct": 375,
+      "direct_only": [
+        0,
+        0
+      ],
+      "sizes": {
+        "2": 36,
+        "3": 120,
+        "4": 744
+      }
+    },
+    "8Known": {
+      "direct": 900,
+      "direct_only": [
+        0,
+        0
+      ],
+      "sizes": {
+        "2": 85,
+        "3": 120,
+        "4": 695
+      }
+    }
+  }
+}

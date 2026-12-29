@@ -47,6 +47,10 @@ To check the counts, group rows by whether `losses` and `gains` are positive. Sp
 
 Both CSV files in `tables/` are byte-for-byte copies of the tables in `evidence/` in the [archived v1.10.24 reader edition](reader/history/README.md). Read them with `evidence/role-audit.md` in that edition and the [claim trace](reader/evidence/sources/CLAIM_TRACE.md). The line references in the contrast table refer to the historical reading copies.
 
+## Related research note
+
+[P3 v1.1 · When does a shorter index still find both records?](docs/research/p3/v1.1/reader/NOTE_EN.md) extends the internal retrieval analyses under different pool sizes, priorities and budgets. See its [reader package and evidence limits](https://muharremayici.github.io/pd-kst-cef/research/p3/v1.1/). It is separate from the fixed theory edition.
+
 ## What could change the decision?
 
 Section 10.2 gives reasons to narrow or revise the architecture. A smaller model that preserves warranted decisions across varied cases at lower cost would weaken the case for the full map. Recurrent failures that require an extra function would count against the present inventory.
